@@ -1,6 +1,9 @@
+import { doc } from "firebase/firestore"
+
 export function generarFicha(ponentes, participantes, tiposubida, user, REG, recupero, checked) {
    var ponentes = ponentes
-   if (ponentes == undefined){ponentes=""}
+   if (ponentes === undefined){ponentes=""}
+   console.log(ponentes)
    var participantes = participantes
    if (participantes == undefined){participantes=""}
    var tipoFicha
@@ -20,14 +23,43 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
    var fechafinal = document.getElementById("fechafinal").valueAsNumber+43200000
    var localidad = document.getElementById("localidad").value
    var país = document.getElementById("país").value
-   var organizador = document.getElementById("organizador").value
+   //var organizador = document.getElementById("organizador").value
    var organizadorDetalle = document.getElementById("organizadorDetalle").value
-   //var CodContable
+   var organizadorApoya = document.getElementById("organizadorApoya").value
+   var organizadorOtro = document.getElementById("organizadorOtro").value
+   var externa = document.getElementById("externa").value
+
+   var organizador 
 
 
+   if (organizadorDetalle != "") {
+        organizador = "OISS"} 
+        else if (organizadorOtro != "") {
+            organizador = "Otra entidad (especifique)"}
+            else {organizador = ""}
+
+
+   /*
+   if (organizadorDetalle == "" && organizadorApoya == "") {
+        console.log("no hay organizador OISS")
+            if (organizadorOtro != "") {
+            organizador = "Otra entidad (especifique)"
+            console.log(organizador)}
+                
+    } else if (organizadorOtro == "") {
+        console.log("no hay organizador OTRO")
+        if (organizadorDetalle != "") {
+        organizador = "OISS"
+        console.log(organizador)}
+        }/* else {
+            console.log("hay algun organizador OISS")
+            organizador = "OISS"
+            console.log(organizador)}*/
+/*
    if (organizador == "OISS") {
         var organizadorApoya = document.getElementById("organizadorApoya").value
         } else {var organizadorApoya = "" }   
+        */
                                        
    var cofinanciadora = document.getElementById("cofinanciadora").value
    var enlaceActividad = document.getElementById("enlaceActividad").value
@@ -37,21 +69,31 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
         //console.log(arr.length) 
         if (arr.length > 0) {destinatarios = arr}
 
+    var visualizaciones = document.getElementById("visualizaciones").value
+
+    var verPlan = document.getElementById("verPlan").value
     var CodPlanEstratégico = ""
     var DescPlanEstratégico = ""
         arr = document.getElementById('planEstratégico').value
         if (arr !== ""){arr = arr.split(",")
         CodPlanEstratégico = arr[0]
-        DescPlanEstratégico = arr[1]
+        DescPlanEstratégico = arr[1] 
         }
     var planEstratégico = arr
+    
     var enfoque = ""
-        if (document.querySelector("input[name=transversales]:checked")!=null){enfoque=document.querySelector("input[name=transversales]:checked").value}
+        arr = Array.from(document.querySelectorAll("input[name=transversales]:checked")).map((elem) => elem.value)
+        if (arr.length > 0) {enfoque = arr}
+    
     var fuentes = ""
-    arr = Array.from(document.querySelectorAll("input[name=fuentes]:checked")).map((elem) => elem.value)
-    if (arr.length > 0) {fuentes = arr}
+        arr = Array.from(document.querySelectorAll("input[name=fuentes]:checked")).map((elem) => elem.value)
+        if (arr.length > 0) {fuentes = arr}
 
-    var descripción = document.getElementById("descripción").value
+    //var descripción = document.getElementById("descripción").value
+
+    var descripción = document.querySelector("div.ql-editor").innerHTML;
+    console.log(document.getElementById("abstract").value)
+    var abstract = document.getElementById("abstract").value
 
     var período 
     var año
@@ -72,14 +114,16 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
     }
 
     if (!recupero){//creado por primera vez
-        var delegación = REG
+        var delegación
+            if (REG == "CPTAR") {delegación = "CRCS" } else {delegación = REG} 
         var creador = [user.email,user.uid]
         var editor = creador 
         var creado = Date.now()
         var modificación = creado
         var año = período.toString().substr(-2)
-        var id = REG+año+'-'+cod4()
+        var id = delegación+año+'-'+cod4()
         var CodContable = "S/C"
+        var nombreCorto = null
             } else {///cuando la ficha ya existe
         var delegación = recupero.delegación
         var creador = recupero.creador
@@ -93,16 +137,30 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
             } else { 
              CodContable = "S/C"
             } 
+        var nombreCorto
+        if (recupero.nombreCorto !== ""){
+            nombreCorto = recupero.nombreCorto
+        } else { 
+            nombreCorto = ""
+           } 
         }
 
     
 
-   período = obtenerAniosEntreFechas(fechainicio, fechafinal, checked);
+    período = obtenerAniosEntreFechas(fechainicio, fechafinal);
+    
+    //CHEQUEO ORGANIZADOR DETALLE = CIAPAT (cambiar CENTRO a CRCS)
+    if (organizadorDetalle === "CIAPAT-AR") {
+        delegación = "CRCS"
+    }
+
+    //CHEQUEO EXISTENCIA NOMBRE CORTO
 
 
 
    const ficha = {
         titulo,
+        nombreCorto,
         tipo,
         subtipo,
         formato,
@@ -114,11 +172,15 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
         organizador,
         organizadorDetalle,
         organizadorApoya,
+        organizadorOtro,
         cofinanciadora,
         enlaceActividad,
+        externa,
         destinatarios,
         participantes,
         ponentes,
+        visualizaciones,
+        verPlan,
         planEstratégico,
         CodPlanEstratégico,
         DescPlanEstratégico,
@@ -126,6 +188,7 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
         enfoque,
         fuentes,
         descripción,
+        abstract,
         tipoFicha,
         delegación,
         creador,
@@ -145,12 +208,12 @@ export function generarFicha(ponentes, participantes, tiposubida, user, REG, rec
 
 }
 
-function obtenerAniosEntreFechas(fecha1, fecha2, checked) {
+function obtenerAniosEntreFechas(fecha1, fecha2) {
 
     // Crear un array vacío para almacenar los años
     const anios = [];
 
-    if (checked) {
+ 
             // Convertir las fechas a objetos Date
             const fechaInicio = new Date(fecha1);
             const fechaFin = new Date(fecha2);
@@ -167,11 +230,6 @@ function obtenerAniosEntreFechas(fecha1, fecha2, checked) {
             anios.push(i);
             }
 
-        } else {
-            const fechaFin = new Date(fecha2);
-            const anioFin = fechaFin.getFullYear();
-            anios.push(anioFin);
-        }
 
     // Devolver el array de años
     return anios;

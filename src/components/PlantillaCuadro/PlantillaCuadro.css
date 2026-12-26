@@ -1,0 +1,17 @@
+.header-space-cuadro,
+.footer-space-cuadro {
+  height: 0px;
+}
+
+#tableCuadro {
+    margin: 0 auto; /* Margen adicional para espaciado */
+}
+@media print {
+    .header-space-cuadro{
+        height: 50px; 
+        background-color: violet !important;
+    }
+
+}
+
+

@@ -2,12 +2,12 @@ import React, { useState , useEffect } from "react";
 import './CuadroContainer.css'
 import {useUserAuth} from '../../context/UserAuthContext';
 import { collection, query, getDoc, getDocs, where, doc } from "firebase/firestore";
-import { useParams , useNavigate} from "react-router-dom";
+import { useParams , useNavigate , useLocation} from "react-router-dom";
 import db from '../../firebase';
 import Cuadro from '../Cuadro/Cuadro'
 import SkeletonFicha from "../SkeletonFicha/SkeletonFicha";
 import Updating from "../Updating/Updating";
-
+import PrintWrapper from "../PrintWrapper/PrintWrapper";
 
 
 function CuadroContainer ({user,userNIVEL}) {
@@ -18,6 +18,8 @@ function CuadroContainer ({user,userNIVEL}) {
   const {YEAR,REG} = useParams()
   console.log(YEAR,REG)
   const navigate = useNavigate()
+  const location = useLocation()
+  
   const [fichas, setFichas] = useState([]);
 
   const [loading, setLoading] = useState(true)
@@ -28,6 +30,10 @@ function CuadroContainer ({user,userNIVEL}) {
   const [autorizado, setAutorizado] = useState(false)
 
   const [enCurso, setEncurso] = useState(false)
+  const [hayCiapat, setHayCiapat] = useState(false)
+  const [hayExternas, setHayExternas] = useState(false)
+  const [hayFichaIncompleta, setHayFichaIncompleta] = useState(false)
+  
   const [aniosUnicos, setAniosUnicos] = useState()
 
 
@@ -69,9 +75,11 @@ function CuadroContainer ({user,userNIVEL}) {
               console.log(querySnapshot)
               console.log("resultado del array:")
               /*hacer el sort por fecha final*/ 
+              
               arr.sort((a,b) => (b.fechafinal > a.fechafinal) ? 1 : -1);
-              /*luego hacer el sort por codigo*/ 
-              arr.sort((a,b) => (b.CodContable < a.CodContable) ? 1 : -1);
+              /*luego hacer el sort por codigo, teniendo en cuenta el numerico de los subpuntos*/ 
+              arr.sort((a, b) => a.CodContable.localeCompare(b.CodContable, undefined, { numeric: true }));
+              //arr.sort((a,b) => (b.CodContable < a.CodContable) ? 1 : -1);
               console.log(arr);
               
               setFichas(arr);
@@ -82,6 +90,20 @@ function CuadroContainer ({user,userNIVEL}) {
               console.log(hayEnCurso)
               setEncurso(hayEnCurso)
 
+              const Ciapat = arr.some(documento => documento.organizadorDetalle === "CIAPAT-AR");
+              console.log("HAY CIAPAT?")
+              console.log(Ciapat)
+              setHayCiapat(Ciapat)
+
+              const Externas = arr.some(documento => documento.externa !== "" && documento.externa !== undefined);
+              console.log("HAY EXTERNAS?")
+              console.log(Externas)
+              setHayExternas(Externas)
+
+              const Incompletas = arr.some(documento => documento.descripción === "FICHA CON POCA INFORMACIÓN");
+              console.log("HAY INCOMPLETAS?")
+              console.log(Incompletas)
+              setHayFichaIncompleta(Incompletas)
 
               // buscar años únicos para botones (2024-2030)
               const allYears = arrBotones.reduce((acc, doc) => {
@@ -93,10 +115,14 @@ function CuadroContainer ({user,userNIVEL}) {
               console.log(uniqueYears)
               setAniosUnicos(uniqueYears)
           
+               //TRUCO PARA QUE SE CARGUE EL COMPONENTE SI NO ESTÁ AUTORIZADO - CONTAINS ANUARIO
+               if (!location.pathname.includes('ANUARIO')) {
+                if (nivelUsuarioS?.region === REG || nivelUsuarioS?.administrador === true) 
+                      {setAutorizado(true)} else {setAutorizado(false)}
+            } else {
+              setAutorizado(true)
+            }
 
-
-              if (nivelUsuarioS.region === REG || nivelUsuarioS.administrador === true) 
-                    {setAutorizado(true)} else {setAutorizado(false)}
               
             setUpdate(false)   
             setLoading(false)
@@ -125,22 +151,22 @@ function CuadroContainer ({user,userNIVEL}) {
     navigate(-1);}
 
   return (
-   <>
-    {loading ? <SkeletonFicha/>  
-              :
-                autorizado ? 
-                <div className="contenedorCuadro">
-                  <Cuadro nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} YEAR = {YEAR} fichas = {fichas} loading = {loading} codigosPlan = {codigosPlan} enCurso = {enCurso} aniosUnicos ={aniosUnicos} />
-                </div>
+   <PrintWrapper orientation="landscape" margin="0.8cm">
+      {loading ? <SkeletonFicha/>  
                 :
-                <div className="contenedor noAutorizado">
-                  <h3>USUARIO NO AUTORIZADO</h3>
-                  <i class="fa-solid fa-circle-left" onClick={goBack}></i>
-                </div>
-        }
+                  autorizado ? 
+                  <div className="contenedorCuadro">
+                    <Cuadro nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} YEAR = {YEAR} fichas = {fichas} loading = {loading} codigosPlan = {codigosPlan} enCurso = {enCurso} hayCiapat = {hayCiapat} hayExternas = {hayExternas} hayFichaIncompleta={hayFichaIncompleta} aniosUnicos ={aniosUnicos} />
+                  </div>
+                  :
+                  <div className="contenedor noAutorizado">
+                    <h3>USUARIO NO AUTORIZADO</h3>
+                    <i class="fa-solid fa-circle-left" onClick={goBack}></i>
+                  </div>
+          }
 
-    {update && <Updating/>}
-   </>
+      {update && <Updating/>}
+    </PrintWrapper>
   )
 }
 

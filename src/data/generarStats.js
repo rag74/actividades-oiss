@@ -1,5 +1,34 @@
+import { obtenerCodigoPais } from "./obtenerCodigoPais";
+
 export function generarStats(fichas) {
-    ////TOTAL DE ACTIVIDADES////
+
+    ////FUNCION PARA EXTRAER LLAVES/KEYS DE OBJETOS - entran fichas y string a buscar////
+        function encontrarLlaves(fichas, llave) {
+          // Crear un conjunto (Set) para almacenar los llaves únicas
+          const llavesUnicas = new Set();
+        
+          // Iterar sobre los objetos y agregar las llaves al conjunto
+          fichas.forEach(objeto => {
+            llavesUnicas.add(objeto[llave]);
+          });
+        
+          // Convertir el conjunto en un objeto y asignar el valor 0 a cada clave
+          const llavesEncontradas = {};
+          llavesUnicas.forEach(clave => {
+            llavesEncontradas[clave] = 0;
+          });
+        
+          console.log("Ver funcionamientos econtrar llaves")
+          console.log("Llaves unicas:")
+          console.log(llavesUnicas)
+          console.log("Llaves encontradas:")
+          console.log(llavesEncontradas)
+
+          return llavesEncontradas;
+      }
+
+
+ 
     const totalActividades = fichas.length;
 
     console.log(totalActividades)
@@ -123,7 +152,7 @@ export function generarStats(fichas) {
         objetivos[objetivo]['R4.3']++;
         objetivos[objetivo].Total++;
         break;
-      case "5.1":
+      case "5.1": 
       objetivos[objetivo]['R5.1']++;
       objetivos[objetivo].Total++;
       break;
@@ -189,31 +218,23 @@ function agruparPorTipo(fichas) {
 ///// ENFOQUE TRANSVERSAL /////
 
 const enfoques = contarEnfoques(fichas)
-
-function contarEnfoques(fichas){
-    const enfoques = {};
-
-    fichas.forEach((ficha) => {
-        const enfoque = ficha.enfoque;
-
-        if (enfoque === "Enfoque de Derechos Humanos") {
-            enfoques[enfoque] = (enfoques[enfoque] || 0) + 1;
-            enfoques.Total = (enfoques.Total || 0) + 1;
-          } else if (enfoque === "Enfoque de Género") {
-            enfoques[enfoque] = (enfoques[enfoque] || 0) + 1;
-            enfoques.Total = (enfoques.Total || 0) + 1;
-          } else if (enfoque === "Espacio accesible") {
-            enfoques[enfoque] = (enfoques[enfoque] || 0) + 1;
-            enfoques.Total = (enfoques.Total || 0) + 1;
-          } else if (enfoque === "Huella de carbono reducida") {
-            enfoques[enfoque] = (enfoques[enfoque] || 0) + 1;
-            enfoques.Total = (enfoques.Total || 0) + 1;
-          }
-
-    });
   
-    return enfoques;
-  }
+function contarEnfoques(fichas) {
+  const enfoques = {};
+
+  fichas.forEach((ficha) => {
+    const enfoquesFicha = Array.isArray(ficha.enfoque) ? ficha.enfoque : [ficha.enfoque];
+    enfoquesFicha.forEach((enfoque) => {
+      if (enfoque) { // Solo contamos si enfoque tiene un valor
+        enfoques[enfoque] = (enfoques[enfoque] || 0) + 1;
+        enfoques.Total = (enfoques.Total || 0) + 1;
+      }
+    });
+  });
+
+  return enfoques;
+}
+
 
   console.log("ENFOQUES")
   console.log(enfoques)
@@ -225,16 +246,9 @@ function contarEnfoques(fichas){
 
   function contarFormatos(fichas) {
 
-        const formatos = {
-          "Híbrida (retransmisión en directo)": 0,
-          "Mixto (presencial + virtual)": 0,
-          "Presencial": 0,
-          "Virtual sincrónica": 0,
-          "Virtual asincrónica": 0,
-        };
+        const formatos = encontrarLlaves(fichas, "formato")
 
         fichas.forEach((ficha) => {
-          
           formatos[ficha.formato]++;
         });
 
@@ -249,43 +263,14 @@ function contarEnfoques(fichas){
 
   function generarObjetoFormPart(fichas){
 
-    const formatos = {
-      "Híbrida (retransmisión en directo)": 0,
-      "Mixto (presencial + virtual)": 0,
-      "Presencial": 0,
-      "Virtual sincrónica": 0,
-      "Virtual asincrónica": 0,
-      };
+    const formatos = encontrarLlaves(fichas, "formato")
+
 
     fichas.forEach((ficha) => {
 
-          switch (ficha.formato) {
-            case "Híbrida (retransmisión en directo)":
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
-              break;
+             formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
+             formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
 
-            case "Mixto (presencial + virtual)":
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
-              break;
-
-            case "Presencial":
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
-              break;
-
-            case "Virtual sincrónica":
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
-              break;
-              
-            case "Virtual asincrónica":
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.participantes[3]
-              formatos[ficha.formato]=formatos[ficha.formato]+ficha.ponentes[3]
-              break;
-          }
-              
         }
     );
 
@@ -308,6 +293,233 @@ function contarEnfoques(fichas){
   }
 
 
+////////Orientaciónes Estrarégicas - Asistentes - Genero"
+
+const arrayOEAsistentestGenero = procesarDatos(fichas)
+
+function procesarDatos(objetos) {
+  const resultados = {
+    OE1: [0, 0, 0],
+    OE2: [0, 0, 0],
+    OE3: [0, 0, 0],
+    OE4: [0, 0, 0],
+    OE5: [0, 0, 0],
+  };
+
+  objetos.forEach(objeto => {
+    const oe = objeto.CodPlanEstratégico ? `OE${objeto.CodPlanEstratégico.charAt(0)}` : null;
+
+    if (oe && resultados[oe] && objeto.participantes && objeto.participantes.length >= 3) {
+      resultados[oe][0] += objeto.participantes[0] || 0; // Mujeres (posición 0)
+      resultados[oe][1] += objeto.participantes[1] || 0; // Hombres (posición 1)
+      resultados[oe][2] += objeto.participantes[2] || 0; // Otros (posición 2)
+    }
+  });
+
+  const arrayResultados = [];
+  for (let i = 1; i <= 5; i++) {
+    const oe = `OE${i}`;
+    if (resultados[oe] && (resultados[oe][0] > 0 || resultados[oe][1] > 0 || resultados[oe][2] > 0)) {
+      arrayResultados.push([oe, resultados[oe][0], resultados[oe][1], resultados[oe][2]]); // Correcto orden: OE, Mujeres, Hombres, Otros
+    }
+  }
+
+  arrayResultados.unshift(["Orientación estratégica", "Mujeres", "Hombres", "Otros"]);
+
+  return arrayResultados;
+}
+
+/////// ACTIVIDADES PROPIAS y EXTERNAS ////
+function contarActividades(objetos) {
+  let totalActividades = objetos.length;
+  let actividadesExternas = 0;
+
+  for (let objeto of objetos) {
+    if (objeto.externa !== null && objeto.externa !== undefined && objeto.externa !== "") {
+      actividadesExternas++;
+    }
+  }
+
+  let actividadesPropias = totalActividades - actividadesExternas;
+  
+  let object = {
+    "Actividades propias": actividadesPropias,
+    "Actividades externas": actividadesExternas
+  }
+  
+    return object
+}
+
+
+const externasInternas = contarActividades(fichas);
+console.log ("ACTIVIDADES EXTERNAS INTERNAS")
+console.log(externasInternas);
+////////////////////////////////////////////
+
+
+///////////////////////////////////////////////////////////
+//////GENERAR CONTEO DE PAISES PARA GRAFICO DE MAPA /////////
+
+function contarPaises(objetos, paises) {
+  const conteo = {};
+  let otros = 0;
+
+  // Inicializar el conteo para todos los países en la lista
+  for (const pais in paises) {
+    conteo[paises[pais]] = 0;
+  }
+
+  for (const objeto of objetos) {
+    const pais = obtenerCodigoPais(objeto.país);
+    if (pais === "Otro" || pais === "ERRor") {
+      otros++;
+    } else {
+      if (conteo[pais] !== undefined) { // Verificar si el país está en la lista
+        conteo[pais]++;
+      }
+    }
+  }
+
+  // Sumar el conteo de "Otro" a todos los países en la lista
+  for (const pais in conteo) {
+    conteo[pais] += otros;
+  }
+
+  return conteo;
+}
+
+
+const paises = {
+  "AD": "AD",
+  "AR": "AR",
+  "BO": "BO",
+  "BR": "BR",
+  "CL": "CL",
+  "CO": "CO",
+  "CR": "CR",
+  "CU": "CU",
+  "EC": "EC",
+  "SV": "SV",
+  "ES": "ES",
+  "GT": "GT",
+  "HN": "HN",
+  "MX": "MX",
+  "NI": "NI",
+  "PA": "PA",
+  "PY": "PY",
+  "PE": "PE",
+  "PT": "PT",
+  "DO": "DO",
+  "UY": "UY",
+  "VE": "VE"
+};
+
+function convertirObjetoAArray(objeto) {
+  const array = [["País", "Actividades"]]; // Encabezado del array
+
+  for (const pais in objeto) {
+    array.push([pais, objeto[pais]]);
+  }
+
+  return array;
+}
+
+const resultado = contarPaises(fichas, paises);
+var arrayPaises = [convertirObjetoAArray(resultado)];
+arrayPaises = arrayPaises[0];//con esto se quita el array de array (corchetes que lo envuelven)
+console.log("Conteo de países:");
+console.log(arrayPaises);
+
+/////VALOR MINIMO DE ACTIVIDADES//////
+const valoresNumericos = [];
+
+for (let i = 1; i < arrayPaises.length; i++) {
+  valoresNumericos.push(arrayPaises[i][1]);
+}
+
+const valorMinimoActivPorPais = Math.min(...valoresNumericos);
+
+///////////////////////////////////////////////
+////////////////////////////////////////////////
+
+///////////////////////////////////////////////
+///////// CONTAR LINEAS DE ACCIÓN /////////////
+function contarLAs(objetos) {
+  const las = {};
+
+  for (const objeto of objetos) {
+    const codContable = objeto.CodContable;
+
+    if (codContable && typeof codContable === "string") {
+      const la = codContable.substring(0, 5); // Extraer los primeros 3 caracteres
+
+      if (las[la]) {
+        las[la]++;
+      } else {
+        las[la] = 1;
+      }
+    }
+  }
+
+  return las;
+}
+
+const LAs = contarLAs(fichas);
+console.log("LASSSSSSSSSSS");
+console.log(LAs);
+
+const arrayLAs = transformarObjetoEnArray(LAs);
+console.log("Array de LAs:");
+console.log(arrayLAs);
+
+const arrayLAsRes = transformarObjetoconResEnArray(LAs);
+console.log("Array de LAs con resultados:");
+console.log(arrayLAsRes);
+
+function transformarObjetoconResEnArray(objeto) {
+  const claves = Object.keys(objeto);
+  const resultado = {};
+
+  // Agrupar las claves por los tres primeros caracteres
+  claves.forEach((clave) => {
+    const resultadoClave = clave.substring(0, 3);
+    if (!resultado[resultadoClave]) {
+      resultado[resultadoClave] = {};
+    }
+    resultado[resultadoClave][clave] = objeto[clave];
+  });
+
+  // Crear el array de arrays
+  const encabezado = ["Resultado"];
+  claves.forEach((clave) => {
+    encabezado.push(`${clave} (${objeto[clave]})`);
+  });
+  const arrayResultado = [encabezado];
+
+  // Crear una fila para cada resultado
+  Object.keys(resultado).forEach((resultadoClave) => {
+    const fila = [resultadoClave];
+    claves.forEach((clave) => {
+      fila.push(resultado[resultadoClave][clave] || 0);
+    });
+    arrayResultado.push(fila);
+  });
+
+  return arrayResultado;
+}
+function transformarObjetoEnArray(objeto) {
+  const arrayResultado = [["Linea de acción", "Cantidad"]];
+
+  for (const lineaAccion in objeto) {
+    arrayResultado.push([lineaAccion, objeto[lineaAccion]]);
+  }
+
+  return arrayResultado;
+}
+
+///////////////////////////////////////////////////////
+///////////////////////////////////////////////////////
+
 ////ARMADO DE GRUPO DEVUELTO
     const estadisticas = {
       totalActividades, // es un numero
@@ -318,7 +530,14 @@ function contarEnfoques(fichas){
       tipoysubtipos, // definir el tipo y luego seleccionar .subtipo (ej: tipoysubtipos.Comunicación["Total"])
       enfoques,
       formatos,
-      formatoParticipantes
+      formatoParticipantes,
+      arrayOEAsistentestGenero,
+      externasInternas,
+      arrayPaises,
+      valorMinimoActivPorPais,
+      LAs,
+      arrayLAs,
+      arrayLAsRes
     }
 
     return(estadisticas)

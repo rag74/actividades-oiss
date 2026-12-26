@@ -7,7 +7,8 @@ function ActividadesReg({fichas}) {
 const activParticipantes = fichas.map((grupo) => {
     const total = sumParticipantes(grupo);
     const OE = grupo.planEstratégico[0].charAt(0)
-    return { titulo: grupo.titulo, participantes: total, orientación:`OE.${OE}` };
+    const id = grupo.id
+    return { titulo: grupo.titulo, participantes: total, orientación:`OE.${OE}`,id:id};
   });
 
 function sumParticipantes(obj) {
@@ -18,12 +19,12 @@ function obsEstrategico(obj){
   
 }
 
-const nuevosGrupos = activParticipantes.sort((a, b) => b.participantes - a.participantes);
+const nuevosGrupos = activParticipantes.sort((a, b) => b.CodContable - a.CodContable);
 
-const arrayData = [[`<div class="Ttable red">Actividad</div>`,"Participantes totales","OE"]];
+const arrayData = [[`<div class="Ttable red">Actividad</div>`,"Participantes totales","OE","IDentificacion"]];
 
 nuevosGrupos.forEach((grupo) => {
-  arrayData.push([`<div class="Ttable">${grupo.titulo}</div>`, grupo.participantes, grupo.orientación]);
+  arrayData.push([`<div class="Ttable">${grupo.titulo}</div>`, grupo.participantes, grupo.orientación, grupo.id]);
 });
 
 
@@ -77,7 +78,7 @@ const formatters = [
             filterColumnIndex: 0,
             matchType: "any", // 'prefix' | 'exact',
             ui: {
-              label: "Search by name",
+              label: "Buscar por nombre",
             },
           },
         },
@@ -88,7 +89,7 @@ const formatters = [
           filterColumnIndex: 1,
           ui: {
             labelStacking: "vertical",
-            label: "Años",
+            label: "Participantes",
             allowTyping: false,
             allowMultiple: false,
             format: "#",

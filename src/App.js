@@ -2,6 +2,7 @@ import React from 'react';
 import './App.css';
 import Router from "./pages/Router";
 import { UserAuthContextProvider } from "./context/UserAuthContext"
+//import EditorQuill from './components/EditorQuill/EditorQuill';
 
 function App() {
 
@@ -10,12 +11,11 @@ function App() {
 
   return (
     <>
-      <UserAuthContextProvider>
+     <UserAuthContextProvider>
         <Router>
           <App></App>
         </Router>
       </UserAuthContextProvider>
-
     </>
   );
 }

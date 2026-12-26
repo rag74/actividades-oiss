@@ -67,7 +67,7 @@ function TortaFormReg ({stats, title}) {
 
           
           arrays.push(
-            [`${propiedad} (${objeto[propiedad]})`, objeto[propiedad],`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${porcentaje}%)</strong></p></div>`]
+            [`${propiedad}: ${porcentaje}%`, objeto[propiedad],`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${porcentaje}%)</strong></p></div>`]
             );
         }
       

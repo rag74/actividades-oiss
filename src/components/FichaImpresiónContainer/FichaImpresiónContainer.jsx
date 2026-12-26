@@ -6,6 +6,7 @@ import { useParams , useNavigate} from "react-router-dom";
 import FichaImpresión from "../FichaImpresión/FichaImpresión";
 import db from '../../firebase';
 import SkeletonFicha from "../SkeletonFicha/SkeletonFicha";
+import PrintWrapper from "../PrintWrapper/PrintWrapper";
 
 
 function FichaImpresiónContainer({user,userNIVEL}) {
@@ -18,14 +19,19 @@ function FichaImpresiónContainer({user,userNIVEL}) {
 
     const nivelUsuarioS = JSON.parse(localStorage.getItem('nivelUsuario'));
 
-    console.log("ActividadContainer")
+    /*console.log("ActividadContainer")
     console.log(user)
     console.log(user.uid)
     console.log(userNIVEL)
     console.log(REG)
-    console.log(ID)
+    console.log(ID)*/
 
     const [autorizado, setAutorizado] = useState(false)
+
+    /*SCROLL TO TOP*/
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, [])
 
     useEffect(() => {
        async function getDocumento(){
@@ -40,7 +46,7 @@ function FichaImpresiónContainer({user,userNIVEL}) {
           }
           setLoading(false)
         }
-        if (nivelUsuarioS.region === REG || nivelUsuarioS.administrador === true) 
+        if (nivelUsuarioS?.region === REG || nivelUsuarioS?.administrador === true) 
         {setAutorizado(true)} else {setAutorizado(false)}
         setLoading(false)
       
@@ -56,15 +62,15 @@ function FichaImpresiónContainer({user,userNIVEL}) {
 
 
     return (
-      <>
-      {loading ? <SkeletonFicha/> 
-              :
-                <div className="contenedor">
-                  <FichaImpresión nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} recupero = {recupero} loading ={loading}/>
-                </div>
-        }
+      <PrintWrapper orientation="portrait" margin="0.8cm">
+        {loading ? <SkeletonFicha/> 
+                :
+                  <div className="contenedor">
+                    <FichaImpresión nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} recupero = {recupero} loading ={loading}/>
+                  </div>
+          }
   
-      </>
+      </PrintWrapper>
     
     );
   }

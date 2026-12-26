@@ -1,3 +1,13 @@
 a.disabled {
     pointer-events: none;
 }
+
+.fondoCel {
+    background-color: #e4edff;
+}
+
+.viñetaStats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

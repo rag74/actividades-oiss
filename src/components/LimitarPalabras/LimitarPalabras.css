@@ -15,3 +15,17 @@ button i:hover {
     cursor: pointer;
     opacity: 1;
 }
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .printOnly {
+    display: block;
+  }
+
+  .printHide {
+    display: none;
+  }
+}

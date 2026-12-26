@@ -1,0 +1,34 @@
+.qr-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0px 4px;
+  background-color: #ffffff;
+  max-width: fit-content;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.qr-wrapper {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.qr-texto {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: #374151;
+  font-weight: 500;
+  width: 160px;
+}
+
+@media print {
+  .qr-contenedor {
+    display: flex !important;
+    background-color: #ffffff !important;
+  }
+
+  .qr-texto {
+    color: #374151 !important;
+  }
+}

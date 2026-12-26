@@ -3,6 +3,8 @@
 
 .modal{
   background-color: rgb(97 97 97 / 50%);
+    backdrop-filter: blur(1px); /* Difumina lo que está detrás */
+  -webkit-backdrop-filter: blur(1px); /* Compatibilidad con Safari */
   top: 0;
   right: 0;
   bottom: 0;
@@ -21,7 +23,7 @@
 .modal-contenido{
   background-color: rgb(255, 255, 255);
   min-width: 300px;
-  max-width: 400px;
+  max-width: 450px;
   position: relative;
   border-radius: 10px;
   font-family: 'Inter', sans-serif;
@@ -100,9 +102,10 @@
   }
 
   input.inputCode {
-    width: 32px;
+    width: 40px;
     font-size: 18px;
-    margin-left:0
+    margin-left: 0;
+    text-align: center;
   }
 
 .warn {

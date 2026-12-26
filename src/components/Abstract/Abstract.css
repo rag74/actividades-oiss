@@ -1,0 +1,63 @@
+.abstract-container {
+    margin: 10px 0;
+    width: 100%;
+    display: contents
+  }
+  
+  .abstract-label {
+    display: flex;
+
+    cursor: pointer;
+  }
+  
+
+  
+  .abstract-label .symbol {
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+    margin-left: 5px;
+  }
+  
+  .abstract-label.expanded .symbol {
+    transform: rotate(45deg);
+  }
+  
+  .abstract-textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+
+    font-size: 15px;
+    line-height: 1.4;
+    resize: vertical;
+    box-sizing: border-box;
+  }
+  
+ 
+  
+  .counter-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    color: #666;
+    font-size: 12px;
+  }
+  
+  .word-counter {
+    font-weight: normal;
+  }
+  
+  .word-counter.limit-exceeded {
+    color: #d9534f;
+    animation: shake 0.5s;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-2px); }
+    40%, 80% { transform: translateX(2px); }
+  }

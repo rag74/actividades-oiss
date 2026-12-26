@@ -18,16 +18,7 @@ a {
     z-index: 999;
 }
 
-.buttonNew {
-    background-color: #258fdb;
-    border-radius: 5px;
-    color: #fff;
-    font-weight: 500;
-    line-height: 25px;
-    margin: 5px;
-    padding: 5px 15px;
-    text-align: center;
-}
+
 
 .buttonNew:hover {
     cursor: pointer;

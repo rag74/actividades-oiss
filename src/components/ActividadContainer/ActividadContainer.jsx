@@ -6,12 +6,13 @@ import { useParams , useNavigate} from "react-router-dom";
 import Actividad from "../Actividad/Actividad";
 import db from '../../firebase';
 import SkeletonFicha from "../SkeletonFicha/SkeletonFicha";
+import PrintWrapper from "../PrintWrapper/PrintWrapper";
 
 
 function ActividadContainer({user,userNIVEL}) {
 
   const {admin} = useUserAuth();
-  const {REG, ID} = useParams()
+  const {REG, ANIO, ID} = useParams()
   const navigate = useNavigate()
   const [recupero, setRecupero] = useState()
   const [loading, setLoading] = useState(true)
@@ -23,12 +24,13 @@ function ActividadContainer({user,userNIVEL}) {
     console.log(user.uid)
     console.log(userNIVEL)
     console.log(REG)
+    console.log(ANIO)
     console.log(ID)
 
     const [autorizado, setAutorizado] = useState(false)
 
     useEffect(() => {
-       async function getDocumento(){
+       async function getDocumento(){ 
         if(ID!=null){
           const docRef = doc(db, "repositorioFichas", ID);
           const docSnap = await getDoc(docRef);
@@ -40,7 +42,7 @@ function ActividadContainer({user,userNIVEL}) {
           }
           setLoading(false)
         }
-        if (nivelUsuarioS.region === REG || nivelUsuarioS.administrador === true) 
+        if ((nivelUsuarioS?.region === REG && nivelUsuarioS?.nivel == 1) || nivelUsuarioS?.userUID === recupero?.creador[1] || nivelUsuarioS?.administrador === true || nivelUsuarioS?.region === REG && !recupero) 
         {setAutorizado(true)} else {setAutorizado(false)}
         setLoading(false)
       
@@ -56,21 +58,20 @@ function ActividadContainer({user,userNIVEL}) {
 
 
     return (
-      <>
-      {loading ? <SkeletonFicha/> 
-              :
-                autorizado ? 
-                <div className="contenedor">
-                  <Actividad ID = {ID} nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} recupero = {recupero} loading ={loading}/>
-                </div>
+      <PrintWrapper orientation="portrait" margin="0.8cm">
+        {loading ? <SkeletonFicha/> 
                 :
-                <div className="contenedor noAutorizado">
-                  <h3>USUARIO NO AUTORIZADO</h3>
-                  <i class="fa-solid fa-circle-left" onClick={goBack}></i>
-                </div>
-        }
-  
-      </>
+                  autorizado ? 
+                  <div className="contenedor">
+                    <Actividad ID = {ID} nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} recupero = {recupero} loading ={loading} YEAR={ANIO}/>
+                  </div>
+                  :
+                  <div className="contenedor noAutorizado">
+                    <h3>USUARIO NO AUTORIZADO</h3>
+                    <i class="fa-solid fa-circle-left" onClick={goBack}></i>
+                  </div>
+          }
+      </PrintWrapper>
     
     );
   }

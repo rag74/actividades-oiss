@@ -11,35 +11,6 @@ function TortaSubTipoReg({stats, title}) {
 
     const objetoOrdenado = ordenarObjeto(stats);
     const data = crearArraysData(objetoOrdenado)
-
-
-    const colors = ["adb2eb","a5e381","ffe587","c6e3e6","58adb2","7465A2"]
-
-     const options = {
-        title: `${title}`,
-        titleTextStyle: {
-            fontSize: 15,
-        },
-        pieHole: 0.4,
-        is3D: false,
-        legend: {
-            position: "left"
-          },
-        legendTextStyle: {
-            fontSize: 13,
-        },
-        chartArea:{
-            left:5,
-            right: 5,
-            top: 60,
-            bottom: 10},
-        colors: colors,
-        selectionMode: "multiple",
-        tooltip: {
-            trigger: "focus",
-            isHtml: true,
-          },
-      };
       
 
       function ordenarObjeto(objeto) {
@@ -59,26 +30,67 @@ function TortaSubTipoReg({stats, title}) {
         const arrays = [["Subtipo","Cantidad",{type: 'string',label: 'Tooltip Chart',role: 'tooltip','p': {'html': true}}]];
       
         for (const propiedad in objeto) {
-          if (propiedad === "Otros"|| propiedad === "Total") {
-            continue; // Ignorar la propiedad "Otros" o "Total" por ahora
+            if (propiedad === "Otros"|| propiedad === "Total") {
+              continue; // Ignorar la propiedad "Otros" o "Total" por ahora
+            }
+
+            var porcentaje =  (objeto[propiedad]*100/total).toFixed(1)//Math.round((objeto[propiedad] / total) * 1000) / 10
+
+         if (title === "Enfoques transversales" || title.includes("Subtipos") || title.includes("externas")){
+                arrays.push(
+                  [`${propiedad}: (${objeto[propiedad]})`, objeto[propiedad],`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${porcentaje}%)</strong></p></div>`]
+                  );
+
+            } else {   
+
+                arrays.push(
+                  [`${propiedad}: ${porcentaje}%`, objeto[propiedad],`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${porcentaje}%)</strong></p></div>`]
+                  );
+                }
+
           }
-
-          var porcentaje =  (objeto[propiedad]*100/total).toFixed(1)//Math.round((objeto[propiedad] / total) * 1000) / 10
-
-          
-          arrays.push(
-            [`${propiedad} (${objeto[propiedad]})`, objeto[propiedad],`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${porcentaje}%)</strong></p></div>`]
-            );
-        }
       
-        // Agregar la propiedad "Otros" al final
-        if (objeto.hasOwnProperty("Otros")) {
-          arrays.push([`Otros (${objeto.Otros})`, objeto.Otros,`<div class="toolTipPie"><p>Otros</p><p><strong>${objeto.Otros} (${porcentaje}}%)</strong></p></div>`]);
-        }
+
+            // Agregar la propiedad "Otros" al final
+            if (objeto.hasOwnProperty("Otros")) {
+              arrays.push([`Otros (${objeto.Otros})`, objeto.Otros,`<div class="toolTipPie"><p>Otros</p><p><strong>${objeto.Otros} (${porcentaje}}%)</strong></p></div>`]);
+            }
       
         return arrays;
       }
 
+    var position = "left"
+    /*if (title.includes("externas")){
+        position = "right"
+    }*/
+
+    const colors = ["adb2eb","a5e381","ffe587","c6e3e6","58adb2","7465A2"]
+
+     const options = {
+        title: `${title}`,
+        titleTextStyle: {
+            fontSize: 15,
+        },
+        pieHole: 0.4,
+        is3D: false,
+        legend: {
+            position: position
+          },
+        legendTextStyle: {
+            fontSize: 13,
+        },
+        chartArea:{
+            left:5,
+            right: 5,
+            top: 60,
+            bottom: 10},
+        colors: colors,
+        selectionMode: "multiple",
+        tooltip: {
+            trigger: "focus",
+            isHtml: true,
+          },
+      };
       
       
   return (
@@ -93,7 +105,3 @@ function TortaSubTipoReg({stats, title}) {
 }
 
 export default TortaSubTipoReg
-
-/*
-`<div class="toolTipPie"><p>${propiedad}</p><p><strong>${objeto[propiedad]} (${objeto[propiedad]}%)</strong></p></div>`
-*/

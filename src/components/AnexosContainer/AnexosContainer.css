@@ -1,0 +1,70 @@
+.spinnerRound {
+    display: flex;
+    justify-content: space-between;
+
+    flex-direction: column;
+    align-items: center;
+}
+
+.anexosCont {
+    display: flex;
+    margin-bottom: 25px;
+
+    align-items: center;
+    flex-direction: column;
+}
+
+.minW170 {
+    width: 170px;
+    margin-bottom: 0px !important;
+    margin-top: 24px !important;
+}
+
+.buttonUp {
+    background-color: #258fdb;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 500;
+    line-height: 25px;
+    margin: 5px;
+    padding: 5px 15px;
+    text-align: center;
+    font-weight: 300;
+
+}
+
+.anexosDiv{
+    display: flex;
+    flex-direction: row;
+    font-size: 16px;
+    color: #676767;
+    padding: 3px 24px !important;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.anexosDiv p {
+    text-align: right;
+    margin-right: 15px;
+}
+
+.anexosDiv a {
+    color: #676767;
+    text-decoration: none;
+}
+
+.contprueba {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.invisible-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    cursor: not-allowed;
+  }

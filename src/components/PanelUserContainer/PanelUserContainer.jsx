@@ -1,73 +1,83 @@
 import React, { useEffect, useState } from "react";
 import './PanelUserContainer.css';
+import { Link, useNavigate , useLocation} from 'react-router-dom';
 import {useUserAuth} from '../../context/UserAuthContext';
 import db from "../../firebase";
 import { collection, query, getDoc, getDocs, where, doc } from 'firebase/firestore';
 import PanelUser from '../PanelUser/PanelUser'
+import PanelStatsAnuario from '../PanelStatsAnuario/PanelStatsAnuario'
 import MyLoader from "../Loaders/MyLoader";
 
 
-function PanelUserContainer ({user,userNIVEL}) {
+function PanelUserContainer({ user, userNIVEL }) {
+  const [userLevels, setUserLevels] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const [userLevels, setUserLevels] = useState([])
-  const [loading, setLoading] = useState(true)
-    console.log("UserHubContainer usuario y niveles")
-    console.log(user.metadata)
-    console.log(user.uid)
-    console.log(userLevels)
+  // Blindaje: si no hay location o user, no revientes
+  const pathname = location?.pathname ?? '';
+  const isAnuario = pathname.includes('ANUARIO');
 
-    
-    useEffect(() => {
-      if (userNIVEL){
-        setUserLevels(userNIVEL)
-        setLoading(false)
-      } else {
-      async function getLevels() {
+  useEffect(() => {
+    if (!user?.uid) {
+      setLoading(false);
+      return;
+    }
+
+    if (userNIVEL) {
+      setUserLevels(userNIVEL);
+      setLoading(false);
+      return;
+    }
+
+    if (isAnuario) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function getLevels() {
+      try {
         const docRef = doc(db, "nivelesUsuarios", user.uid);
         const docSnap = await getDoc(docRef);
-        console.log("console log DOCSNAP.DATA")
-        console.log(docSnap.data())
-        setUserLevels(docSnap.data())
-        setLoading(false)
+        if (!cancelled) {
+          setUserLevels(docSnap.data() ?? {}); // evita undefined
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-      getLevels()
     }
-    }, [user]);
 
-    var yearLink = new Date()
-    yearLink = yearLink.getFullYear()
+    getLevels();
+    return () => { cancelled = true; };
+  }, [user, userNIVEL, isAnuario]);
 
+  const yearLink = new Date().getFullYear();
 
-    console.log("niveles usuario")
-    console.log(userLevels.nivel)
-    console.log("usuario COMPLETO")
-    console.log(userLevels)
-
-    return (
-      <div className='contenedor'>
-      { loading ? 
-          
-          <div className="panel">
-            <div className="viñeta">
-              <MyLoader />
-            </div>  
-            <div className="viñeta">
-              <MyLoader />
-            </div>
-            <div className="viñeta">
-              <MyLoader />
-            </div>
-          </div>
-        
-        :
-
-          <div className="panel">
-              <PanelUser userLevels={userLevels} user={user} yearLink = {yearLink}/>  
-          </div>
-      }
-      </div>
-    );
-  }
+  return (
+    <div className='contenedor'>
+      {loading ? (
+        <div className="panel">
+          <div className="viñeta"><MyLoader /></div>
+          <div className="viñeta"><MyLoader /></div>
+          <div className="viñeta"><MyLoader /></div>
+        </div>
+      ) : !isAnuario ? (
+        <div className="panel">
+          <PanelUser userLevels={userLevels} user={user} yearLink={yearLink} />
+        </div>
+      ) : (
+        <div className="panel">
+          <PanelStatsAnuario yearLink={yearLink} />
+        </div>
+      )}
+    </div>
+  );
+}
 
   export default PanelUserContainer;
 

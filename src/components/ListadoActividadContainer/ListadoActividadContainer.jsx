@@ -13,6 +13,7 @@ function ListadoActividadContainer({user,userNIVEL}) {
   console.log("userNIVEL")
   console.log(userNIVEL)
 
+
   const {codigosPlan, reload} = useUserAuth()
   const {YEAR,REG} = useParams()
   console.log(YEAR,REG)
@@ -23,16 +24,23 @@ function ListadoActividadContainer({user,userNIVEL}) {
   const [update, setUpdate] = useState(false)
   
   const nivelUsuarioS = JSON.parse(localStorage.getItem('nivelUsuario'));
+  console.log("nivelUsuarioS reconocido en ListadoActividadContainer:")
   console.log(nivelUsuarioS)
   const [autorizado, setAutorizado] = useState(false)
  
   const [enCurso, setEncurso] = useState(false)
+  const [hayCiapat, setHayCiapat] = useState(false)
+  const [hayExternas, setHayExternas] = useState(false)
+  const [hayFichaIncompleta, setHayFichaIncompleta] = useState(false)
   const [aniosUnicos, setAniosUnicos] = useState()
 
   const setReload1 = ""
 
   console.log(reload)
   console.log(codigosPlan)
+
+
+
 
   useEffect(() => {
     async function getFichas() {
@@ -41,13 +49,22 @@ function ListadoActividadContainer({user,userNIVEL}) {
             
         let arr = []
         let arrBotones = []
-      
-              const q = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "publicada"), where("delegación", "==", REG))
+        var q
+        var r
 
-              const r = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "encurso"), where("delegación", "==", REG))
-              /*const q = query(collection(db, "repositorioFichas"), where("tipoFicha", "!=", "publicada")/*,where("delegación", "==", REG))
-              ,where("periodos", "array-contains", 2025)
-              */
+              if (REG != "CPTAR") {
+      
+                  q = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "publicada"), where("delegación", "==", REG))
+
+                  r = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "encurso"), where("delegación", "==", REG))
+                  /*const q = query(collection(db, "repositorioFichas"), where("tipoFicha", "!=", "publicada")/*,where("delegación", "==", REG))
+                  ,where("periodos", "array-contains", 2025)
+                  */
+              } else {
+                  q = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "publicada"), where("organizadorDetalle", "==", "CIAPAT-AR"))
+
+                  r = query(collection(db, "repositorioFichas")/*,where("período", "array-contains", +YEAR)*/,where("tipoFicha", "==", "encurso"), where("organizadorDetalle", "==", "CIAPAT-AR"))
+              }
               
 
               let querySnapshot = await getDocs(q)
@@ -76,8 +93,9 @@ function ListadoActividadContainer({user,userNIVEL}) {
               console.log("resultado del array:")
               /*hacer el sort por fecha final*/ 
               arr.sort((a,b) => (b.fechafinal > a.fechafinal) ? 1 : -1);
-              /*luego hacer el sort por codigo*/ 
-              arr.sort((a,b) => (b.CodContable < a.CodContable) ? 1 : -1);
+              /*luego hacer el sort por codigo, teniendo en cuenta los subpuntos numericos*/ 
+              arr.sort((a, b) => a.CodContable.localeCompare(b.CodContable, undefined, { numeric: true }));
+              //arr.sort((a,b) => (b.CodContable < a.CodContable) ? 1 : -1);
 
               setFichas(arr)
               console.log(arr);
@@ -87,20 +105,36 @@ function ListadoActividadContainer({user,userNIVEL}) {
               console.log(hayEnCurso)
               setEncurso(hayEnCurso)
 
+              const Ciapat = arr.some(documento => documento.organizadorDetalle === "CIAPAT-AR");
+              console.log("HAY CIAPAT?")
+              console.log(Ciapat)
+              setHayCiapat(Ciapat)
 
-              // buscar años únicos para botones (2024-2030)
+              const Externas = arr.some(documento => documento.externa !== "" && documento.externa !== undefined);
+              console.log("HAY EXTERNAS?")
+              console.log(Externas)
+              setHayExternas(Externas)
+
+              const Incompletas = arr.some(documento => documento.descripción === "FICHA CON POCA INFORMACIÓN" || documento.descripción === "-");
+              console.log("HAY INCOMPLETAS?")
+              console.log(Incompletas)
+              setHayFichaIncompleta(Incompletas)
+
+              // buscar años únicos para generar botones de barra (2023-2030) - prueba
               const allYears = arrBotones.reduce((acc, doc) => {
                 return acc.concat(doc.período);
               }, []);
-              const filteredYears = allYears.filter(year => year >= 2023 && year <= 2030);
+              const filteredYears = allYears.filter(year => year >= 2024 && year <= 2030);
               const uniqueYears = [...new Set(filteredYears)]
+              uniqueYears.sort((a, b) => a - b);
               console.log("Años unicos")
               console.log(uniqueYears)
               setAniosUnicos(uniqueYears)
           
 
               //Autorizado?
-              if (nivelUsuarioS.region === REG || nivelUsuarioS.administrador === true) 
+              //if (nivelUsuarioS.region === REG || nivelUsuarioS.administrador === true) <== ESTO ES PARA VER SOLO LAS FICHAS DE LA PROPIA REGION o ADMIN
+              if (nivelUsuarioS?.region === REG || (nivelUsuarioS?.nivel !== undefined && nivelUsuarioS.nivel < 2) ) 
                     {setAutorizado(true)} else {setAutorizado(false)}
               
             setUpdate(false)        
@@ -139,7 +173,7 @@ function ListadoActividadContainer({user,userNIVEL}) {
               :
                 autorizado ? 
                 <div className="contenedor listadoActividad">
-                  <ListadoActividades nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} YEAR = {YEAR} fichas = {fichas} loading = {loading} codigosPlan = {codigosPlan} enCurso = {enCurso} aniosUnicos ={aniosUnicos}/>
+                  <ListadoActividades nivelUsuarioS = {nivelUsuarioS} user = {user} REG = {REG} YEAR = {YEAR} fichas = {fichas} setFichas={setFichas} loading = {loading} codigosPlan = {codigosPlan} enCurso = {enCurso} aniosUnicos ={aniosUnicos} hayCiapat = {hayCiapat} hayExternas = {hayExternas} hayFichaIncompleta = {hayFichaIncompleta}/>
                 </div>
                 :
                 <div className="contenedor noAutorizado">
@@ -148,7 +182,7 @@ function ListadoActividadContainer({user,userNIVEL}) {
                 </div>
         }
       {update && <Updating/>}
-   </>
+    </>
   )
 }
 

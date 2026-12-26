@@ -7,10 +7,100 @@
     flex-wrap: wrap;
 }
 
-.contResp {
-    padding: 0;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
+
+.mt-50stats  {
 }
+
+
+.marcoStats h1 {
+ display: none;
+}
+
+.contResp {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    height: max-content;
+    width: 100%;
+    overflow: hidden;
+    /*border: 1px solid black;*/
+    position: relative; /* Importante para posicionar al hijo dentro */
+    overflow: hidden; /* Oculta el contenido que se salga del div padre */
+}
+
+.moverDentro{
+    /*border: 1px solid black;*/
+    height: 600px; /* Altura inicial del div hijo */
+    width: 100%; /* Ancho inicial del div hijo */
+    background-color: lightblue;
+    position: absolute; /* Permite mover el div hijo libremente */
+    /*bottom: 0; /* Posiciona el div hijo en la parte inferior del padre */
+    overflow: hidden;
+    bottom: 250px;
+    left: 150px;
+    z-index: 900;
+}
+
+
+.rectan {
+    background-color: rgb(255, 255, 255);
+    position: absolute; 
+    height: 600px;
+    width: 220px;
+    z-index: 1000;
+    right: 0;
+
+}
+
+.titleContResp {
+    text-anchor: start;
+    font-family: Arial;
+    font-size: 15px;
+    font-weight: bold;
+    stroke: none;
+    stroke-width: 0;
+    fill: rgb(0, 0, 0);
+    padding-left: 10%;
+    padding-bottom: 10px;
+}
+
+.bajadaMapa{
+    position: absolute;
+    font-size: 15px;
+    font-weight:400;
+    bottom: 200px;
+    left: 160px;
+    z-index: 2000;
+    max-width: 500px;
+
+}
+.nuevo-corte {
+    page-break-after: always;
+  }
+
+@media print {
+    .marcoStats{
+        visibility: visible;
+        margin-top: -50px;
+    }
+
+    .marcoStats h1 {
+        display: block;
+       }
+    
+    .separadorChart{
+        display: none;
+    }
+
+    .mt-50stats  {
+        display: block;
+        margin-top: 50px;
+    }
+
+    .minHeightStats {
+        min-height: 500px;
+    }
+}
+

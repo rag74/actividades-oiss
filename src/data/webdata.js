@@ -1,6 +1,6 @@
 export const destinatarios = ['Asesores/as','Docentes academia','Estudiantes','Personal instituciones públicas','Personal entidades sin ánimo de lucro','Personal experto','Personal OISS','Personal organismos internacionales','Personal sector privado','Público en general','Representantes gubernamentales','Representantes instituciones miembros de la OISS','Representantes instituciones públicas','Representantes organismos internacionales','Representantes sector privado']
  
-export const iberoamerica =['Andorra','Argentina','Bolivia','Brasil','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','España','Guatemala','Guinea Ecuatorial','Honduras','México','Nicaragua','Panamá','Paraguay','Perú','Portugal','Puerto Rico','República Dominicana','Uruguay','Venezuela','Otros']
+export const iberoamerica =['Andorra','Argentina','Bolivia','Brasil','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','España','Guatemala','Guinea Ecuatorial','Honduras','México','Nicaragua','Panamá','Paraguay','Perú','Portugal','Puerto Rico','República Dominicana','Uruguay','Venezuela','Otro']
 
 export const OISSCentro = { "SG":"SG Secretaría General",
                             "CRCAC":"CR Centro América y Caribe",
@@ -32,11 +32,10 @@ export const codigosPlan = [{"cod": "1.1.1.","desc": "Promoción del reconocimie
                             {"cod": "1.1.2.","desc": "Fomento de la sostenibilidad de la Seguridad Social"},
                             {"cod": "1.1.3.","desc": "Actualización del Banco de Información de los Sistemas de Seguridad Social Iberoamericanos (BISSI)"},
                             {"cod": "1.1.4.","desc": "Promoción de medidas para la equidad de género"},
-                            {"cod": "1.1.5.","desc": "Promoción de la educación y sensibilización de los agentes de seguridad social y la ciudadanía"},
 
                             {"cod": "1.2.1.","desc": "Fomento del acceso a los mercados laborales y la formalización laboral"},
                             {"cod": "1.2.2.","desc": "Promoción de la seguridad y salud en el trabajo"},
-                            {"cod": "1.2.3.","desc": "Promoción de las prestaciones por desempleo"},
+                            
 
                             {"cod": "2.1.1.","desc": "Promoción de la firma y aplicación del Convenio Multilateral Iberoamericano de Seguridad Social (CMISS)"},
                             {"cod": "2.1.2.","desc": "Promoción de acuerdos subregionales de seguridad social (Sica, Mercosur, Comunidad Andina)"},
@@ -46,27 +45,30 @@ export const codigosPlan = [{"cod": "1.1.1.","desc": "Promoción del reconocimie
                             {"cod": "3.1.2.","desc": "Reducción de los niveles de judicialización de la seguridad social"},
                             {"cod": "3.1.3.","desc": "Promoción de la transformación digital de la seguridad social"},
                             {"cod": "3.1.4.","desc": "Gestión de la comunicación en los sistemas de seguridad social (interna, externa, y atención a la ciudadanía)"},
+                            {"cod": "3.1.5.","desc": "Promoción de la educación y sensibilización de los agentes de seguridad social y la ciudadanía"},
 
                             {"cod": "4.1.1.","desc": "Promoción de la atención primaria de salud"},
-                            {"cod": "4.2.1.","desc": "Promoción de la calidad y humanización de la asistencia sanitaria"},
-                            {"cod": "4.2.2.","desc": "Fortalecimiento de los Órganos reguladores y de control de los sistemas sanitarios"},
+ 
+                            {"cod": "4.2.1.","desc": "Promoción de la calidad y humanización de los servicios de salud"},
+                            {"cod": "4.2.2.","desc": "Fortalecimiento de los Órganos reguladores y de control de los sistemas de salud"},
                             {"cod": "4.2.3.","desc": "Promoción de mecanismos de inspección, vigilancia y control"},
                             {"cod": "4.2.4.","desc": "Promoción de la economía de la salud"},
+
                             {"cod": "4.3.1.","desc": "Fomento de los sistemas de Farmacovigilancia y la farmacoepidemiologia"},
 
                             {"cod": "5.1.1.","desc": "Fomento de políticas públicas sociales, ampliando su cobertura y suficiencia de prestaciones"},
                             {"cod": "5.1.2.","desc": "Promoción de sistemas de servicios sociales de calidad"},
                             {"cod": "5.1.3.","desc": "Atención especializada a colectivos de especial vulnerabilidad"},
+                            
                             {"cod": "5.2.1.","desc": "Promoción de sistemas de atención a la dependencia, autonomía personal y de cuidados"},
 
-                            {"cod": "1.1.","desc": "Fortalecimiento de la comunicación con las instituciones (BIOISS, web, etc.)"},
-                            {"cod": "1.2.","desc": "Realización de las reuniones estatutarias"},
-                            {"cod": "1.3.","desc": "Coordinación con entidades y agentes clave"},
+                            {"cod": "6.1.1.","desc": "Fortalecimiento de la comunicación con las instituciones (BIOISS, web, etc.)"},
+                            {"cod": "6.1.2.","desc": "Realización de las reuniones estatutarias"},
+                            {"cod": "6.1.3.","desc": "Coordinación con entidades y agentes clave"},
                             
-                            {"cod": "2.1.","desc": "Promoción de sistemas de gestión del conocimiento"},
-                            {"cod": "2.2.","desc": "Avanzar en la implementación de sistemas de gestión orientada a resultados de desarrollo"},
-                            {"cod": "2.3.","desc": "Promoción de digitalización y modernización de los sistemas"},
-
+                            {"cod": "6.2.1.","desc": "Promoción de sistemas de gestión del conocimiento"},
+                            {"cod": "6.2.2.","desc": "Avanzar en la implementación de sistemas de gestión orientada a resultados de desarrollo"},
+                            {"cod": "6.2.3.","desc": "Promoción de digitalización y modernización de los sistemas"},
 
                             ]
 
@@ -148,6 +150,51 @@ export const codigosPresupuesto = [
 
 
 /*
+CODIGOS PLAN VIEJO VER 0.1
+
+export const codigosPlan = [{"cod": "1.1.1.","desc": "Promoción del reconocimiento constitucional y desarrollo legislativo"},
+                            {"cod": "1.1.2.","desc": "Fomento de la sostenibilidad de la Seguridad Social"},
+                            {"cod": "1.1.3.","desc": "Actualización del Banco de Información de los Sistemas de Seguridad Social Iberoamericanos (BISSI)"},
+                            {"cod": "1.1.4.","desc": "Promoción de medidas para la equidad de género"},
+                            {"cod": "1.1.5.","desc": "Promoción de la educación y sensibilización de los agentes de seguridad social y la ciudadanía"},
+
+                            {"cod": "1.2.1.","desc": "Fomento del acceso a los mercados laborales y la formalización laboral"},
+                            {"cod": "1.2.2.","desc": "Promoción de la seguridad y salud en el trabajo"},
+                            {"cod": "1.2.3.","desc": "Promoción de las prestaciones por desempleo"},
+
+                            {"cod": "2.1.1.","desc": "Promoción de la firma y aplicación del Convenio Multilateral Iberoamericano de Seguridad Social (CMISS)"},
+                            {"cod": "2.1.2.","desc": "Promoción de acuerdos subregionales de seguridad social (Sica, Mercosur, Comunidad Andina)"},
+                            {"cod": "2.1.3.","desc": "Promoción de acuerdos con otras áreas geográficas"},
+                            
+                            {"cod": "3.1.1.","desc": "Promoción de la buena gobernanza de los sistemas nacionales de seguridad social"},
+                            {"cod": "3.1.2.","desc": "Reducción de los niveles de judicialización de la seguridad social"},
+                            {"cod": "3.1.3.","desc": "Promoción de la transformación digital de la seguridad social"},
+                            {"cod": "3.1.4.","desc": "Gestión de la comunicación en los sistemas de seguridad social (interna, externa, y atención a la ciudadanía)"},
+
+                            {"cod": "4.1.1.","desc": "Promoción de la atención primaria de salud"},
+                            {"cod": "4.2.1.","desc": "Promoción de la calidad y humanización de la asistencia sanitaria"},
+                            {"cod": "4.2.2.","desc": "Fortalecimiento de los Órganos reguladores y de control de los sistemas sanitarios"},
+                            {"cod": "4.2.3.","desc": "Promoción de mecanismos de inspección, vigilancia y control"},
+                            {"cod": "4.2.4.","desc": "Promoción de la economía de la salud"},
+                            {"cod": "4.3.1.","desc": "Fomento de los sistemas de Farmacovigilancia y la farmacoepidemiologia"},
+
+                            {"cod": "5.1.1.","desc": "Fomento de políticas públicas sociales, ampliando su cobertura y suficiencia de prestaciones"},
+                            {"cod": "5.1.2.","desc": "Promoción de sistemas de servicios sociales de calidad"},
+                            {"cod": "5.1.3.","desc": "Atención especializada a colectivos de especial vulnerabilidad"},
+                            {"cod": "5.2.1.","desc": "Promoción de sistemas de atención a la dependencia, autonomía personal y de cuidados"},
+
+                            {"cod": "1.1.","desc": "Fortalecimiento de la comunicación con las instituciones (BIOISS, web, etc.)"},
+                            {"cod": "1.2.","desc": "Realización de las reuniones estatutarias"},
+                            {"cod": "1.3.","desc": "Coordinación con entidades y agentes clave"},
+                            
+                            {"cod": "2.1.","desc": "Promoción de sistemas de gestión del conocimiento"},
+                            {"cod": "2.2.","desc": "Avanzar en la implementación de sistemas de gestión orientada a resultados de desarrollo"},
+                            {"cod": "2.3.","desc": "Promoción de digitalización y modernización de los sistemas"},
+
+                            ]
+
+
+
 1.1.1.1. Personas adultas mayores
 1.1.1.2. Discapacidad
 1.1.1.3. CIAPAT

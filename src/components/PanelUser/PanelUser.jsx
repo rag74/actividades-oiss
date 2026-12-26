@@ -10,13 +10,25 @@ function PanelUser({userLevels, user, yearLink}) {
 
   const gotoHandle= (center,destino)=>{
     console.log(center,destino)
-    navigate(`/${destino}/${yearLink}/${center}/`)
+    switch(destino){
+      case "actividades":
+        navigate(`/${destino}/${yearLink}/${center}/`)
+        break;
 
+      case "cuadro":
+        navigate(`/${destino}/${yearLink}/${center}/`)
+        break
+      
+      case "nuevaficha":
+         navigate(`/${destino}/${center}/`)
+         break;
+    }
   }
 
   const viñetaCentro = OISSViñetas.map(item=>(
           <div key={item.sigla}>
-          { (userLevels.administrador || userLevels.region == item.sigla) &&
+          { 
+          /*(userLevels.administrador || userLevels.region == item.sigla) &&*/
                 <div className="viñeta" >
                 <h3>{item.centro}</h3>
                   <button className='buttonViñeta' disabled={userLevels.nivel == 3 ? true : false} onClick={()=>gotoHandle(item.sigla , "actividades" )}>
@@ -25,7 +37,7 @@ function PanelUser({userLevels, user, yearLink}) {
                   <button className='buttonViñeta' onClick={()=>gotoHandle(item.sigla , "cuadro" )}>
                     Cuadro informe (actividades)
                   </button>
-                  <button className='buttonViñeta' onClick={()=>gotoHandle(item.sigla , "nocod" )}>
+                  <button className='buttonViñeta' onClick={()=>gotoHandle(item.sigla , "nuevaficha" )}>
                     Crear actividad
                   </button> 
                 </div>
@@ -37,15 +49,17 @@ function PanelUser({userLevels, user, yearLink}) {
   return (
     <>
        {viñetaCentro}
-       {userLevels.administrador && 
+       {userLevels?.administrador && 
+       
+      
+
             <div className="viñeta" >
                 <h3>Estadísiticas OISS</h3>
-                <div>
-                <Link to="/stats/OISS"><div class="buttonNew ml-0">Estadísiticas generales</div></Link>
-                <Link to="/statscomp/OISS"><div class="buttonNew ml-0">Estadísiticas comparadas</div></Link>
-                </div>
-             
-            </div>}  
+              
+                  <Link to="/stats/2024/OISS"><div className="buttonNew ml-0">Estadísiticas generales</div></Link>
+                  <Link to="/statscomp/2024/OISS"><div className="buttonNew ml-0">Estadísiticas comparadas</div></Link>
+          </div>
+         }
     </>
   )
 }

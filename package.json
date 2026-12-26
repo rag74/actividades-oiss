@@ -7,20 +7,32 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "autosize": "^6.0.1",
+    "axios": "^1.13.2",
+    "docx": "^9.16.2",
+    "dompurify": "^3.2.4",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
     "firebase": "^9.17.2",
+    "http-proxy-middleware": "^3.0.7",
+    "jszip": "^3.10.1",
     "papaparse": "^5.4.1",
-    "react": "^18.2.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
     "react-content-loader": "^6.2.1",
-    "react-dom": "^18.2.0",
+    "react-dom": "^18.3.1",
     "react-google-charts": "^4.0.1",
+    "react-loader-spinner": "^6.1.6",
     "react-loading-skeleton": "^3.3.1",
+    "react-quill": "^2.0.0",
     "react-router-dom": "^6.8.2",
     "react-scripts": "5.0.1",
     "react-spinners": "^0.13.8",
     "react-switch": "^7.0.0",
+    "react-to-print": "^3.0.6",
     "recharts": "^2.11.0",
     "text-summary-es": "^1.0.1",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -45,5 +57,19 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "assert": "^2.1.0",
+    "browserify-zlib": "^0.2.0",
+    "buffer": "^6.0.3",
+    "crypto-browserify": "^3.12.1",
+    "https-browserify": "^1.0.0",
+    "os-browserify": "^0.3.0",
+    "path-browserify": "^1.0.1",
+    "process": "^0.11.10",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "url": "^0.11.4",
+    "util": "^0.12.5"
   }
 }

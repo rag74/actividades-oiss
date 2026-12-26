@@ -31,12 +31,7 @@ export function arrayToCsv(headers, data) {
      a.click();
      document.body.removeChild(a);
     };
-    /*
-    export const generateCSV=(header, data, filename)=>{
-    const csvData=arrayToCsv(header,data);
-    download(csvData,filename);
-    };
-*/
+
     
 
     

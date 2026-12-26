@@ -1,0 +1,14 @@
+.header-space-ficha,
+.footer-space-ficha {
+  height: 0px;
+}
+
+#tableFicha {
+    margin: 0 auto; /* Margen adicional para espaciado */
+}
+@media print {
+    .header-space-ficha{
+        height: 50px; 
+    }
+
+}

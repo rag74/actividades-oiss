@@ -2,23 +2,35 @@ import React from "react";
 import { Chart } from "react-google-charts";
 import './Charts.css'
 
-function BarraActivObj ({stats, title}) {
+function BarraActivObj ({stats, title, totalActividades}) {
 
   console.log("estaditicas BARRA ACTIVIDADES ORIENTACIÓN")
   console.log(stats)
+
+  const actTotal = totalActividades
   
   const data = crearArraysData(stats)
 
-  function crearArraysData(objeto) {
-    const arrays = [["Orientación Estretégica (OE)","Nro. de actividades"]];
-  
-    for (let OE = 1; OE < 6; OE++) {
+function crearArraysData(objeto) {
+  const arrays = [["Orientación Estretégica (OE)","Nro. de actividades",{role: "annotation",type: "string",}]];
+
+  for (let OE = 1; OE < 6; OE++) {
+    if (objeto[OE]?.Total !== 0) {
       arrays.push(
-        [`OE.${objeto[OE].OE}`, objeto[OE].Total]
+        [`OE.${objeto[OE].OE} (${objeto[OE].Total})`, objeto[OE].Total, porcentajeVal(objeto[OE].Total) ]
         );
       }
+    }
 
-      return arrays;
+    return arrays;
+  }
+
+  
+  function porcentajeVal(val) {
+      let percent = (val/totalActividades)*100
+      percent = percent.toFixed(2)+"%"
+  
+      return percent
     }
 
   const options = {
@@ -31,7 +43,7 @@ function BarraActivObj ({stats, title}) {
         fontSize: 15,
     },
     hAxis: {
-      title: `Total de actividades`,
+      title: `Total de actividades ${actTotal}`,
       format:"#"
     },
     colors: ["#58ADB2"],

@@ -99,6 +99,8 @@ export function generarStatsComp(fichas,OISSCentro) {
                 break;
           }
 
+          contarEnfoques(grupo, delegAsistAcumlados, delegación);
+          /*
           switch (grupo.enfoque) {
             case "Enfoque de Derechos Humanos":
             delegAsistAcumlados[delegación]["Enfoque de Derechos Humanos"]++;
@@ -113,8 +115,13 @@ export function generarStatsComp(fichas,OISSCentro) {
             delegAsistAcumlados[delegación]["Huella de carbono reducida"]++;
               break;
           }
+          */
 
           switch (grupo.formato) {
+            case "Digital":
+            delegAsistAcumlados[delegación].sincrónicaAct++;
+            delegAsistAcumlados[delegación].sincrónicaPart=delegAsistAcumlados[delegación].sincrónicaPart+grupo.participantes[3]+grupo.ponentes[3];
+              break;
             case "Híbrida (retransmisión en directo)":
             delegAsistAcumlados[delegación].HíbridaAct++;
             delegAsistAcumlados[delegación].HíbridaPart=delegAsistAcumlados[delegación].HíbridaPart+grupo.participantes[3]+grupo.ponentes[3];
@@ -187,14 +194,14 @@ export function generarStatsComp(fichas,OISSCentro) {
         
 
         objetos.forEach((grupo) => {
-            const { hombres, mujeres, otros, hombresP, mujeresP, otrosP } = grupo;
-            total += hombres + mujeres + otros + hombresP + mujeresP + otrosP;
+            const { hombres, mujeres, otros} = grupo;
+            total += hombres + mujeres + otros;
           });
         
         objetos.forEach((grupo) => {
-            var totalPart = grupo.hombres + grupo.mujeres + grupo.otros + grupo.hombresP + grupo.mujeresP + grupo.otrosP;
+            var totalPart = grupo.hombres + grupo.mujeres + grupo.otros;
 
-            var porcentaje =  (grupo.actividades*100/totalPart).toFixed(1)//Math.round((objeto[propiedad] / total) * 1000) / 10
+            var porcentaje =  (totalPart*100/total).toFixed(1)//Math.round((objeto[propiedad] / total) * 1000) / 10
 
         
         arrays.push(
@@ -242,28 +249,65 @@ function crearArraysTipo(objeto) {
     }
 
 
-// ARRAY GENERO //////////////////////// 
+// ARRAY GENERO ASISTETENTES//////////////////////// 
 
     const arrayGenero = crearArraysGenero(delegAcumulados)
 
     function crearArraysGenero(objeto) {
-        const arrays = [["Delegación","Asistentes mujeres","Asistentes hombres","Asistentes otros","Ponentes mujeres","Ponentes hombres","Ponentes otros"]];
+        const arrays = [["Delegación","Asistentes mujeres","Asistentes hombres","Asistentes otros"]];
       
         objeto.forEach((grupo) => {
                 
-            const totalPart = (grupo.mujeres + grupo.hombres + grupo.otros + grupo.mujeresP + grupo.hombresP + grupo.otrosP)
+            const totalPart = (grupo.mujeres + grupo.hombres + grupo.otros)
             
             arrays.push(
-                [`${OISSCentro[grupo.delegación]} (${totalPart})`, grupo.mujeres, grupo.hombres, grupo.otros, grupo.mujeresP, grupo.hombresP, grupo.otrosP]
+                [`${OISSCentro[grupo.delegación]} (${totalPart})`, grupo.mujeres, grupo.hombres, grupo.otros,]
                 ); 
             });
         
           return arrays;
         }
+
+// ARRAY GENERO PONENTES//////////////////////// 
+
+const arrayGeneroPonentes = crearArraysGeneroPon(delegAcumulados)
+
+function crearArraysGeneroPon(objeto) {
+    const arrays = [["Delegación","Ponentes mujeres","Ponentes hombres","Ponentes otros"]];
+  
+    objeto.forEach((grupo) => {
+            
+        const totalPart = (grupo.mujeresP + grupo.hombresP + grupo.otrosP)
+        
+        arrays.push(
+            [`${OISSCentro[grupo.delegación]} (${totalPart})`, grupo.mujeresP, grupo.hombresP, grupo.otrosP,]
+            ); 
+        });
+    
+      return arrays;
+    }
     
 
-// ARRAY ENFOQUE //////////////////////// 
+// ENFOQUE FUNCIONES //////////////////////// 
+function contarEnfoques(grupo, delegAsistAcumlados, delegación) {
+  const enfoques = grupo.enfoque;
 
+  if (Array.isArray(enfoques)) {
+    enfoques.forEach((enfoque) => {
+      incrementarConteo(delegAsistAcumlados, delegación, enfoque);
+    });
+  } else if (typeof enfoques === 'string') {
+    incrementarConteo(delegAsistAcumlados, delegación, enfoques);
+  }
+}
+
+function incrementarConteo(delegAsistAcumlados, delegación, enfoque) {
+  if (delegAsistAcumlados[delegación] && delegAsistAcumlados[delegación][enfoque] !== undefined) {
+    delegAsistAcumlados[delegación][enfoque]++;
+  }
+}
+
+// ARRAY ENFOQUE //////////////////////// 
 const arrayEnfoque = crearArraysEnfoque(delegAcumulados)
 console.log(arrayEnfoque)
 
@@ -282,6 +326,7 @@ function crearArraysEnfoque(objeto) {
       return arrays;
     }
 
+    
 
 // ARRAY FORMATO (ACTIVIDAD) //////////////////////// 
 
@@ -312,7 +357,7 @@ console.log(arrayFormatoPart)
     
         objeto.forEach((grupo) => {
                 
-            const totalPart = (grupo.HíbridaPart + grupo.MixtoPart + grupo.PresencialPart + grupo.asincrónicaPart + grupo.sincrónicaPart)
+            const totalPart = (grupo.PresencialPart + grupo.HíbridaPart + grupo.MixtoPart + grupo.PresencialPart + grupo.asincrónicaPart + grupo.sincrónicaPart)
             
             arrays.push(
                 [`${OISSCentro[grupo.delegación]} (${totalPart})`, grupo.PresencialPart , (grupo.PresencialPart + grupo.HíbridaPart + grupo.MixtoPart + grupo.asincrónicaPart + grupo.sincrónicaPart)]
@@ -322,7 +367,46 @@ console.log(arrayFormatoPart)
           return arrays;
         }
     
-    
+
+////////Orientaciónes Estrarégicas - Asistentes - Genero"
+
+const arrayOEAsistentestGenero = procesarDatos(fichas)
+
+function procesarDatos(objetos) {
+  const resultados = {
+    OE1: [0, 0, 0],
+    OE2: [0, 0, 0],
+    OE3: [0, 0, 0],
+    OE4: [0, 0, 0],
+    OE5: [0, 0, 0],
+  };
+
+  objetos.forEach(objeto => {
+    const oe = objeto.CodPlanEstratégico ? `OE${objeto.CodPlanEstratégico.charAt(0)}` : null;
+
+    if (oe && resultados[oe] && objeto.participantes && objeto.participantes.length >= 3) {
+      resultados[oe][0] += objeto.participantes[0] || 0; // Hombres
+      resultados[oe][1] += objeto.participantes[1] || 0; // Mujeres
+      resultados[oe][2] += objeto.participantes[2] || 0; // Otros
+    }
+  });
+
+  // Convertir el objeto de resultados a un array de arrays Y ORDENARLO
+  const arrayResultados = [];
+  for (let i = 1; i <= 5; i++) { // Iterar del 1 al 5 para asegurar el orden
+    const oe = `OE${i}`;
+    if (resultados[oe]) { // Solo agregar si existe el OE
+      arrayResultados.push([oe, ...resultados[oe]]);
+    }
+  }
+    // Añadir la cabecera
+    arrayResultados.unshift(["Orientación Estratégica", "Hombres", "Mujeres", "Otros"]);
+
+  return arrayResultados;
+}
+
+
+
 
 ////ARMADO DE GRUPO DEVUELTO
 const estadisticasComp = {
@@ -333,9 +417,11 @@ const estadisticasComp = {
     arrayOE,
     arrayTipo,
     arrayGenero,
+    arrayGeneroPonentes,
     arrayEnfoque,
     arrayFormatoAct,
-    arrayFormatoPart
+    arrayFormatoPart,
+    
   }
 
   return(estadisticasComp)

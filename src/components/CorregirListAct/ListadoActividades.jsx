@@ -154,6 +154,9 @@ const arrHeader = [
                                 { (nivelUsuarioS.nivel == 1 || nivelUsuarioS.administrador) &&
                                 <button className='buttonRow pink' onClick={()=>{handleAsignar(ficha,"eliminar")}} >eliminar</button>
                                     }
+                                { (nivelUsuarioS.nivel == 1 || nivelUsuarioS.administrador) &&
+                                <button className='buttonRow pink' onClick={()=>{handleAsignar(ficha,"eliminar")}} >adjuntar archivos/anexos</button>
+                                    }
                                 {/*<button className='buttonRow' onClick={()=>{}} >{ficha.delegación}</button>*/}
 
                                 

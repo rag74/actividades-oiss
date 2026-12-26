@@ -1,0 +1,9 @@
+.buttonAbstract {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-width: 82px;
+    justify-content: center;
+
+}

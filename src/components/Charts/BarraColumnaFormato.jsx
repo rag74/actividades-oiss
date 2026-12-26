@@ -3,7 +3,7 @@ import { Chart } from "react-google-charts";
 import './Charts.css'
 
 
-function BarraColumnaFormato({stats, title}) {
+function BarraColumnaFormato({stats, title, totalActividades}) {
 
 
 console.log ("barras colunma formato stats")
@@ -14,13 +14,16 @@ const objetoOrdenado = ordenarObjeto(stats);
 const data = crearArraysData(objetoOrdenado)
 
 function crearArraysData(objeto) {
-    const arrays = [["Formato","Cantidad"]];
+    const arrays = [["Formato","Cantidad",{role: "annotation",type: "string",bold: "true"}]];
 
     for (const propiedad in objeto) {
         arrays.push(
-          [`${propiedad}`, objeto[propiedad]]
+          [`${propiedad}`, objeto[propiedad], objeto[propiedad]]
           );
       }
+
+      console.log("BARRACOLUNFOR")
+      console.log(arrays)
       return arrays;
     }
 
@@ -35,6 +38,13 @@ function ordenarObjeto(objeto) {
       
         return sortedObject;
       }
+
+  function getVaxis(string) {
+    const palabras = string.split(' ');
+    let vaxisStr = palabras[2]
+    console.log(vaxisStr)
+    return vaxisStr
+  }
 
   const colors = ["adb2eb","a5e381","ffe587","c6e3e6","58adb2","7465A2"]
   
@@ -56,10 +66,15 @@ function ordenarObjeto(objeto) {
     selectionMode: "multiple",
     vAxis:{
      format: "#",
-     title: "Asistentes",
+     title: getVaxis(title),
     },
-    
-    
+    annotations:{
+      textStyle: {
+      bold: "true",
+      }
+    } 
+
+
   };
 
 

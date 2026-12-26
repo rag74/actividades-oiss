@@ -12,20 +12,6 @@ function TortaReg({stats,title}) {
  delete stats.total;
  const total = Object.values(stats).reduce((acc, value) => acc + value, 0);
 
- /*
- const [width, setWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWidth(window.innerWidth);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);*/
 
 
  const objetoOrdenado = ordenarObjeto(stats);
@@ -45,7 +31,6 @@ function TortaReg({stats,title}) {
     width: "100%",
     height: "100%",
     chartArea:{
-     
         left:5,
         right: 5,
         top: 60,

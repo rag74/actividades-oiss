@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react"
-import './Actividad.css'
+import './Actividad.css' 
 import { useUserAuth } from "../../context/UserAuthContext"
 import { Link, useParams , useNavigate , useLocation } from "react-router-dom";
 import Updating from "../Updating/Updating";
 import ModalStandard from "../ModalStandard/ModalStandard";
 import Switch from "react-switch";
+import EditorQuill from "../EditorQuill/EditorQuill";
+import Abstract from "../Abstract/Abstract";
 
-function Actividad({nivelUsuarioS,ID, user, REG, recupero,loading}) {
+
+
+function Actividad({nivelUsuarioS,ID, user, REG, YEAR, recupero,loading}) {
    
-
-  const {destinatarios,iberoamerica,codigosPlan,OISSCentro, OISSViñetas, verify, generarFicha, guardarFicha, prellenar} = useUserAuth()
+  const {destinatarios,iberoamerica,codigosPlan,OISSCentro, OISSViñetas, verify, generarFicha, guardarFicha, prellenar, creardesplegablePlan} = useUserAuth()
   
   const [update, setUpdate] = useState(false)
   const [vermodal, setVermodal] = useState(false)
@@ -21,10 +24,13 @@ function Actividad({nivelUsuarioS,ID, user, REG, recupero,loading}) {
     if (recupero!=null){
         prellenar(recupero,setearTipo,setOrga)
         contarPartPone("part", "partTotal")
+        
+        
         contarPartPone("pone", "poneTotal")
         if (recupero.tipoFicha === "encurso"){
             setChecked(true)
         }
+        
     }
     else {
         setPonentes([0,0,0,0])
@@ -32,6 +38,14 @@ function Actividad({nivelUsuarioS,ID, user, REG, recupero,loading}) {
     }
   }, [recupero])
   
+
+  useEffect(() => {
+//
+// ACA VA EL TEMA DEL CODIGO  V1 o V2 etc
+//
+  }, [])
+  
+
   console.log("IMPORTACIONES ACTIVIDAD")
 
   const navigate = useNavigate()
@@ -76,143 +90,12 @@ function Actividad({nivelUsuarioS,ID, user, REG, recupero,loading}) {
     console.log('Nextcheked? '+nextChecked);  
   };
 
- ///CREAR DEPLEGABLE PLAN] ESTRATEGICO
- const desplegablePlan = creardesplegablePlan(codigosPlan)
+ ///CREAR DEPLEGABLE PLAN ESTRATEGICO U(en el futuro manda mas codigos)
+ const desplegablePlan = creardesplegablePlan(codigosPlan,recupero)
 
- function creardesplegablePlan(codigos){
+ 
 
-    const oe111 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "1.1." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe112 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "1.2." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe221 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "2.1." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe331 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "3.1." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe441 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "4.1." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe442 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "4.2." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe443 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "4.3." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe551 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "5.1." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const oe552 = codigos.map(item => {
-        if (item.cod.substr(0, 4) == "5.2." && item.cod.length > 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-
-    const ot1 = codigos.map(item => {
-        if (item.cod.substr(0, 1) == "1" && item.cod.length == 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-    
-    const ot2 = codigos.map(item => {
-        if (item.cod.substr(0, 1) == "2" && item.cod.length == 4){
-            return <option key={item.cod} value={[item.cod,item.desc]}>{item.cod} {item.desc}</option>
-            }
-        }
-        )
-   return   <>
-            <optgroup label="OE1: Extender y mejorar las prestaciones de los sistemas de seguridad social"/>
-            <optgroup label="- Resultado 1.1: Promovida la garantía de cobertura de la seguridad social">
-                {oe111}
-            </optgroup>
-            <optgroup label="- Resultado 1.2: Promovido el acceso a la cobertura de la seguridad social">
-                {oe112}
-            </optgroup>
-
-            <optgroup label="OE2: Fomentar la internacionalización de la seguridad social"/>
-            <optgroup label="- Resultado 2.1 Promovida la creación y consolidación de acuerdos multilaterales">
-                {oe221}
-            </optgroup>
-
-            <optgroup label="OE3: Fortalecer los sistemas nacionales de Seguridad Social"/>
-            <optgroup label="- Resultado 3.1 Promovida la gestión de calidad de los sistemas nacionales de seguridad 
-social">
-                {oe331}
-            </optgroup>
-
-            <optgroup label="OE4: Extender y mejorar la asistencia sanitaria"/>
-            <optgroup label="- Resultado 4.1. Promovida la cobertura sanitaria universal">
-                {oe441}
-            </optgroup>
-            <optgroup label="- Resultado 4.2. Promovido el acceso a servicios de salud esenciales de calidad
-">
-                {oe442}
-            </optgroup> 
-            <optgroup label="- Resultado 4.3. Promovido el acceso a medicamentos y vacunas seguros, eficaces, 
-asequibles y de calidad para todas">
-                {oe443}
-            </optgroup>             
-            
-            <optgroup label="OE5: Fortalecer los sistemas nacionales de protección social"/>
-            <optgroup label="- Resultado 5.1. Promovido el fortalecimiento de los sistemas nacionales de protección 
-social">
-                {oe551}
-            </optgroup>
-            <optgroup label="- Resultado 5.2. Promovida la autonomía personal y el cuidado">
-                {oe552}
-            </optgroup>
-
-            <optgroup label="Objetivo Táctico: Fortalecer la gestión interna de calidad en la OISS"/>
-            <optgroup label="- Resultado 1. Reforzada la colaboración con las instituciones miembros y entidades 
-clave">
-                {ot1}
-            </optgroup>
-            <optgroup label="- Resultado 2. Promovida la gestión interna de calidad">
-                {ot2}
-            </optgroup>
-            
-            
-            </>    
- }
-
-   const centroOrganizador = OISSViñetas.map(item=>(
+const centroOrganizador = OISSViñetas.map(item=>(
     <option key={item.sigla} value={[item.centro]}>{item.centro}</option>
     ))
 
@@ -224,7 +107,7 @@ const handleFinalDate = (e)=> {
 //*////////////////
 
 
-//*//////HANDLE TRANSVERSALES
+//*//////HANDLE TRANSVERSALES x SOLO PODER CLICKEAR UN CHECKBOX
 const handleTransversales = (value)=> {
     var long = document.querySelectorAll("input[name=transversales]:checked")
     //*console.log(e)
@@ -236,22 +119,6 @@ const handleTransversales = (value)=> {
 
 }
 
-//*//// EXTENDER TEXTAREA AUTOMATICO////// 
-
-   function handleChange(event) { 
-        const height = event.target.scrollHeight; 
-        const rows = event.target.rows; 
-        const rowHeight = 20; 
-        const trows = Math.ceil(height / rowHeight) - 1; 
-        console.log(height, rows, trows);  
-
-        if (trows > rows) { 
-        
-            console.log((trows - rows) + ' more rows'); 
-            setTextareaheight(trows)
-            
-        } 
-  } 
 
 
 //CREAR ARRAYS DEL CHECKBOX
@@ -292,7 +159,7 @@ const handleSubir = async (ponentes, participantes, tiposubida,llave)=> {
     
     var ficha = generarFicha(ponentes, participantes, tiposubida, user, REG, recupero,checked)
     
-    var verificar = verify(ficha)
+    var verificar = verify(ficha,checked)
 
     if (verificar === "OK") {
         setUpdate(true)
@@ -323,7 +190,21 @@ const removeError = e => {
     grandparentDiv.classList.remove("error-class");
   };
 
-
+  function validarFicha() {
+    // Obtener todos los elementos de entrada (inputs)
+    const inputs = document.querySelectorAll('input, textarea, select');
+    
+    // Contar los inputs vacíos
+    let vacios = 0;
+    inputs.forEach(input => {
+      if (!input.value.trim()) {
+        vacios++;
+      }
+    });
+  
+    // Mostrar mensaje de confirmación si hay más de 8 vacíos
+    console.log("Inputs vacios: "+vacios)
+  }
   
     
   return (
@@ -337,8 +218,8 @@ const removeError = e => {
             </div>
 
         <div className="panel-header">
-            <Link onClick={() => navigate(-1)} to="/"><div class="buttonNew ml-0"><i class="fa-solid fa-arrow-left"></i></div></Link>
-            {(recupero==null || recupero.tipoFicha == "encurso" ) && (nivelUsuarioS.administrador || nivelUsuarioS.nivel == 1) && 
+            <Link onClick={() => navigate(-1)} ><div class="buttonNew ml-0"><i class="fa-solid fa-arrow-left"></i></div></Link> {/*(recupero==null || recupero.tipoFicha == "encurso" ) &&*/} 
+            {/*(nivelUsuarioS.administrador || nivelUsuarioS.nivel == 1) && */
                 <div className="cursoActividad">
                     <span className={checked && 'notSelected'}>ficha final</span>
                     <Switch
@@ -387,6 +268,7 @@ const removeError = e => {
                         <option value="">Elija un subtipo</option>
                         <option value="Asistencia técnica">Asistencia técnica</option>
                         <option value="Reunión">Reunión</option>
+                        <option value="Informe">Informe</option>
                         <option value="Otros">Otros</option>
                         </>
                     }
@@ -407,15 +289,19 @@ const removeError = e => {
                     { tipo == "Evento" && 
                         <>
                         <option value="">Elija un subtipo</option>
+                        <option value="Actividad cultural">Actividad cultural</option>
+                        <option value="Acto">Acto</option>
                         <option value="Asamblea">Asamblea</option>
                         <option value="Asamblea Extraordinaria">Asamblea Extraordinaria</option>
                         <option value="Comisión Directiva">Comisión Directiva</option>
                         <option value="Comité Técnico adtivo CMISS">Comité Técnico adtivo CMISS</option>
                         <option value="Conferencia">Conferencia</option>
                         <option value="Congreso">Congreso</option>
+                        <option value="Conversatorio">Conversatorio</option>
                         <option value="Encuentro">Encuentro</option>
                         <option value="Foro">Foro</option>
                         <option value="Grupo de Trabajo">Grupo de Trabajo</option>
+                        <option value="Jornada">Jornada</option>
                         <option value="Ponencia">Ponencia</option>
                         <option value="Reunión">Reunión</option>
                         <option value="Simposio">Simposio</option>
@@ -427,11 +313,11 @@ const removeError = e => {
                         <>        
                         <option value="">Elija un subtipo</option>
                         <option value="Curso">Curso</option>
-                        <option value="Intercambio buenas prácticas">Intercambio buenas prácticas</option>
+                        <option value="Diplomado">Diplomado</option>
+                        <option value="Intercambio de buenas prácticas">Intercambio buenas prácticas</option>
+                        <option value="Máster">Máster</option>
                         <option value="Seminario">Seminario</option>
                         <option value="Taller">Taller</option>
-                        <option value="Virtual sincrónica">Virtual sincrónica</option>
-                        <option value="Virtual asincrónica">Virtual asincrónica</option>
                         <option value="Visita de estudio">Visita de estudio</option>
                         <option value="Otros">Otros</option>
                         </>
@@ -444,6 +330,7 @@ const removeError = e => {
                         <option value="Boletín">Boletín</option>
                         <option value="Declaración">Declaración</option>
                         <option value="Guía">Guía</option>
+                        <option value="Estudio">Encuesta</option>
                         <option value="Estudio">Estudio</option>
                         <option value="Informe observatorio">Informe observatorio</option>
                         <option value="Informe">Informe</option>
@@ -468,6 +355,7 @@ const removeError = e => {
                         <option value="Virtual asincrónica">Virtual asincrónica</option>
                         <option value="Híbrida (retransmisión en directo)">Híbrida (retransmisión en directo)</option>
                         <option value="Mixto (presencial + virtual)">Mixto (presencial + virtual)</option>
+                        <option value="Digital">Digital</option>
                 </select>
             </div>
             <div className="subFormato small">
@@ -496,39 +384,33 @@ const removeError = e => {
         <div className="separador"/>
 
         <div className="organiza">
-            <div className="subOrganiza w20">
-                <label htmlFor="organizador" className="">Organiza</label>
-                <select name="organizador" id="organizador" className="" onChange={(e)=>{setOrga(e.target.value)}} onBlur={removeError} >
-                        <option value="">Elija un elemento</option>
-                        <option value="OISS">OISS</option>
-                        <option value="Otra entidad (especifique)">Otra entidad (especifique)</option>
-                </select>
+            <div className="subOrganiza w10">
+                <label htmlFor="organizador" className="mb-5">Organiza</label>
+                <label> - O.I.S.S.:</label>
             </div>
-
-                { orga == "OISS" ? 
                  <> 
                     <div className="subOrganiza w40">
-                        <label htmlFor="masDetalle" className="">Lidera</label>
+                        <label htmlFor="masDetalle" className="mb-5">Lidera</label>
                         <select type="text" name="masDetalle" id="organizadorDetalle" onBlur={removeError}>
                             <option value="">Elija un elemento</option>
                             {centroOrganizador}
                         </select>
                     </div>
-                    <div className="subOrganiza fill">
-                        <label htmlFor="masDetalle" className="">Apoya</label>
+                    <div className="subOrganiza w40 fill">
+                        <label htmlFor="masDetalle" className="mb-5">Apoya</label>
                         <select type="text" name="apoya" id="organizadorApoya" onBlur={removeError} >
                             <option value="">Elija un elemento</option>
                             {centroOrganizador}
                         </select>
                     </div>
                  </>  
-                        :
+                 
 
-                    <div className="subOrganiza w60 fill">
-                        <label htmlFor="masDetalle" className="">Más detalles</label>
-                        <input type="text" name="masDetalle" id="organizadorDetalle" onBlur={removeError} />
-                    </div>
-                 }
+                 <div className="subOrganiza w60 fill mb-5 mt-5">
+                    
+                        <label htmlFor="masDetalle" className=""> - Otra entidad (de corresponder especifique por favor)</label>
+                        <input type="text" name="masDetalle" id="organizadorOtro" onBlur={removeError} />
+                </div>
                 
             <div className="subOrganiza w50">
                 <label htmlFor="cofinanciadora" className="">Entidad co-financiadora</label>
@@ -543,6 +425,15 @@ const removeError = e => {
         </div>
 
         <div className="separador"/>
+        <p>Si nos invitan a una actividad externa (no organizada por OISS)</p>
+            <textarea name="textarea" rows={textareaheight} width="100%" className="textDesc" id="externa" placeholder="En este caso, sólo se reporta información general para acreditar la visibilidad de la OISS con nuestra participación, no hace falta rellenar el apartado 2. Información Complementaria.  
+
+
+            Por favor, indicar en calidad de qué hemos participado en la actividad: Ponente, Moderador/a, Asistente (como público), Otros (especificar)"
+                >
+            </textarea>
+
+        <div className="separador"/>
 
         <h3>Información complementaria</h3>
             <p>Publico destinantario</p>
@@ -552,7 +443,7 @@ const removeError = e => {
         
             </div>
 
-            <div className="separador"/>
+        <div className="separador"/>
 
         <div className="participantes">
             
@@ -597,7 +488,13 @@ const removeError = e => {
 
         <div className="enfoque">
             <div className="subEnfoque w50">
-                <p>Contribución al Plan Estratégico 2024-2030</p>
+                <label for="visualizaciones">Visualizaciones (en linea): <input type="number" name="visu" id="visualizaciones" min="0" class="w20" defaultValue="0" /> </label>
+                
+                <div className="separador"/>
+                <p>Contribución al Plan Estratégico 24/30. Ver. <select name="verPlan" id="verPlan">
+                                                                <option value="1">1</option>
+                                                                </select>
+                </p>
                 <select name="contPlan" id="planEstratégico" className="selectPlan" onChange={(ev)=> {handleCont(ev.target.value)}} onClick={removeError} >
                     <option value="">Elija un elemento</option>
                     {desplegablePlan} 
@@ -607,70 +504,79 @@ const removeError = e => {
 
                 <p>Enfoques transversales</p>
                 <div id="enfoque" onClick={(e)=>{removeError(e)}}>
-                <div className="subSubEnfoque">
-                <input type="checkbox" id="Enfoque de Género" name="transversales" value="Enfoque de Género" onChange={(e)=>{handleTransversales(e.target.value)}}/>
-                <label htmlFor="Enfoque de Género">Enfoque de Género</label>
-                </div>
-                <div className="subSubEnfoque">
-                <input type="checkbox" id="Espacio accesible" name="transversales" value="Espacio accesible" onChange={(e)=>{handleTransversales(e.target.value)}}/>
-                <label htmlFor="Espacio accesible">Espacio accesible</label>
-                </div>
-                <div className="subSubEnfoque">
-                <input type="checkbox" id="Huella de carbono reducida" name="transversales" value="Huella de carbono reducida" onChange={(e)=>{handleTransversales(e.target.value)}}/>
-                <label htmlFor="Huella de carbono reducida">Huella de carbono reducida</label>
-                </div>
+                    <div className="subSubEnfoque">
+                    <input type="checkbox" id="Enfoque de Género" name="transversales" value="Enfoque de Género"/>
+                    <label htmlFor="Enfoque de Género">Enfoque de Género</label>
+                    </div>
+                    <div className="subSubEnfoque">
+                    <input type="checkbox" id="Espacio accesible" name="transversales" value="Espacio accesible"/>
+                    <label htmlFor="Espacio accesible">Espacio accesible</label>
+                    </div>
+                    <div className="subSubEnfoque">
+                    <input type="checkbox" id="Huella de carbono reducida" name="transversales" value="Huella de carbono reducida"/>
+                    <label htmlFor="Huella de carbono reducida">Huella de carbono reducida</label>
+                    </div>
                 </div>
             </div>
             <div className="subEnfoque w50 pl-10">
                 <p>Fuentes de verificación adjuntadas:</p>
                 <div id="fuentes" onClick={(e)=>{removeError(e)}}>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Encuestas" name="fuentes" value="Encuestas" />
-                    <label htmlFor="Encuestas">Encuestas</label>
+                        <input type="checkbox" id="Encuestas" name="fuentes" value="Encuestas" />
+                        <label htmlFor="Encuestas">Encuestas</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Fotografías" name="fuentes" value="Fotografías"/>
-                    <label htmlFor="Fotografías">Fotografías</label>
+                        <input type="checkbox" id="Fotografías" name="fuentes" value="Fotografías"/>
+                        <label htmlFor="Fotografías">Fotografías</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Informes" name="fuentes" value="Informes"/>
-                    <label htmlFor="Informes">Informes</label>
+                        <input type="checkbox" id="Informes" name="fuentes" value="Informes"/>
+                        <label htmlFor="Informes">Informes</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Listado asistencia" name="fuentes" value="Listado asistencia"/>
-                    <label htmlFor="Listado asistencia">Listado asistencia</label>
+                        <input type="checkbox" id="Listado asistencia" name="fuentes" value="Listado asistencia"/>
+                        <label htmlFor="Listado asistencia">Listado asistencia</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Material gráfico y/o impreso" name="fuentes" value="Material gráfico y/o impreso"/>
-                    <label htmlFor="Material gráfico y/o impreso">Material gráfico y/o impreso</label>
+                        <input type="checkbox" id="Material gráfico y/o impreso" name="fuentes" value="Material gráfico y/o impreso"/>
+                        <label htmlFor="Material gráfico y/o impreso">Material gráfico y/o impreso</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Nota de prensa" name="fuentes" value="Nota de prensa"/>
-                    <label htmlFor="Nota de prensa">Nota de prensa</label>
+                        <input type="checkbox" id="Nota de prensa" name="fuentes" value="Nota de prensa"/>
+                        <label htmlFor="Nota de prensa">Nota de prensa</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Programa" name="fuentes" value="Programa"/>
-                    <label htmlFor="Programa">Programa</label>
+                        <input type="checkbox" id="Programa" name="fuentes" value="Programa"/>
+                        <label htmlFor="Programa">Programa</label>
                     </div>
                     <div className="subSubEnfoque">
-                    <input type="checkbox" id="Vaciado de prensa" name="fuentes" value="Vaciado de prensa"/>
-                    <label htmlFor="Vaciado de prensa">Vaciado de prensa</label>
+                        <input type="checkbox" id="Vaciado de prensa" name="fuentes" value="Vaciado de prensa"/>
+                        <label htmlFor="Vaciado de prensa">Vaciado de prensa</label>
                     </div>
                 </div>
             </div>
         </div>
+        
         <div className="separador"/>
+       
         <p>Descripción de la actividad realizada:</p>
-        <textarea name="textarea" rows={textareaheight} width="100%" onChange={handleChange} onBlur={removeError} className="textDesc" id="descripción" placeholder="
-        - Breve contextualización de la actividad (qué ha motivado su realización)
+        <div>
+        <EditorQuill />
+        </div>
 
-        - Objetivos de la actividad 
+        <div className="separador"/>
 
-        - Principales resultados de la actividad"
-            >
-        </textarea>
+            {recupero?.abstract ?  
+                <Abstract textoAbstract={recupero.abstract} /> :
+                <Abstract textoAbstract={null} /> 
+                }
 
-        {(recupero==null || recupero.tipoFicha == "encurso" ) && (nivelUsuarioS.administrador || nivelUsuarioS.nivel == 1) && 
+        <div className="separador"/>
+
+        
+       
+
+        {(nivelUsuarioS.administrador || nivelUsuarioS.nivel == 1) && 
         <div className="cursoActividad">
             <span className={checked && 'notSelected'}>ficha final</span>
             <Switch
@@ -694,7 +600,7 @@ const removeError = e => {
            { !recupero &&
             <button className="mr-5" onClick={()=>handleSubir(ponentes, participantes, "publicada")}>Guardar</button>}
 
-            { recupero && 
+            { recupero &&  
             <>
             <button className="mr-5" onClick={()=>handleSubir(ponentes, participantes, "publicada")}>Guardar cambios</button>
             <button className="mr-5 pink" onClick={()=>{handleElim()}}>Eliminar</button>
@@ -702,7 +608,7 @@ const removeError = e => {
             }
             <button className="mr-5"onClick={goBack}>Salir sin guardar</button>
             {/*<button className="mr-5" onClick={()=>handleSubir(ponentes, participantes, "publicada",1)}>Guardar LLAVE MAESTRA</button>*/}
-
+            <button className="mr-5"onClick={()=>validarFicha()}>Validar inputs</button>
             
         </div>
 
@@ -716,3 +622,4 @@ const removeError = e => {
 }
 
 export default Actividad
+

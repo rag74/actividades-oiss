@@ -1,0 +1,14 @@
+
+
+
+@media print {
+    body { 
+      -webkit-print-color-adjust: exact; 
+      margin: 0;
+    }
+
+    .print-container-multiple {
+        visibility: visible;
+    }
+  }
+

@@ -1,22 +1,65 @@
 import React from "react";
 import { Chart } from "react-google-charts";
 
-function BarraTipoActReg({stats}) {
-
+function BarraTipoActReg({stats,totalActividades}) {
+ 
   console.log("estaditicas BARRA TIPO REG")
   console.log(stats.Asesoramiento.Total)
   console.log(stats)
+ 
 
-  const data = [
-    ["Tipo","Nro. de actividades"],
-    ["Asesoramiento", stats.Asesoramiento.Total],
-    ["Evento", stats.Evento.Total],
-    ["Comunicación", stats.Comunicación.Total],
-    ["Formación", stats.Formación.Total],
-    ["Producto", stats.Producto.Total],
-  ]
+  const actTotal = totalActividades
 
-  const actTotal = (stats.Asesoramiento.Total+stats.Evento.Total+stats.Comunicación.Total+stats.Formación.Total+stats.Producto.Total)
+
+  const data = crearArraysData(stats)
+
+  function crearArraysData(stats) {
+    const arrays = [["Tipo","Nro. de actividades",{role: "annotation",type: "string",}]];
+
+    if (Object.keys(stats.Asesoramiento).length > 0){
+      arrays.push(
+        [`Asesoramiento (${stats.Asesoramiento.Total})`, stats.Asesoramiento.Total, porcentajeVal(stats.Asesoramiento.Total)]
+        );
+    }
+
+    if (Object.keys(stats.Evento).length > 0){
+      arrays.push(
+        [`Evento (${stats.Evento.Total})`, stats.Evento.Total, porcentajeVal(stats.Evento.Total)]
+        );
+    }
+
+    if (Object.keys(stats.Comunicación).length > 0){
+      arrays.push(
+        [`Comunicación (${stats.Comunicación.Total})`, stats.Comunicación.Total, porcentajeVal(stats.Comunicación.Total)]
+        );
+    }
+
+    if (Object.keys(stats.Formación).length > 0){
+      arrays.push(
+        [`Formación (${stats.Formación.Total})`, stats.Formación.Total, porcentajeVal(stats.Formación.Total)]
+        );
+    }
+
+    if (Object.keys(stats.Producto).length > 0){
+      arrays.push(
+        [`Producto (${stats.Producto.Total})`, stats.Producto.Total, porcentajeVal(stats.Producto.Total)]
+        );
+    }
+
+    console.log("ARRAY TIPOS")
+    console.log(arrays)
+
+    return arrays
+
+  }
+
+  function porcentajeVal(val) {
+    let percent = (val/totalActividades)*100
+    percent = percent.toFixed(2)+"%"
+
+    return percent
+  }
+  
 
   const options = {
       title: `Actividades separadas por tipo`,
@@ -29,7 +72,11 @@ function BarraTipoActReg({stats}) {
       format: "#"
     },
     colors: ["#58ADB2"],
-      is3D:true
+      is3D:true,
+
+    chartArea: {
+        right: 70,  
+      },
   };
 
   return (

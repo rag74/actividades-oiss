@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon-150x150.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Ejecutivo y Tablero de Control 2026 | Centro Regional Cono Sur - OISS</title>
+  <!-- Open Graph / Vista previa en WhatsApp, LinkedIn, Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="OISS · Centro Regional Cono Sur" />
+  <meta property="og:url" content="https://oiss.org.ar/informe-gestion-2026" />
+  <meta property="og:title" content="Informe de Gestión 2026 | Centro Regional Cono Sur - OISS" />
+  <meta property="og:description" content="Balance anual 2026: 79 actividades realizadas, 1.519 asistentes, 97 expositores y tablero de control alineado al Plan Estratégico 2024–2030." />
+  <meta property="og:image" content="https://oiss.org.ar/caratulainforme.jpeg" />
+  <meta property="og:image:alt" content="Logo Organización Iberoamericana de Seguridad Social - Centro Regional Cono Sur" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="464" />
+
+  <!-- Compatibilidad con X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Informe de Gestión 2026 | Centro Regional Cono Sur - OISS" />
+  <meta name="twitter:description" content="Balance anual consolidado 2026: 79 actividades (+21,5% vs. 2025), 1.519 asistentes y tablero interactivo." />
+  <meta name="twitter:image" content="https://oiss.org.ar/caratulainforme.jpeg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js para gráficos interactivos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- QRCode.js para generación dinámica de códigos QR en el modal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            oiss: {
+              blue: '#0066B3',
+              blueDark: '#004A82',
+              blueDeep: '#00325B',
+              blueLight: '#EBF4FB',
+              green: '#218C44',
+              greenDark: '#176631',
+              greenLight: '#EAF6EE',
+              teal: '#0D9488',
+              slate: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .none { display: none !important; }
+    /* Estilos de impresión optimizados para exportar el informe ejecutivo */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-break-inside { break-inside: avoid; }
+      .tab-panel { display: block !important; margin-bottom: 2rem; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+
+    /* Animación suave para cambios de pestaña */
+    .tab-panel { animation: fadeSlideIn 0.28s ease-out forwards; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Rediseño compacto del modal para móviles con ancho menor a 450px */
+    @media (max-width: 449px) {
+      #activity-modal {
+        padding: 0.5rem !important;
+        align-items: center !important;
+      }
+      #activity-modal > div {
+        max-height: 650px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 1rem !important;
+      }
+      #activity-modal > div > .p-6 {
+        padding: 0.875rem !important;
+        overflow-y: auto !important;
+        flex: 1 1 auto !important;
+      }
+      #modal-title {
+        font-size: 0.95rem !important;
+        line-height: 1.25 !important;
+      }
+      #modal-code,
+      #modal-oe {
+        font-size: 10px !important;
+        padding: 0.125rem 0.375rem !important;
+      }
+      #activity-modal .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.4rem !important;
+        margin-top: 0.625rem !important;
+      }
+      #activity-modal .grid > div {
+        padding: 0.4rem 0.5rem !important;
+        border-radius: 0.5rem !important;
+        font-size: 11px !important;
+      }
+      #activity-modal .grid > div:last-child {
+        grid-column: span 2 / span 2 !important;
+      }
+      #modal-desc {
+        margin-top: 0.625rem !important;
+        padding: 0.6rem !important;
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+        /*max-height: 135px !important;
+        overflow-y: auto !important;*/
+      }
+      #activity-modal .mt-4.p-3\.5 {
+        margin-top: 0.625rem !important;
+        padding: 0.5rem !important;
+        flex-direction: row !important;
+        gap: 0.625rem !important;
+        text-align: left !important;
+      }
+      #modal-qr {
+        padding: 0.25rem !important;
+      }
+      #modal-qr img,
+      #modal-qr canvas {
+        width: 58px !important;
+        height: 58px !important;
+      }
+      #activity-modal .mt-4.p-3\.5 .text-center {
+        text-align: left !important;
+      }
+      #activity-modal .mt-4.p-3\.5 p {
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+      }
+      #modal-qr-link {
+        font-size: 10.5px !important;
+        margin-top: 0.25rem !important;
+      }
+      #activity-modal .mt-4.flex.flex-wrap {
+        margin-top: 0.625rem !important;
+        padding-top: 0.5rem !important;
+        font-size: 10.5px !important;
+        gap: 0.25rem 0.5rem !important;
+      }
+    }
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-oiss-blue selection:text-white">
+
+  <!-- BARRA SUPERIOR DE UTILIDADES INSTITUCIONALES -->
+  <div class="bg-oiss-blueDeep text-white text-xs py-2 px-4 sm:px-8 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium tracking-wide text-slate-200">PLAN ESTRATÉGICO OISS 2024–2030 · CENTRO REGIONAL CONO SUR</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <span>Ejercicio Consolidado: <strong class="text-white">Año 2026</strong></span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">Sede Regional: Buenos Aires, Argentina</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO INSTITUCIONAL PRINCIPAL -->
+  <header class="bg-white border-b border-slate-200/90 shadow-sm relative overflow-hidden">
+    <div class="h-1.5 w-full bg-gradient-to-r from-oiss-blue via-oiss-teal to-oiss-green"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        
+        <!-- Logo SVG Oficial Recreación Fiel + Título -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+          <div class="shrink-0 bg-white p-2.5 rounded-2xl border border-slate-100 shadow-sm inline-flex items-center justify-center w-fit">
+            <?xml version="1.0" encoding="UTF-8"?>
+            <img
+              src="/LOGO-OISS-PRINCIPALPNG_IMPRESION-1024x464.png"
+              alt="Logo OISS" width="215" height="96"
+            />
+          </div>
+
+          <div class="hidden sm:block w-px h-24 bg-slate-200"></div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oiss-blueLight text-oiss-blue text-xs font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+              Memoria Institucional &amp; Tablero de Control
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              Informe de Desarrollo y Gestión
+              <span class="block text-oiss-blue">Centro Regional Cono Sur (OISS)</span>
+            </h1>
+            <p class="mt-1.5 text-sm sm:text-base text-slate-600 font-medium">
+              Balance Anual Consolidado 2026 · <span class="text-oiss-green font-semibold">79 Actividades Realizadas (+21,53% vs. 2025)</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print self-start lg:self-center">
+          <button onclick="showAllSectionsForPrint()" class="none inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 text-sm font-semibold transition shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4 text-oiss-blue"></i>
+            Imprimir / PDF
+          </button>
+          <button onclick="switchTab('catalogo')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-oiss-blue hover:bg-oiss-blueDark text-white text-sm font-semibold transition shadow-sm">
+            <i data-lucide="folder-search" class="w-4 h-4"></i>
+            Explorar 79 Actividades
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS INTERACTIVAS -->
+    <nav class="bg-slate-50/80 border-t border-slate-200/80 sticky top-0 z-30 backdrop-blur-md no-print" aria-label="Secciones del Informe">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2 no-scrollbar" id="nav-tabs">
+          <button data-tab="resumen" onclick="switchTab('resumen')" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-oiss-blue text-white shadow-sm">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            1. Resumen Ejecutivo
+          </button>
+          <button data-tab="estadisticas" onclick="switchTab('estadisticas')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-oiss-blue">
+            <i data-lucide="pie-chart" class="w-4 h-4"></i>
+            2. Análisis Estadístico
+          </button>
+          <button data-tab="matriz" onclick="switchTab('matriz')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-oiss-blue">
+            <i data-lucide="git-branch" class="w-4 h-4"></i>
+            3. Matriz OE - Líneas de Acción (LA)
+          </button>
+          <button data-tab="actores" onclick="switchTab('actores')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-oiss-blue">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            4. Actores
+          </button>
+          <button data-tab="hojaruta" onclick="switchTab('hojaruta')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-oiss-blue">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            5. Hoja de Ruta 2027
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: RESUMEN EJECUTIVO & KPIs                                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-resumen" class="tab-panel space-y-8">
+      
+      <!-- Encuadre Ejecutivo -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-gradient-to-bl from-oiss-blueLight/70 via-oiss-greenLight/40 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-oiss-green">Síntesis Institucional · Balance Anual 2026</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            Consolidación Operativa, Innovación Tecnológica y Articulación Tripartita
+          </h2>
+          <p class="mt-3 text-slate-600 leading-relaxed text-sm sm:text-base">
+            Durante 2026, el <strong>Centro Regional Cono Sur de la OISS</strong> registra un total consolidado de <strong>79 actividades</strong> (+21,53% respecto a las 65 de 2025; 78 actividades con impacto externo + 1 actividad de gestión interna (Objetivo Táctico). Este desempeño anual se tradujo en un alcance de <strong>1.519 asistentes</strong> (56,5% mujeres y 43,5% hombres), la participación de <strong>97 especialistas</strong> y la aplicación transversal de criterios de género, accesibilidad y sostenibilidad ambiental. Todo ello fue posible gracias a <strong>una sólida articulación federal con organismos nacionales, gobiernos provinciales, municipios, sindicatos y cámaras empresariales</strong>, consolidando el impacto de los programas, convenios y desarrollos tecnológicos.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 TARJETAS KPI PRINCIPALES -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- KPI 1: Total Actividades -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Actividades Consolidadas</p>
+              <div class="flex items-baseline gap-2.5 mt-2">
+                <span class="font-display text-4xl font-extrabold text-oiss-blue">79</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-oiss-green border border-emerald-200">
+                  <i data-lucide="trending-up" class="w-3 h-3"></i> +21,5%
+                </span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-oiss-blueLight text-oiss-blue group-hover:scale-105 transition">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1">
+            <div class="flex justify-between">
+              <span>Propias OISS:</span>
+              <strong class="text-slate-900">72 (91,1%)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span>Externas:</span>
+              <strong class="text-slate-900">7 (8,9%)</strong>
+            </div>
+            <p class="text-[11px] text-slate-400 pt-1">78 impacto externo + 1 gestión interna (OT)</p>
+          </div>
+        </div>
+
+        <!-- KPI 2: Alcance de Asistentes -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Alcance de Asistentes</p>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="font-display text-4xl font-extrabold text-slate-900">1.519</span>
+                <span class="text-xs font-semibold text-slate-500">personas</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-oiss-greenLight text-oiss-green group-hover:scale-105 transition">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-oiss-green">Mujeres: 858 (56,5%)</span>
+              <span class="text-oiss-blue">Hombres: 661 (43,5%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+              <div class="bg-oiss-green h-full" style="width: 56.5%" title="Mujeres: 56,5%"></div>
+              <div class="bg-oiss-blue h-full" style="width: 43.5%" title="Hombres: 43,5%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">1.616 participaciones totales por modalidad</p>
+          </div>
+        </div>
+
+        <!-- KPI 3: Alcance de Ponentes -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Cuerpo de Ponentes</p>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="font-display text-4xl font-extrabold text-slate-900">97</span>
+                <span class="text-xs font-semibold text-slate-500">especialistas</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50 text-sky-700 group-hover:scale-105 transition">
+              <i data-lucide="mic-2" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-oiss-blue">Hombres: 57 (58,8%)</span>
+              <span class="text-oiss-green">Mujeres: 40 (41,2%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+              <div class="bg-oiss-blue h-full" style="width: 58.8%" title="Hombres: 58,8%"></div>
+              <div class="bg-oiss-green h-full" style="width: 41.2%" title="Mujeres: 41,2%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Paneles técnicos, académicos y tripartitos</p>
+          </div>
+        </div>
+
+        <!-- KPI 4: Enfoques Transversales -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Enfoques Transversales</p>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="font-display text-4xl font-extrabold text-oiss-teal">79</span>
+                <span class="text-xs font-semibold text-slate-500">aplicaciones</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-50 text-oiss-teal group-hover:scale-105 transition">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-purple-600"></span>Enfoque de Género</span>
+              <strong class="text-slate-900">30 (38,0%)</strong>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-oiss-blue"></span>Espacio Accesible</span>
+              <strong class="text-slate-900">26 (32,9%)</strong>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-oiss-green"></span>Huella Carbono Red.</span>
+              <strong class="text-slate-900">23 (29,1%)</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VISTA RÁPIDA DE ORIENTACIONES ESTRATÉGICAS Y DISTRIBUCIÓN OPERATIVA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Distribución por Orientaciones Estratégicas (Plan 2024-2030) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Alineación con el Plan Estratégico OISS 2024–2030</h3>
+              <p class="text-xs text-slate-500">Distribución consolidada de las 79 actividades por Orientación Estratégica (OE)</p>
+            </div>
+            <button onclick="switchTab('matriz')" class="px-2.5 py-1 rounded-lg bg-oiss-blueLight text-oiss-blue hover:bg-oiss-blue hover:text-white transition text-xs font-semibold">Ver detalle por LA →</button>
+          </div>
+
+          <div class="space-y-4">
+            <!-- OE.1 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-oiss-blue text-white text-xs font-bold">OE.1</span>
+                  <span class="font-semibold text-sm text-slate-900">Extender y mejorar prestaciones y SST</span>
+                </div>
+                <span class="text-sm font-extrabold text-oiss-blue">32 act. <span class="text-xs font-medium text-slate-500">(40,51%)</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div class="bg-oiss-blue h-full rounded-full" style="width: 40.51%"></div>
+              </div>
+              <p class="text-xs text-slate-600">
+                LA 1.1.2 (2) · LA 1.2.1 (2) · LA 1.2.2 (28)
+              </p>
+            </div>
+
+            <!-- OE.3 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-oiss-green text-white text-xs font-bold">OE.3</span>
+                  <span class="font-semibold text-sm text-slate-900">Fortalecer sistemas nacionales de Seguridad Social</span>
+                </div>
+                <span class="text-sm font-extrabold text-oiss-green">27 act. <span class="text-xs font-medium text-slate-500">(34,18%)</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div class="bg-oiss-green h-full rounded-full" style="width: 34.18%"></div>
+              </div>
+              <p class="text-xs text-slate-600">
+                LA 3.1.1 (16) · LA 3.1.2 (6) · LA 3.1.3 (4) · LA 3.1.5 (1)
+              </p>
+            </div>
+
+            <!-- OE.5 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-oiss-teal text-white text-xs font-bold">OE.5</span>
+                  <span class="font-semibold text-sm text-slate-900">Protección social, autonomía e inclusión (CIAPAT)</span>
+                </div>
+                <span class="text-sm font-extrabold text-oiss-teal">14 act. <span class="text-xs font-medium text-slate-500">(17,72%)</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div class="bg-oiss-teal h-full rounded-full" style="width: 17.72%"></div>
+              </div>
+              <p class="text-xs text-slate-600">
+                LA 5.1.1 (1) · LA 5.1.2 (1) · LA 5.1.3 (6) · LA 5.2.1 (6)
+              </p>
+            </div>
+
+            <!-- OE.4 + OT.6 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200/80">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-2 py-0.5 rounded bg-sky-700 text-white text-[11px] font-bold">OE.4 Salud</span>
+                  <span class="text-xs font-extrabold text-sky-900">5 (6,33%)</span>
+                </div>
+                <p class="text-[11px] text-slate-600">LA 4.2.1 (2) · LA 4.2.2 (1) · LA 4.2.4 (2)</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-[11px] font-bold">OT Calidad Interna</span>
+                  <span class="text-xs font-extrabold text-indigo-900">1 (1,27%)</span>
+                </div>
+                <p class="text-[11px] text-slate-600">LA 2.3 · App Seguimiento de Actividades</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico Resumen Tipología + Evolución -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex-1">
+            <h3 class="font-display text-lg font-bold text-slate-900">Perfil Operativo por Tipología</h3>
+            <p class="text-xs text-slate-500 mb-4">Distribución porcentual de las 79 intervenciones</p>
+            <div class="relative h-56">
+              <canvas id="chartTipologiaResumen"></canvas>
+            </div>
+          </div>
+
+          <!-- Tarjeta Evolución Cierre 2026 -->
+          <div class="bg-gradient-to-br from-oiss-blue to-oiss-blueDark rounded-2xl p-6 text-white shadow-md">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="p-2.5 rounded-xl bg-white/15">
+                <i data-lucide="calendar-check-2" class="w-5 h-5 text-emerald-300"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-base">Crecimiento Interanual 2025–2026</h4>
+                <p class="text-xs text-sky-200">Comparativa de volumen de actividades</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 my-4 text-center">
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="block text-xs text-sky-200">Año 2025</span>
+                <span class="font-display text-2xl font-extrabold">65</span>
+              </div>
+              <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-2.5">
+                <span class="block text-xs text-emerald-200">Año 2026</span>
+                <span class="font-display text-2xl font-extrabold text-emerald-300">79</span>
+              </div>
+            </div>
+            <p class="text-xs text-sky-100 leading-relaxed">
+              Incremento interanual del <strong>+21,53%</strong> (+14 actividades respecto al ejercicio 2025), consolidando la capacidad operativa y la cooperación técnica del Centro Regional.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: ANÁLISIS ESTADÍSTICO Y GRÁFICOS INTERACTIVOS               -->
+    <!-- ===================================================================== -->
+    <section id="panel-estadisticas" class="tab-panel hidden space-y-8">
+      
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-oiss-blue">Analítica Cuantitativa Consolidada (N=79)</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Desglose Estadístico de Tipologías, Modalidades y Participación</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Indicadores consolidados del ejercicio <strong>2026</strong>, integrando la totalidad de las actividades externas y la actividad interna <code>6.2.3.1.A.</code> (OT.6).
+        </p>
+      </div>
+
+      <!-- Fila 1: Tipología y Desglose de Subtipos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-slate-900">1. Actividades por Tipología Principal (Total: 79)</h3>
+          <p class="text-xs text-slate-500 mb-4">Frecuencia absoluta y peso relativo sobre el total consolidado</p>
+          <div class="relative h-72">
+            <canvas id="chartTipologiasBar"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-3.5">
+          <h3 class="font-display text-lg font-bold text-slate-900">2. Desagregación por Subtipos Operativos</h3>
+          <div class="p-3 rounded-xl bg-oiss-blueLight/60 border border-oiss-blue/20 text-xs">
+            <div class="font-bold text-oiss-blueDark mb-1">Asesoramiento (30 · 37,97%)</div>
+            Informes técnicos: <strong>25</strong> · Otros acompañamientos: <strong>4</strong> · Asistencia técnica: <strong>1</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-oiss-greenLight/60 border border-oiss-green/20 text-xs">
+            <div class="font-bold text-oiss-greenDark mb-1">Eventos (18 · 22,78%)</div>
+            Conversatorios: <strong>7</strong> · Jornadas: <strong>6</strong> · Encuentros: <strong>3</strong> · Foros: <strong>1</strong> · Reuniones: <strong>1</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs">
+            <div class="font-bold text-indigo-900 mb-1">Formación (16 · 20,25%)</div>
+            Cursos: <strong>6</strong> · Visitas de estudio: <strong>5</strong> · Talleres: <strong>4</strong> · Diplomado: <strong>1</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-xs">
+            <div class="font-bold text-teal-900 mb-1">Productos Técnicos (14 · 17,72%)</div>
+            Informes: <strong>9</strong> · Protocolos: <strong>2</strong> · Estudios: <strong>1</strong> · Otros/Software: <strong>2</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-xs">
+            <div class="font-bold text-sky-900 mb-1">Comunicación (1 · 1,27%)</div>
+            Difusión en Redes Sociales / Streaming: <strong>1</strong>
+          </div>
+        </div>
+      </div>
+
+<!-- Fila 2: Modalidades -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-900">3. Modalidades de Implementación vs. Asistentes (1.519 asistentes)</h3>
+            <p class="text-xs text-slate-500">Digital (45 act., incl. 6.2.3.1.A), Presencial (22), Híbrida (6), Virtual asincrónica (4), Virtual sincrónica (2)</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 relative h-72">
+            <canvas id="chartModalidades"></canvas>
+          </div>
+          <div class="lg:col-span-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                  <th class="py-2.5 px-2 font-bold">Modalidad</th>
+                  <th class="py-2.5 px-2 font-bold text-right">Act. (79)</th>
+                  <th class="py-2.5 px-2 font-bold text-right">Asist. (1.519)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2.5 px-2 font-semibold">Digital</td><td class="py-2.5 px-2 text-right font-bold text-oiss-blue">45 (57,0%)</td><td class="py-2.5 px-2 text-right">39 (2,6%)</td></tr>
+                <tr><td class="py-2.5 px-2 font-semibold">Presencial</td><td class="py-2.5 px-2 text-right font-bold text-oiss-blue">22 (27,8%)</td><td class="py-2.5 px-2 text-right font-bold text-oiss-green">766 (50,4%)</td></tr>
+                <tr><td class="py-2.5 px-2 font-semibold">Híbrida</td><td class="py-2.5 px-2 text-right font-bold text-oiss-blue">6 (7,6%)</td><td class="py-2.5 px-2 text-right font-bold text-oiss-green">378 (24,9%)</td></tr>
+                <tr><td class="py-2.5 px-2 font-semibold">Virtual Asincrónica</td><td class="py-2.5 px-2 text-right font-bold text-oiss-blue">4 (5,1%)</td><td class="py-2.5 px-2 text-right font-bold text-oiss-green">291 (19,2%)</td></tr>
+                <tr><td class="py-2.5 px-2 font-semibold">Virtual Sincrónica</td><td class="py-2.5 px-2 text-right font-bold text-oiss-blue">2 (2,5%)</td><td class="py-2.5 px-2 text-right">45 (3,0%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 3: Género y Enfoques Transversales -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-slate-900">4. Paridad y Participación por Género</h3>
+          <p class="text-xs text-slate-500 mb-4">Asistentes (1.519: 858M / 661H) vs. Ponentes (97: 40M / 57H)</p>
+          <div class="relative h-64">
+            <canvas id="chartGenero"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-slate-900">5. Enfoques Transversales (79 menciones)</h3>
+          <p class="text-xs text-slate-500 mb-4">Género (30), Espacio Accesible (26), Huella Carbono Red. (23)</p>
+          <div class="relative h-64">
+            <canvas id="chartTransversales"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: MATRIZ OE, RESULTADOS & LÍNEAS DE ACCIÓN (LA)              -->
+    <!-- ===================================================================== -->
+    <section id="panel-matriz" class="tab-panel hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-oiss-blue">Esquema Matriz de Planificación Estratégica OISS 2024–2030</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Tablero de Líneas de Acción (LA)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Visualización jerárquica de las 79 actividades consolidadas según Orientación Estratégica (OE), Resultado y Línea de Acción (LA) oficial de la OISS. Haga clic en cualquier LA con actividades para filtrar el Catálogo.
+        </p>
+      </div>
+
+      <!-- Tarjetas Detalladas por OE y cada una de sus LLA -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- OE.1 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+          <div class="bg-oiss-blue text-white px-5 py-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">OE.1 · Prestaciones y SST</span>
+              <h3 class="font-display font-bold text-base">Extender y mejorar las prestaciones de la SS</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">32 act. (40,5%)</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-1">Resultado 1.1: Garantía de cobertura</div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-oiss-blueLight/50 transition cursor-pointer" onclick="jumpToLA('1.1.2')">
+              <span><strong class="text-oiss-blue">LA 1.1.2</strong> · Fomento de la sostenibilidad de la SS</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-oiss-blueLight text-oiss-blue">2</span>
+            </div>
+            <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-2">Resultado 1.2: Acceso a la cobertura</div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-oiss-blueLight/50 transition cursor-pointer" onclick="jumpToLA('1.2.1')">
+              <span><strong class="text-oiss-blue">LA 1.2.1</strong> · Acceso a mercados laborales y formalización</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-oiss-blueLight text-oiss-blue">2</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-oiss-blueLight/40 border border-oiss-blue/20 hover:bg-oiss-blueLight transition cursor-pointer" onclick="jumpToLA('1.2.2')">
+              <span><strong class="text-oiss-blueDark">LA 1.2.2</strong> · Promoción de la seguridad y salud en el trabajo</span>
+              <span class="font-extrabold px-2 py-0.5 rounded bg-oiss-blue text-white">28</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OE.3 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+          <div class="bg-oiss-green text-white px-5 py-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">OE.3 · Sistemas Nacionales SS</span>
+              <h3 class="font-display font-bold text-base">Fortalecer los sistemas nacionales de SS</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">27 act. (34,2%)</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-1">Resultado 3.1: Gestión de calidad</div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-oiss-greenLight/40 border border-oiss-green/20 hover:bg-oiss-greenLight transition cursor-pointer" onclick="jumpToLA('3.1.1')">
+              <span><strong class="text-oiss-greenDark">LA 3.1.1</strong> · Promoción de la buena gobernanza</span>
+              <span class="font-extrabold px-2 py-0.5 rounded bg-oiss-green text-white">16</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-oiss-greenLight/50 transition cursor-pointer" onclick="jumpToLA('3.1.2')">
+              <span><strong class="text-oiss-green">LA 3.1.2</strong> · Reducción de la judicialización de la SS</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-oiss-greenLight text-oiss-greenDark">6</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-oiss-greenLight/50 transition cursor-pointer" onclick="jumpToLA('3.1.3')">
+              <span><strong class="text-oiss-green">LA 3.1.3</strong> · Promoción de la transformación digital</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-oiss-greenLight text-oiss-greenDark">4</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-oiss-greenLight/50 transition cursor-pointer" onclick="jumpToLA('3.1.5')">
+              <span><strong class="text-oiss-green">LA 3.1.5</strong> · Educación y sensibilización</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-emerald-100 text-oiss-greenDark">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OE.5 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+          <div class="bg-oiss-teal text-white px-5 py-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">OE.5 · Protección Social &amp; CIAPAT</span>
+              <h3 class="font-display font-bold text-base">Fortalecer sistemas de protección social</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">14 act. (17,7%)</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-1">Resultado 5.1: Sistemas de protección social</div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 transition cursor-pointer" onclick="jumpToLA('5.1.1')">
+              <span><strong class="text-oiss-teal">LA 5.1.1</strong> · Fomento de políticas públicas sociales</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800">1</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 transition cursor-pointer" onclick="jumpToLA('5.1.2')">
+              <span><strong class="text-oiss-teal">LA 5.1.2</strong> · Sistemas de servicios sociales de calidad</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800">1</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 transition cursor-pointer" onclick="jumpToLA('5.1.3')">
+              <span><strong class="text-oiss-teal">LA 5.1.3</strong> · Colectivos de especial vulnerabilidad</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">6</span>
+            </div>
+            <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-2">Resultado 5.2: Autonomía personal y cuidado</div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 transition cursor-pointer" onclick="jumpToLA('5.2.1')">
+              <span><strong class="text-oiss-teal">LA 5.2.1</strong> · Dependencia, autonomía y cuidados</span>
+              <span class="font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OE.4 + OT.6 + OE.2 -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+            <div class="bg-sky-700 text-white px-5 py-3.5 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">OE.4 · Sistemas de Salud</span>
+                <h3 class="font-display font-bold text-base">Extender y mejorar los Sistemas de Salud</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">5 act. (6,3%)</span>
+            </div>
+            <div class="p-4 space-y-2 text-xs">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-sky-50 transition cursor-pointer" onclick="jumpToLA('4.2.1')">
+                <span><strong class="text-sky-700">LA 4.2.1</strong> · Calidad y humanización de servicios</span>
+                <span class="font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">2</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-sky-50 transition cursor-pointer" onclick="jumpToLA('4.2.2')">
+                <span><strong class="text-sky-700">LA 4.2.2</strong> · Fortalecimiento órganos reguladores</span>
+                <span class="font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">1</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-sky-50 transition cursor-pointer" onclick="jumpToLA('4.2.4')">
+                <span><strong class="text-sky-700">LA 4.2.4</strong> · Economía de la salud</span>
+                <span class="font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+            <div class="bg-indigo-700 text-white px-5 py-3.5 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">OT · Gestión de Calidad</span>
+                <h3 class="font-display font-bold text-base">Gestión Interna de Calidad OISS</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">1 act. (1,3%)</span>
+            </div>
+            <div class="p-4 text-xs">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-indigo-50 transition cursor-pointer" onclick="jumpToLA('6.2.3')">
+                <span><strong class="text-indigo-700">LA 2.3</strong> · Digitalización y modernización interna</span>
+                <span class="font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Gráfico de Barras de Líneas de Acción (LA) más activas -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+        <h3 class="font-display text-lg font-bold text-slate-900">Concentración de Actividades por Línea de Acción (LA)</h3>
+        <p class="text-xs text-slate-500 mb-4">Las 15 Líneas de Acción con ejecución registrada en 2026 (N = 79)</p>
+        <div class="relative h-80">
+          <canvas id="chartLA"></canvas>
+        </div>
+      </div>
+    </section>
+
+   <!-- ===================================================================== -->
+    <!-- SECCIÓN 4: ACTORES SOCIALES Y PÚBLICO OBJETIVO                        -->
+    <!-- ===================================================================== -->
+    <section id="panel-actores" class="tab-panel hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+        <!-- Encabezado de la sección -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-oiss-blue">Participación Multisectorial</span>
+            <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Alcance por Actores Sociales y Público Objetivo</h2>
+            <p class="text-sm text-slate-500 mt-1">Presencia institucional y multisectorial consolidada sobre el total de actividades finalizadas</p>
+          </div>
+          <span class="inline-flex items-center px-4 py-2 rounded-full bg-oiss-blueLight text-oiss-blue text-xs font-extrabold border border-oiss-blue/15 shrink-0 self-start">
+            139 Participaciones Sectoriales
+          </span>
+        </div>
+
+        <!-- Contenido en 2 columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Columna Izquierda: Barras de progreso por sector -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- 1. Instituciones Miembros y Equipo OISS -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Instituciones Miembros y Equipo OISS</span>
+                <span class="font-bold text-oiss-green">46 act. (58.2%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-oiss-green h-full rounded-full transition-all duration-500" style="width: 58.2%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Organismos miembros de la OISS y equipos técnicos internos</p>
+            </div>
+
+            <!-- 2. Sector Público y Gubernamental -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Sector Público y Gubernamental</span>
+                <span class="font-bold text-oiss-blue">38 act. (48.1%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-oiss-blue h-full rounded-full transition-all duration-500" style="width: 48.1%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Representantes y personal de instituciones públicas y gobierno</p>
+            </div>
+
+            <!-- 3. Especialistas, Docentes y Academia -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Especialistas, Docentes y Academia</span>
+                <span class="font-bold text-sky-600">19 act. (24.1%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-sky-600 h-full rounded-full transition-all duration-500" style="width: 24.1%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Personal experto, docentes universitarios y estudiantes</p>
+            </div>
+
+            <!-- 4. Sociedad Civil y Entidades sin Ánimo de Lucro -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Sociedad Civil y Entidades sin Ánimo de Lucro</span>
+                <span class="font-bold text-emerald-600">14 act. (17.7%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: 17.7%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Organizaciones sociales, fundaciones y redes comunitarias</p>
+            </div>
+
+            <!-- 5. Sector Privado y Empresarial -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Sector Privado y Empresarial</span>
+                <span class="font-bold text-oiss-teal">11 act. (13.9%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-oiss-teal h-full rounded-full transition-all duration-500" style="width: 13.9%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Cámaras, empresas, ART y profesionales del sector privado</p>
+            </div>
+
+            <!-- 6. Ciudadanía y Público en General -->
+            <div>
+              <div class="flex justify-between items-baseline text-sm mb-1.5">
+                <span class="font-bold text-slate-900">Ciudadanía y Público en General</span>
+                <span class="font-bold text-slate-600">11 act. (13.9%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-slate-600 h-full rounded-full transition-all duration-500" style="width: 13.9%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">Participación abierta a la comunidad en conversatorios y ferias</p>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Síntesis, Barra Apilada y KPIs -->
+          <div class="lg:col-span-6 space-y-5">
+            
+            <!-- Tarjeta Articulación Multisectorial -->
+            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6">
+              <span class="inline-block px-3 py-1 rounded-md bg-oiss-green text-white text-[11px] font-bold uppercase tracking-wider mb-3">
+                Articulación Multisectorial
+              </span>
+              <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+                Diálogo Técnico entre Estado, Instituciones Miembros y Sociedad Civil
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                El análisis de destinatarios demuestra un equilibrio sólido entre el fortalecimiento institucional directo —con presencia de las <strong>Instituciones Miembros de la OISS (58,2%)</strong> y del <strong>Sector Público (48,1%)</strong> como ejes principales de la agenda— y la apertura hacia la academia, organizaciones de la sociedad civil y el sector privado.
+              </p>
+            </div>
+
+            <!-- Tarjeta Distribución por Menciones -->
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5">
+              <h4 class="text-sm font-bold text-slate-900 mb-3">
+                Distribución por Menciones (153 menciones totales en 7 categorías):
+              </h4>
+              <!-- Barra segmentada apilada -->
+              <div class="w-full h-9 rounded-xl overflow-hidden flex text-[11px] font-bold text-white shadow-inner mb-4 gap-0.5 bg-white">
+                <div class="bg-oiss-blue flex items-center justify-center" style="width: 33.3%" title="Sector Público: 33.3%">33.3%</div>
+                <div class="bg-oiss-green flex items-center justify-center" style="width: 30.1%" title="Inst. Miembros OISS: 30.1%">30.1%</div>
+                <div class="bg-sky-600 flex items-center justify-center" style="width: 9.2%" title="Expertos: 9.2%">9.2%</div>
+                <div class="bg-emerald-600 flex items-center justify-center" style="width: 9.2%" title="ONG / Social: 9.2%">9.2%</div>
+                <div class="bg-oiss-teal flex items-center justify-center" style="width: 7.2%" title="Sector Privado: 7.2%">7.2%</div>
+                <div class="bg-slate-600 flex items-center justify-center" style="width: 7.2%" title="Público Gral.: 7.2%">7.2%</div>
+                <div class="bg-indigo-500 flex items-center justify-center" style="width: 3.9%" title="Academia / Estudiantes: 3.9%">3.9%</div>
+              </div>
+              <!-- Leyenda -->
+              <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-700 font-medium">
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-oiss-blue"></span>Sector Público (33,3%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-oiss-green"></span>Inst. Miembros OISS (30,1%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>Expertos (9,2%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>ONG / Social (9,2%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-oiss-teal"></span>Sector Privado (7,2%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-600"></span>Público Gral. (7,2%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>Academia / Estudiantes (3,9%)</div>
+              </div>
+            </div>
+
+            <!-- 2 Tarjetas KPI inferiores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-oiss-blueLight/70 border border-oiss-blue/15 p-5">
+                <div class="font-display text-3xl font-extrabold text-oiss-blue">63,4%</div>
+                <div class="text-sm font-bold text-slate-900 mt-1">Núcleo Institucional</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Sector Público + Instituciones Miembros sobre el total de participaciones
+                </p>
+              </div>
+              <div class="rounded-2xl bg-oiss-greenLight/70 border border-oiss-green/15 p-5">
+                <div class="font-display text-3xl font-extrabold text-oiss-green">36,6%</div>
+                <div class="text-sm font-bold text-slate-900 mt-1">Ecosistema Ampliado</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Academia, ONG, Sector Privado y Ciudadanía en general
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 6: ACTIVIDADES REALIZADAS (79)                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-catalogo" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+              Catálogo de Actividades y Fichas Técnicas
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Filtra por código, orientación estratégica, tipología o estado de ejecución
+            </p>
+          </div>
+          <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 self-start sm:self-center shrink-0">
+            Mostrando <span id="catalog-count">0</span> de 79 actividades
+          </span>
+        </div>
+
+        <!-- Barra de filtros responsiva -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 no-print">
+          <input
+            type="text"
+            id="filter-search"
+            oninput="filterCatalog()"
+            placeholder="Buscar por título, SRT, CEAMSE, IA..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-oiss-blue focus:border-oiss-blue transition"
+          />
+          <select
+            id="filter-oe"
+            onchange="filterCatalog()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-oiss-blue focus:border-oiss-blue transition"
+          >
+            <option value="ALL">Todas las Orientaciones (OE)</option>
+            <option value="OE.1">OE.1 - Seguridad y Salud (SST)</option>
+            <option value="OE.3">OE.3 - Gobernanza y Digitalización</option>
+            <option value="OE.4">OE.4 - Salud y Obras Sociales</option>
+            <option value="OE.5">OE.5 - Protección Social y CIAPAT</option>
+            <option value="OT.6">OT.6 - Gestión Interna Calidad</option>
+          </select>
+          <select
+            id="filter-type"
+            onchange="filterCatalog()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-oiss-blue focus:border-oiss-blue transition"
+          >
+            <option value="ALL">Todas las Tipologías</option>
+            <option value="Asesoramiento">Asesoramiento (A)</option>
+            <option value="Producto">Producto Técnico (P)</option>
+            <option value="Evento">Evento / Foro (E)</option>
+            <option value="Formación">Formación (F)</option>
+            <option value="Comunicación">Comunicación (C)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lista de Tarjetas Responsivas -->
+      <div id="catalog-list" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 7: CONCLUSIONES Y HOJA DE RUTA 2027                           -->
+    <!-- ===================================================================== -->
+    <section id="panel-hojaruta" class="tab-panel hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-oiss-green">Proyección 2027</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Conclusiones - Hoja de Ruta Estratégica 2027</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Al cierre del ciclo 2026, la evidencia recopilada a lo largo de este tablero demuestra una transición madura desde la asistencia puntual hacia la <strong>producción de bienes públicos técnicos, normativos y tecnológicos</strong>. La concentración estratégica en seguridad y salud laboral (<strong>OE.1: 40,5%</strong>), gobernanza y reducción de litigiosidad (<strong>OE.3: 34,2%</strong>) e inclusión y cuidados (<strong>OE.5: 17,7%</strong>) -respaldada por un ecosistema de <strong>139 participaciones sectoriales</strong> donde el núcleo institucional se equilibra con la academia, la sociedad civil y el sector privado- deja capacidades instaladas en proyectos clave junto a SRT, CEAMSE, GCBA, Córdoba, ANSES, universidades y el CIAPAT. A partir de esta base consolidada, y apoyados en la nueva infraestructura digital de trazabilidad interna (<code>LA 2.3</code>), el desafío para <strong>2027</strong> será escalar estos resultados mediante cuatro prioridades concretas de gestión.
+        </p>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-oiss-teal/25 bg-teal-50/70 p-6">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-2">1. Incidencia Normativa y Sostenibilidad</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Dar seguimiento institucional a los paquetes de reforma elaborados durante 2026: reforma de segunda generación de la Ley N.º 27.348, evaluación de invalidez previsional ANSES-SRT, trabajadores de plataformas y regímenes especiales. Se promoverá su incidencia normativa mediante mesas técnicas interinstitucionales para garantizar la sostenibilidad financiera, la reducción de litigiosidad y la extensión de cobertura social.</p>
+          </div>
+          <div class="rounded-2xl border border-oiss-green/25 bg-oiss-greenLight/60 p-6">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-2">2. Paridad en Ponentes</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Consolidar la presencia femenina en claustros y paneles técnicos (actualmente 41,2% frente al 56,5% en asistencia total), promoviendo activamente criterios de equidad en la convocatoria de especialistas, moderadoras y referentes institucionales para los ciclos formativos y eventos durante 2027.</p>
+          </div>
+          <div class="rounded-2xl border border-oiss-blue/25 bg-oiss-blueLight/60 p-6">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-2">3. Escalar OE.4 y OT</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Continuar potenciando la línea de economía y calidad de la salud (tras CATT, UBA y USAL) y continuar con la promoción de la digitalización y modernización de los sistemas de gestión del Centro (<code>LA 2.3.</code>), fortaleciendo la articulación interdepartamental entre Dirección, Contabilidad y CIAPAT para consolidar la trazabilidad estadística y la mejora continua institucional.</p>
+          </div>
+                    <div class="rounded-2xl border border-amber-300 bg-amber-50/70 p-6">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-2">4. Activar OE.2 (CMISS)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Revertir la vacancia programática de 2026 incorporando acciones sobre el Convenio Multilateral Iberoamericano de Seguridad Social y acuerdos subregionales (MERCOSUR), promoviendo mesas técnicas, cooperación e intercambio normativo entre instituciones miembros de Argentina, Brasil, Paraguay y Uruguay para fortalecer la portabilidad de derechos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 sm:px-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <span><strong>Organización Iberoamericana de Seguridad Social (OISS)</strong> · Centro Regional Cono Sur <br />
+      Sarmiento 1136 (Buenos Aires, Argentina) - Información: conosur@oiss.org.ar</span>
+      <span>Balance Anual Consolidado 2026 · 79 Actividades</span>
+    </div>
+  </footer>
+
+  <!-- MODAL FICHA TÉCNICA -->
+  <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-oiss-blue to-oiss-green"></div>
+      <div class="p-6">
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <div class="flex gap-2 mb-2">
+              <span id="modal-code" class="px-2 py-0.5 rounded bg-oiss-blue text-white text-xs font-mono font-bold"></span>
+              <span id="modal-oe" class="px-2 py-0.5 rounded bg-oiss-greenLight text-oiss-greenDark text-xs font-bold"></span>
+            </div>
+            <h3 id="modal-title" class="font-display text-lg font-bold text-slate-900"></h3>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">Tipología</span><strong id="modal-type"></strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">Modalidad</span><strong id="modal-format"></strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">Fecha</span><strong id="modal-dates"></strong></div>
+        </div>
+        <div class="mt-4 p-4 rounded-xl bg-oiss-blueLight/40 text-xs sm:text-sm text-slate-700" id="modal-desc"></div>
+          
+        <!-- Bloque de Código QR generado dinámicamente desde item.ruta -->
+        <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
+          <div id="modal-qr" class="p-2 bg-white rounded-lg border border-slate-200 shadow-sm shrink-0"></div>
+          <div class="text-center sm:text-left min-w-0">
+            <p class="text-xs font-bold text-slate-800">Ficha Técnica Digital</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Escaneá este código QR para abrir la ficha oficial en el sistema de actividades OISS.</p>
+            <a id="modal-qr-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1.5 text-xs font-semibold text-oiss-blue hover:underline break-all">
+              Abrir ficha en nueva pestaña →
+            </a>
+          </div>
+        </div>
+        
+        <div class="mt-4 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500 pt-3 border-t">
+          <span>Contraparte: <strong id="modal-partner" class="text-slate-800"></strong></span>
+          <span>Participantes: <strong id="modal-reach" class="text-oiss-green"></strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const CATALOGO_ACTIVIDADES = [
+      {
+        codigo: '1.1.2.1.A',
+        oe: 'OE.1',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio Abierto: "Baja Natalidad y Mayor Longevidad: Los nuevos desafíos de la seguridad social ante el cambio demográfico"',
+        contraparte: 'Asociación Civil Gobierno Abierto',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '17-08-2026',
+        estado: 'Finalizado',
+        participantes: '68',
+        descripcion: 'Conversatorio junto a Gobierno Abierto sobre el impacto del envejecimiento poblacional y caída de natalidad, destacando la necesidad de políticas preventivas, financiamiento alternativo y entornos laborales intergeneracionales.',
+        abstract: 'La OISS y Gobierno Abierto realizaron un conversatorio sobre el impacto del envejecimiento poblacional y la caída de la natalidad en la protección social. Expertos analizaron el aumento del gasto sanitario tras los 75 años, la caída del 52% de nacimientos en Buenos Aires y el desafío de la informalidad juvenil para las jubilaciones. Se concluyó que los sistemas contributivos tradicionales son insuficientes, destacando la necesidad de políticas preventivas, nuevas fuentes de financiamiento, licencias flexibles y entornos laborales intergeneracionales.',
+        ruta: '/ficha/CRCS/CRCS27-8593-1789743513440',
+      },
+      {
+        codigo: '1.1.2.1.B',
+        oe: 'OE.1',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada "Seguridad social, protección en salud y nuevos horizontes"',
+        contraparte: 'CR Cono Sur',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '21-10-2026',
+        estado: 'Finalizado',
+        participantes: '98',
+        descripcion: 'Jornada multisectorial sobre riesgos laborales, sostenibilidad financiera en salud y reforma previsional, concluyendo la necesidad de políticas de Estado consensuadas basadas en evidencia comparada regional.',
+        abstract: 'La Jornada "Seguridad social, protección en salud y nuevos horizontes" reunió a casi cien representantes sindicales, empresariales y públicos para debatir a largo plazo, superando coyunturas políticas. Se analizaron tres ejes: riesgos del trabajo, donde pese a reducirse la siniestralidad un 54%, la litigiosidad creció 91% (más de 140.000 pleitos anuales); sostenibilidad financiera de la salud, afectada por el envejecimiento y el gasto en medicamentos, que pasó de un quinto a casi la mitad de las erogaciones; y reforma previsional, advirtiendo que la mitad de los trabajadores no alcanzará los aportes exigidos. Se concluyó que se requieren políticas de Estado consensuadas y basadas en evidencia comparada regional.',
+        ruta: '/ficha/CRCS/CRCS26-7549-1792769094384',
+      },
+      {
+        codigo: '1.2.1.1.D',
+        oe: 'OE.1',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Capacitación "Una mirada integral sobre la seguridad social, el trabajo rural y la sostenibilidad" (Convenio OISS - RENATRE)',
+        contraparte: 'RENATRE',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '16-04-2026 al 23-07-2026',
+        estado: 'Finalizado',
+        participantes: '136',
+        descripcion: 'Ciclo federal de capacitaciones OISS-RENATRE en quince encuentros sobre seguridad social, trabajo rural decente, formalización laboral, prevención de riesgos y análisis del sistema previsional argentino.',
+        abstract: 'El RENATRE y la OISS lanzaron un ciclo de capacitaciones para delegados y equipos técnicos de todo el país, con 15 encuentros virtuales y presenciales sobre seguridad social, trabajo rural y sostenibilidad. Abel Guerrieri destacó la importancia institucional de consolidar acuerdos de cooperación y abordar el trabajo decente, la formalización laboral y la prevención de riesgos. José Pedro Bustos subrayó que mejorar la salud, la gestión de riesgos y la previsión social eleva la calidad de vida de los trabajadores. La clase inaugural analizó el sistema previsional argentino.',
+        ruta: '/ficha/CRCS/CRCS26-1EE6-1789480309432',
+      },
+      {
+        codigo: '1.2.1.1.E',
+        oe: 'OE.1',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Capacitación virtual "Ley 27.802 de Modernización Laboral"',
+        contraparte: 'IDISS - OISS',
+        formato: 'Virtual sincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '09-09-2026 al 07-10-2026',
+        estado: 'Finalizado',
+        participantes: '33',
+        descripcion: 'Programa virtual sincrónico del IDISS sobre la Ley 27.802 de Modernización Laboral, analizando regímenes RIFL, PER, RIMI, Fondo de Asistencia Laboral y su impacto previsional.',
+        abstract: 'La OISS, mediante el IDISS, realizó entre septiembre y octubre el programa virtual sincrónico "Ley 27.802 de Modernización Laboral", con 30 alumnos y docentes destacados (Mariecurrena, Giordano y Taddei). El objetivo fue brindar una visión integral y técnico-normativa de la reforma laboral y su impacto en las relaciones laborales, la formalización del empleo y la seguridad social. En cuatro jornadas se abordaron el marco general, el Fondo de Asistencia Laboral, los regímenes RIFL y PER, y el RIMI, combinando doctrina y análisis normativo con debates e intercambio de experiencias, alcanzando los objetivos planteados.',
+        ruta: '/ficha/CRCS/CRCS26-3593-1793725476483',
+      },
+      {
+        codigo: '1.2.2.1.A.1',
+        oe: 'OE.1',
+        tipo: 'Formación',
+        subtipo: 'Taller',
+        titulo: 'Observatorio IERIC-OISS "Nuevos paradigmas y normativas en riesgos del trabajo e innovación"',
+        contraparte: 'Observatorio de la Industria de la Construcción (IERIC)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '29-04-2026',
+        estado: 'Finalizado',
+        participantes: '82',
+        descripcion: 'Jornada técnica IERIC-OISS sobre normativa de seguridad en construcción, abordando estrés térmico, protocolos preventivos, inteligencia artificial, sensores IoT y la IV Estrategia Iberoamericana de SST.',
+        abstract: 'Más de setenta profesionales y técnicos participaron en la jornada sobre actualización de riesgos laborales y normativa de SST en la construcción, organizada por el Observatorio IERIC y la OISS. Se abordó la Carga Térmica y Estrés por Calor según la Resolución SRT 30/23, con protocolos para evitar que la temperatura corporal supere los 38°C. También se presentó el «Ecosistema Prevención 4.0», la Resolución SRT 48/2025 sobre inteligencia artificial y sensores IoT, y la IV Estrategia Iberoamericana de SST 2026-2030.',
+        ruta: '/ficha/CRCS/CRCS26-1DB3-1789482324317',
+      },
+      {
+        codigo: '1.2.2.1.A.2',
+        oe: 'OE.1',
+        tipo: 'Formación',
+        subtipo: 'Taller',
+        titulo: 'Jornada de aplicación normativa de riesgos del trabajo en la industria de la construcción',
+        contraparte: 'Observatorio IERIC, SRT y UOCRA',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '18-11-2026',
+        estado: 'Finalizado',
+        participantes: '82',
+        descripcion: 'Encuentro tripartito IERIC-OISS, SRT y UOCRA sobre actualización regulatoria de elementos de protección personal, trazabilidad con códigos QR, normas IRAM y tecnologías digitales preventivas.',
+        abstract: 'El 18 de noviembre de 2026 se realizó en Buenos Aires la "Jornada de aplicación normativa de riesgos del trabajo en la industria de la construcción", organizada por el Observatorio IERIC-OISS, la SRT y la UOCRA. El encuentro analizó actualizaciones regulatorias sobre Elementos de Protección Personal (EPP), normalización técnica y desafíos tecnológicos para prevenir riesgos laborales. Se abordaron la articulación tripartita, las tecnologías digitales según la IV EISST 2026-2030, la certificación y trazabilidad de EPP mediante código QR, y el rol técnico de los trabajadores en las normas IRAM. Expertos de OISS, SRT y UOCRA expusieron sobre la RAIP, la Resolución SIC N° 18/2025 y avances en calzado, indumentaria y protección respiratoria.',
+        ruta: '/ficha/CRCS/CRCS26-C0F5-1795463705771',
+      },
+      {
+        codigo: '1.2.2.1.B.1',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Fortalecimiento Comunicación Institucional"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Asistencia a la SRT para fortalecer su comunicación pública mediante producción federal de contenidos, modernización web en Azure y benchmarking internacional de treinta y un organismos.',
+        abstract: 'El proyecto busca fortalecer las capacidades comunicacionales de la Gerencia de Comunicación y Relaciones Institucionales de la S.R.T., garantizando calidad, coherencia y mejora continua, con la comunicación pública como eje estratégico para transparencia, prevención y confianza ciudadana. Se estructura en cuatro ejes: producción de contenido visual y audiovisual con alcance federal; consolidación de la identidad institucional; soporte, mantenimiento y modernización web (migración a Azure, uptime del 99,52%); y benchmarking comunicacional internacional (31 organismos), que evidenció alto engagement de la S.R.T. y oportunidades de mejora. Los resultados consolidan una gestión moderna, transparente y orientada a la cultura de la prevención.',
+        ruta: '/ficha/CRCS/CRCS26-998D-1789997512643',
+      },
+      {
+        codigo: '1.2.2.1.B.2',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto sobre "Consolidación y Simplificación del Marco Normativo de la SRT"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Relevamiento y depuración normativa del Sistema de Riesgos del Trabajo desde 1996, consolidando treinta y siete propuestas legislativas y logrando ciento nueve derogaciones mediante resolución oficial.',
+        abstract: 'La iniciativa releva, cataloga y analiza la normativa del Sistema de Riesgos del Trabajo argentino desde 1996, buscando depurar la dispersión regulatoria mediante una memoria de normas, textos ordenados y propuestas de derogación y modificación. El trabajo cobra relevancia ante el Decreto N° 549/2025 y la Ley N° 27.802. Se estructuró en tres niveles jerárquicos, detectando superposiciones, referencias obsoletas y ausencias registrales. Se consolidaron 37 propuestas legislativas y reglamentarias, y se saneó el universo de 861 normas SRT, logrando 109 derogaciones vía Resolución SRT N° 35/2026. Se completó el mapeo de impacto, simplificación de trámites y borradores prioritarios.',
+        ruta: '/ficha/CRCS/CRCS26-1E45-1789999252628',
+      },
+      {
+        codigo: '1.2.2.1.B.3',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Estudio para la incorporación efectiva de nuevos colectivos"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estudio técnico-legal para extender la cobertura de riesgos laborales a monotributistas, autónomos y trabajadores de plataformas digitales mediante afiliación gradual y actualización de protocolos.',
+        abstract: 'El proyecto busca extender la cobertura de riesgos laborales al 23% de trabajadores registrados sin protección: monotributistas, autónomos, plataformas digitales e independientes con colaboradores. La Ley 27.802 de 2026 acentuó esta urgencia al excluir a repartidores y conductores de la LCT. Existe base legal vigente (LRT y Decreto 491/1997) para incorporar autónomos sin nueva ley. Se recomienda afiliación gradual y obligatoria, comenzando por responsables inscriptos y extendiéndose a monotributistas, con retención vía plataformas y actualización de protocolos de teletrabajo.',
+        ruta: '/ficha/CRCS/CRCS26-99C2-1790001306263',
+      },
+      {
+        codigo: '1.2.2.1.B.4',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Rediseño y Mejoras de los Procesos en las Comisiones Médicas"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Rediseño ágil del Módulo de Gestión de Salud Mental en la SRT, reemplazando sistemas obsoletos e integrándolo al Sistema de Prestadores y agendas de evaluadores.',
+        abstract: 'Se rediseñó el Módulo de Gestión del Departamento de Salud Mental en el marco del convenio SRT-OISS, reemplazando aplicaciones obsoletas en Lotus Notes e integrándose al Sistema de Prestadores. Mediante metodología Scrum, se desarrolló una solución para gestionar EDSM, IESM, ITSM y agendas de evaluadores internos. Se entregaron repositorios, documentación, capacitación y pruebas integrales, verificando calidad y usabilidad en junio de 2026. Se recomienda continuar con módulos EFE/EFI, reestructuración de comisiones, atención espontánea y migración de Agendas de Homologación.',
+        ruta: '/ficha/CRCS/CRCS26-577A-1790002546423',
+      },
+      {
+        codigo: '1.2.2.1.B.5',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Sostenibilidad Actuarial del Sistema"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis financiero y actuarial del Fondo de Garantía y solvencia de ART, proyectando egresos y litigiosidad en dieciséis jurisdicciones y confirmando sostenibilidad sin alertas críticas.',
+        abstract: 'El Proyecto "Sostenibilidad Actuarial del Sistema", desarrollado en el marco del convenio con la OISS, brinda asistencia técnica y análisis sobre las variables financieras del sistema de riesgos del trabajo, con énfasis en el Fondo de Garantía y la solvencia de las ART. Se realizó una revisión semestral del excedente 2025 y proyecciones al 30 de junio de 2026, verificando su consistencia con los egresos. Asimismo, se analizaron causas judiciales en dieciséis jurisdicciones y se estimó el IBNR. Los resultados confirman la sostenibilidad financiera del Fondo, sin alertas críticas, y recomiendan continuar las revisiones periódicas.',
+        ruta: '/ficha/CRCS/CRCS26-B2C5-1790003189534',
+      },
+      {
+        codigo: '1.2.2.1.B.6',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Programa de Gestión Dinámica"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Fortalecimiento de la gestión preventiva interna de la SRT mediante actualización de autoprotección, simulacros en CABA, capacitaciones en ergonomía y fiscalización edilicia en Comisiones Médicas.',
+        abstract: 'El convenio entre la SRT y la OISS busca fortalecer la gestión preventiva y el bienestar del personal mediante seguimiento de campo, formación y auditoría edilicia. Durante 2026 se actualizaron Sistemas de Autoprotección y se realizaron simulacros en sedes de CABA conforme a la Ley 5920. Se implementó el Plan Anual de Capacitación en ergonomía, uso seguro de equipos y roles de emergencia. Se fiscalizaron Comisiones Médicas mediante mediciones de iluminación, puesta a tierra y carga de fuego, y se supervisó a contratistas. El balance semestral es satisfactorio, con proyección a continuar adecuaciones y simulacros.',
+        ruta: '/ficha/CRCS/CRCS26-1074-1790003937543',
+      },
+      {
+        codigo: '1.2.2.1.B.7',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Análisis Integral y Modelización"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Modelización de esquemas de actualización indemnizatoria frente a la inflación y litigiosidad, evaluando índices como RIPTE e IPC para preservar neutralidad real y sostenibilidad sistémica.',
+        abstract: 'El Sistema de Riesgos del Trabajo en Argentina enfrenta alta litigiosidad por discrepancias entre incapacidades administrativas y judiciales, y por criterios disímiles de actualización indemnizatoria en contextos inflacionarios. El fallo Boulanger rechazó la sumatoria aritmética del RIPTE, ordenando su cálculo punta a punta. Simulaciones del período 2016-2025 muestran gran dispersión según el índice utilizado. Se propone un marco analítico con principios de neutralidad real, previsibilidad y uniformidad, evaluando esquemas como RIPTE, IPC, combinaciones con tasa real fija y tasas financieras, para preservar el valor del crédito y la sostenibilidad del sistema.',
+        ruta: '/ficha/CRCS/CRCS26-72B4-1790005308685',
+      },
+      {
+        codigo: '1.2.2.1.B.8',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Evolución de la Economía Global y Local"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diagnóstico macroeconómico y laboral del sistema de riesgos del trabajo argentino, proponiendo prevención basada en datos, fiscalización inteligente y monitoreo de solvencia tras comparar experiencias internacionales.',
+        abstract: 'El Sistema de Riesgos del Trabajo argentino enfrenta cambios productivos, tecnológicos y alta informalidad (44%), con fluctuaciones macroeconómicas que afectan cobertura, siniestralidad y solvencia de las ART. Cubre más de 10 millones de trabajadores, pero la recaudación depende de ajustes nominales. Predominan accidentes traumáticos, in itinere y muertes; crecen enfermedades musculoesqueléticas y de salud mental. El mercado ART muestra equilibrio frágil. Se analizan experiencias de Chile, España y Singapur. La hoja de ruta propone prevención basada en datos, cumplimiento asistido, fiscalización inteligente, tecnología aplicada y monitoreo de sostenibilidad.',
+        ruta: '/ficha/CRCS/CRCS26-EF48-1790269596964',
+      },
+      {
+        codigo: '1.2.2.1.B.9',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Caracterización de la Judicialidad"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis de la litigiosidad laboral entre 2017 y 2025 bajo la Ley 27.348, identificando aumento de rechazos en enfermedades profesionales y disparidades territoriales médico-judiciales.',
+        abstract: 'El proyecto "Caracterización de la Judicialidad" (convenio SRT-OISS) analiza la litigiosidad del sistema de riesgos del trabajo en Argentina entre 2017 y 2025, evaluando el impacto de la Ley 27.348. Los rechazos de ART crecieron del 15% al 26%, concentrados en enfermedades profesionales (77,6%), especialmente no listadas, y en casos de difícil acreditación. Aunque la mayoría se resuelve en sede administrativa, los rechazados se judicializan entre el 16% y 18%. Persisten disparidades territoriales y brechas entre criterios médicos administrativos y judiciales.',
+        ruta: '/ficha/CRCS/CRCS26-C5BA-1790006631856',
+      },
+      {
+        codigo: '1.2.2.1.B.10',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Capacitación Interna y Formación de Agentes Externos"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diagnóstico y plan de mejora para la capacitación interna y externa de la SRT, proponiendo estandarización pedagógica, tutoriales interactivos y omnicanalidad digital preventiva.',
+        abstract: 'La Superintendencia de Riesgos del Trabajo (SRT) es el organismo rector en salud y seguridad laboral. Su proyecto apoya el Plan Estratégico 2024-2027 mediante capacitación interna (competencias operativas y técnicas) y formación externa (prevención y marco legal, con 67.989 matriculaciones virtuales en 2025). El diagnóstico detecta desarticulación interárea, materiales desactualizados y falta de disponibilidad permanente, pero destaca calidad pedagógica y usabilidad. Propone institucionalizar canales de comunicación, diferenciar herramientas (difusión, guías, cursos), estandarizar el sello institucional y avanzar en tutoriales interactivos, reorganización departamental y omnicanalidad digital.',
+        ruta: '/ficha/CRCS/CRCS26-D5E9-1790007451070',
+      },
+      {
+        codigo: '1.2.2.1.B.11',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Análisis de la Gestión Previsional en Comisiones Médicas"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Propuesta de modernización para determinar incapacidades previsionales coordinando ANSES y SRT, recomendando reformas a la Ley 24.241, interoperabilidad normativa y actualización del Baremo Previsional.',
+        abstract: 'El proyecto busca modernizar el modelo de determinación de incapacidad previsional en Argentina, coordinando ANSES y SRT para lograr celeridad, objetividad y uso racional de recursos. El régimen vigente está agotado: la Ley N.º 24.241 mantiene normas del sistema mixto con AFJP, sin adecuación tras crear el SIPA. Se analizaron los artículos 48 a 52, detectando un enfoque biomédico obsoleto, procedimientos fragmentados y falta de actualización. También se revisó el Baremo Previsional (Decreto 478/98), diferenciándolo del laboral. Se proponen reformas legislativas, normativa conjunta interoperable y un nuevo baremo modernizado.',
+        ruta: '/ficha/CRCS/CRCS26-DF6B-1790008343726',
+      },
+      {
+        codigo: '1.2.2.1.B.12',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Lineamientos para el Desarrollo de Indicadores y Sistemas de Alertas"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diseño metodológico y técnico de indicadores y alertas tempranas en Power BI para supervisar desvíos de las ART en contingencias rechazadas, incapacidades y litigiosidad.',
+        abstract: 'El proyecto busca fortalecer la supervisión de la Gerencia de Comisiones Médicas sobre las ART, estructurando información del Sistema de Riesgos del Trabajo para decisiones basadas en evidencia. Se diseñó una arquitectura metodológica, funcional y técnica para un sistema de indicadores y alertas tempranas, centrado en contingencias rechazadas y revertidas, y la aplicación de la Tabla de Incapacidades. Se integraron tres fuentes de datos mediante un panel horizontal. El catálogo abarca reconocimiento laboral, incapacidades y litigiosidad. Las alertas miden desvíos por ART respecto al mercado, priorizando fiscalización según magnitud, persistencia y volumen. Se definió un tablero en Power BI y recomendaciones de implementación.',
+        ruta: '/ficha/CRCS/CRCS26-1AB5-1790009051817',
+      },
+      {
+        codigo: '1.2.2.1.B.13',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Estudio',
+        titulo: 'Proyecto "Estudio para la Formulación de Reformas Ley 27.348"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estudio econométrico y clínico para reformas de segunda generación a la Ley 27.348, proponiendo autoseguro, modernización de comisiones médicas y mecanismos contra la litigiosidad espuria.',
+        abstract: 'El estudio busca modernizar el Sistema de Riesgos del Trabajo argentino mediante reformas de segunda generación a la Ley 27.348. Un análisis econométrico (2010-2025) confirma que la litigiosidad eleva las alícuotas, con alta inercia tarifaria. Se identifican tres grupos provinciales según su litigiosidad y graves demoras judiciales. El perfil clínico muestra concentración en diagnósticos osteomusculares de baja severidad, como el lumbago. Se evalúa la implementación provincial de la ley, destacando Santa Fe. Se proponen reformas estructurales (autoseguro, coberturas parciales, modernización de comisiones médicas) y mecanismos contra la litigiosidad espuria (sobrealícuota provincial, estandarización de intereses).',
+        ruta: '/ficha/CRCS/CRCS26-8664-1790010006774',
+      },
+      {
+        codigo: '1.2.2.1.B.14',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Asesoramiento en Prevención 4.0"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Implementación del Ecosistema Prevención 4.0 en la SRT mediante pilotos sectoriales con tecnologías digitales, regulaciones de privacidad y trazabilidad, banco audiovisual y estudios normativos comparados.',
+        abstract: 'El proyecto "Asesoramiento en Prevención 4.0", parte del Plan Estratégico 2024-2027 de la SRT, moderniza la gestión preventiva laboral mediante tecnologías digitales. La Resolución SRT 48/2025 institucionalizó el Ecosistema Prevención 4.0, permitiendo cumplir obligaciones legales con herramientas avanzadas, con regulaciones sobre privacidad, trazabilidad y registros de prestadores. Se validaron soluciones mediante pruebas piloto en construcción, transporte, automotriz, minería y agro. Además, se creó un banco audiovisual público y estudios comparados de marcos normativos internacionales, consolidando una plataforma innovadora centrada en proteger a los trabajadores.',
+        ruta: '/ficha/CRCS/CRCS26-A59B-1790010304314',
+      },
+      {
+        codigo: '1.2.2.1.B.15',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Red Argentina para la Innovación y la Prevención (RAIP)"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Consolidación de la red RAIP integrando tecnologías de Prevención 4.0 mediante diálogo social tripartito, articulación universitaria, encuentros federales y proyección internacional en Barcelona.',
+        abstract: 'El proyecto RAIP, en el marco del convenio OISS-SRT, consolidó durante el primer semestre de 2026 la integración de tecnologías de Prevención 4.0 al sistema de riesgos del trabajo argentino. Mediante el Diálogo Social Tripartito y la articulación con universidades, impulsó encuentros federales y debatió marcos regulatorios flexibles, portabilidad de datos, privacidad e integración de contratistas. Lanzó canales de difusión en LinkedIn y participó en la Comisión Técnica de la OISS y en PREVENCIA 2026 (Barcelona), proyectando internacionalmente su Ecosistema Prevención 4.0 y fortaleciendo la cultura preventiva regional.',
+        ruta: '/ficha/CRCS/CRCS26-82BC-1790010994169',
+      },
+      {
+        codigo: '1.2.2.1.B.16',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Eficiencia Operativa y Escalabilidad Tecnológica"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Modernización tecnológica de la SRT mediante automatización de boletines estadísticos, avances en el proyecto FODEP, auditoría de infraestructura SQL y sanitización de datos institucionales.',
+        abstract: 'El proyecto "Eficiencia Operativa y Escalabilidad Tecnológica", en el marco del convenio OISS-SRT, busca fortalecer institucionalmente a la SRT mediante la modernización de aplicaciones, ampliación de capacidades tecnológicas y optimización de procesos. Entre julio y agosto de 2026 se automatizó la generación de boletines estadísticos y reportes de accidentabilidad, se avanzó en el proyecto FODEP y se realizó una auditoría de infraestructura SQL, detectando cuellos de botella. También se implementó la sanitización de datos y se coordinó con áreas usuarias y Sistemas, garantizando la transferencia de conocimientos. El cierre está previsto para septiembre de 2026.',
+        ruta: '/ficha/CRCS/CRCS26-86CA-1790011467667',
+      },
+      {
+        codigo: '1.2.2.1.B.17',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Estrategia Integral de Comunicación Institucional y Gestión de Agenda Pública"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Fortalecimiento de la comunicación digital de la SRT mediante monitoreo de redes, optimización de canales y campañas estratégicas sobre peritos laborales y actualización del Baremo.',
+        abstract: 'El proyecto del convenio CONVE-2026 fortalece la comunicación digital de la SRT mediante monitoreo de redes, diagnóstico de canales y campañas estratégicas. El análisis de Social Listening reveló debates sobre sindicalismo y la "industria del juicio". Se optimizan Instagram, Facebook y YouTube con contenidos accesibles. Se lanzan dos activaciones clave: la formación de peritos laborales y la actualización del Baremo Laboral, comunicada en tres fases. El objetivo es consolidar a la SRT como referente técnico, transparente y cercano a la ciudadanía en seguridad y salud laboral.',
+        ruta: '/ficha/CRCS/CRCS26-D5DA-1790012030619',
+      },
+      {
+        codigo: '1.2.2.1.B.18',
+        oe: 'OE.1',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Proyecto "Capacitación sobre Enfermedades Profesionales y Nexo Causal"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diseño de dos propuestas formativas OISS-SRT sobre enfermedades profesionales y vigilancia epidemiológica, combinando módulos breves temáticos y capacitación continua participativa para equipos de salud ocupacional.',
+        abstract: 'El proyecto OISS-SRT aborda las enfermedades profesionales mediante dos propuestas formativas. El Producto A (SRT Flash EP) ofrece 12 módulos breves sobre marco normativo, dermatitis, asma ocupacional, ergonomía, silicosis, hantavirus, trastornos musculoesqueléticos, manguito rotador, túnel carpiano, cuidado de la piel y citostáticos, basados en guías de la SRT. El Producto B es un ciclo de formación continua más profundo, con metodologías participativas y casos prácticos. El objetivo es fortalecer competencias técnicas de equipos de salud ocupacional, mejorar la vigilancia epidemiológica y promover la prevención laboral.',
+        ruta: '/ficha/CRCS/CRCS26-8E65-1790012558201',
+      },
+      {
+        codigo: '1.2.2.1.B.19',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Protocolo',
+        titulo: 'Proyecto "Implementación del Programa Compliance Antifraude"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: '39',
+        descripcion: 'Implementación participativa del programa compliance antifraude en la SRT bajo normas ISO 37001/37301, generando mapa de riesgos, capacitación modular, canal de denuncias y gobernanza.',
+        abstract: 'El proyecto de compliance antifraude en la SRT, con asistencia de la OISS, pasó de un documento teórico a una validación institucional participativa. Se implementó un esquema escalonado en dos fases. En la primera se lanzó el programa, se coprodujo un Mapa de Riesgos con 11 riesgos altos en cinco categorías, se inició la capacitación en seis módulos y se propuso un checklist previo para regulados. Se definió la gobernanza conforme a ISO 37001/37301, con Oficial de Cumplimiento, Comité y canal de denuncias. El informe de validación identificó ajustes jurídicos, brechas de control y refuerzo del Código de Ética.',
+        ruta: '/ficha/CRCS/CRCS26-99D2-1790013584321',
+      },
+      {
+        codigo: '1.2.2.1.B.24',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Protocolo',
+        titulo: 'Proyecto "Implementación Sistema de Agendas en la GACM"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-07-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Modernización de agendas médicas de la SRT en Azure DevOps, completando treinta y tres módulos validados integrados con ANSES y demanda espontánea en Comisiones Médicas.',
+        abstract: 'El proyecto moderniza la gestión de Comisiones Médicas de la SRT, reemplazando Lotus Notes por plataformas ágiles en Azure DevOps. En el trimestre julio-septiembre 2026 se completó el 100% de la Iniciativa 1 (Sistema de Agenda Médica), con 33 módulos validados en tres niveles: administración de comisiones, horarios y feriados, gestión de usuarios y licencias, estructuras de agenda y tipos de turno, generación masiva, integración con ANSES y demanda espontánea. Se elaboró una propuesta de generación asincrónica de agendas anuales, en evaluación por la SRT. Restan pruebas finales y puesta en producción. Se propone una continuidad de tres meses para desplegar la Iniciativa 1 y desarrollar las Iniciativas 2 (Prestadores y Salud Mental) y 3 (Agenda de Homologación).',
+        ruta: '/ficha/CRCS/CRCS26-9754-1790014163574',
+      },
+      {
+        codigo: '1.2.2.1.C.1',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe 1: Oportunidades en Transición Justa, Economía Circular y Financiamiento Internacional (Conv OISS-CEAMSE)',
+        contraparte: 'CEAMSE',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-09-2025 al 31-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis de transición justa, bioenergía y economía circular para CEAMSE en el AMBA, recomendando tecnologías con inteligencia artificial, captura de biogás y financiamiento internacional sostenible.',
+        abstract: 'El Convenio CEAMSE-OISS buscó transformar la empresa pública, pasando de la disposición final de residuos a un modelo industrial basado en bioenergía, economía circular y sostenibilidad en el AMBA. El Informe 1 analizó la "Transición Justa" (OIT) y tendencias globales, comparando con SUEZ, Veolia y Waste Management, y recomendó tecnologías de IA para clasificación, captura de biogás y financiamiento sostenible (CAF, Zonas Azules). Propuso crear una Unidad de Transición Justa, gobernanza de datos y formación en habilidades verdes.',
+        ruta: '/ficha/CRCS/CRCS26-D284-1789660969054',
+      },
+      {
+        codigo: '1.2.2.1.C.2',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe 2: Mapa Productivo del AMBA, Contexto Socio-Laboral y Negociación Colectiva (Conv OISS-CEAMSE)',
+        contraparte: 'CEAMSE',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-09-2025 al 31-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diagnóstico socio-laboral del AMBA para CEAMSE, identificando oportunidades de formalización en economía circular y proponiendo cláusulas ambientales operativas, delegados ambientales y prevención climática.',
+        abstract: 'El convenio CEAMSE-OISS impulsa la transformación institucional hacia un modelo de bioenergía, economía circular y sostenibilidad en el AMBA. El segundo informe analiza el mapa productivo y laboral de municipios estratégicos, revelando disparidades en el empleo, baja participación femenina en sectores ecologizables, informalidad estructural y el "trabajador pobre". Identifica oportunidades de formalización en cadenas como RAEE y transporte sostenible. Propone que la negociación colectiva migre de cláusulas ambientales declarativas a operativas, institucionalizando delegados ambientales, formación técnica obligatoria y prevención de riesgos climáticos para garantizar empleo decente.',
+        ruta: '/ficha/CRCS/CRCS26-2E6E-1789661035305',
+      },
+      {
+        codigo: '1.2.2.1.C.3',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe 3: Diagnóstico de Seguridad y Salud en el Trabajo en la Gestión de Residuos (Conv OISS-CEAMSE)',
+        contraparte: 'CEAMSE',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-09-2025 al 31-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Evaluación de riesgos biológicos, químicos e industriales en la gestión de residuos de CEAMSE, recomendando protocolos LOTO, sensórica digital e inteligencia artificial alineados con Vision Zero.',
+        abstract: 'El Convenio CEAMSE-OISS impulsó la transformación institucional de la empresa hacia un modelo de bioenergía, economía circular y sostenibilidad en el AMBA. El Informe 3 diagnosticó las condiciones de Seguridad y Salud en el Trabajo, identificando riesgos biológicos, químicos e industriales. La recolección en vía pública presenta alta siniestralidad vehicular y musculoesquelética; las plantas de clasificación exponen a bioaerosoles, requiriendo protocolos LOTO. La transición energética añade atmósferas explosivas y gases tóxicos en digestores y alcantarillado. Se recomendó aplicar Seguridad de Procesos, sensórica digital e Inteligencia Artificial, alineándose con el Convenio 192 de la OIT y "Vision Zero".',
+        ruta: '/ficha/CRCS/CRCS26-1B90-1789661157096',
+      },
+      {
+        codigo: '1.2.2.1.C.4',
+        oe: 'OE.1',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe 4: Aplicación del Convenio 190 de la OIT y la Dimensión Social ESG (Conv OISS-CEAMSE)',
+        contraparte: 'CEAMSE',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-09-2025 al 31-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Evaluación de la dimensión social ESG en CEAMSE aplicando el Convenio 190 de la OIT, protegiendo a recicladoras y capacitando mandos sobre violencia laboral y tecno-acoso.',
+        abstract: 'El convenio entre CEAMSE y OISS busca transformar la empresa desde un modelo tradicional de disposición de residuos hacia un complejo industrial basado en bioenergía, economía circular y sostenibilidad en el AMBA. El cuarto informe analizó la dimensión social ESG, destacando la implementación del Convenio 190 de la OIT contra la violencia y el acoso laboral como estándar de debida diligencia. Advirtió que los organismos de crédito evalúan pasivos sociales, y enfatizó proteger a mujeres recicladoras, contratistas y cooperativas. Se capacitó a mandos medios en la Ley 27.580, riesgos psicosociales y tecno-acoso.',
+        ruta: '/ficha/CRCS/CRCS26-579A-1789661218384',
+      },
+      {
+        codigo: '1.2.2.1.D',
+        oe: 'OE.1',
+        tipo: 'Evento',
+        subtipo: 'Foro',
+        titulo: 'Participación Director Regional en el foro iberoamericano de seguridad laboral PREVENCIA 2026',
+        contraparte: 'Secretaría General OISS',
+        formato: 'Presencial',
+        lugar: 'Barcelona, España',
+        fechas: '15-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación activa del Director Regional del Cono Sur en el XV Congreso Iberoamericano PREVENCIA 2026 en Barcelona, definiendo políticas regionales de entornos laborales seguros.',
+        abstract: 'ACTIVIDAD EXTERNA: El Dr. José Bustos, Director Regional del Cono Sur de la OISS, formó parte activa del XV Congreso Iberoamericano de Prevención de Riesgos Laborales (PREVENCIA 2026), celebrado con gran convocatoria en la ciudad de Barcelona, en la Universidad Pompeu Fabra. Este importante cónclave reunió a ministros de Trabajo, altas autoridades de la seguridad social, representantes sindicales, asociaciones de mutuas y especialistas de toda la comunidad iberoamericana, consagrándose como la cita de referencia ineludible para definir las políticas de entornos laborales seguros del próximo quinquenio.',
+        ruta: '/ficha/CRCS/CRCS26-6774-1789487272191',
+      },
+      {
+        codigo: '1.2.2.1.E',
+        oe: 'OE.1',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio "El Futuro del Trabajo: Inteligencia Artificial, Reforma Laboral y Seguridad Social"',
+        contraparte: 'Asociación Civil Gobierno Abierto',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '23-07-2026',
+        estado: 'Finalizado',
+        participantes: '62',
+        descripcion: 'Conversatorio híbrido OISS-Gobierno Abierto sobre inteligencia artificial, reforma laboral y sostenibilidad previsional, debatiendo reconversión de competencias, gobernanza de datos, límites éticos y apoyo a PyMEs.',
+        abstract: 'La OISS y Gobierno Abierto realizaron el conversatorio híbrido «El Futuro del Trabajo: Inteligencia Artificial, Reforma Laboral y Seguridad Social», con veinte asistentes presenciales y más de sesenta virtuales. El panel reunió a expertos jurídicos, empresariales, contables y tecnológicos. Se abordaron la adaptación de marcos laborales y fiscales, la sostenibilidad de la protección social, los costos de las reformas, las deudas familiares y los límites éticos de la inteligencia artificial. El debate incluyó reconversión de competencias, gobernanza de datos y apoyo a las PyMEs, consolidando espacios de formación técnico-institucional.',
+        ruta: '/ficha/CRCS/CRCS26-79B9-1789488856753',
+      },
+      {
+        codigo: '3.1.1.1.A.1',
+        oe: 'OE.3',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Capacitación en técnicas para la redacción de informes',
+        contraparte: 'Caja de Retiros, Jubilaciones y Pensiones de la Policía Federal (CRJPPF)',
+        formato: 'Virtual asincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: '238',
+        descripcion: 'Curso virtual tutorado de treinta y dos horas para personal técnico de la CRJPPF, fortaleciendo la claridad, estructura, coherencia y normativa en informes administrativos.',
+        abstract: 'La OISS organizó el curso «Técnicas para la Redacción de Informes» para personal técnico de la Caja de Retiros, Jubilaciones y Pensiones de la Policía Federal, entre marzo y junio de 2026. Con 32 horas virtuales tutoradas durante cinco semanas, buscó fortalecer la claridad y eficacia de los informes administrativos. El programa abarcó seis módulos sobre el proceso de redacción, revisión y normativa vigente. Los más de 230 participantes aprobaron mediante evaluaciones continuas y un informe final integrador, según criterios de análisis, estructura, coherencia y normativa.',
+        ruta: '/ficha/CRCS/CRCS26-81B3-1790016114184',
+      },
+      {
+        codigo: '3.1.1.1.B.1',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe sobre el documento "Marco Teórico, Tipología y Regímenes Especiales en Argentina e Iberoamérica"',
+        contraparte: 'ANSES',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-02-2026 al 28-02-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Informe técnico para ANSES que clasifica regímenes previsionales argentinos frente a siete países iberoamericanos, recomendando criterios objetivos de legitimidad, convergencia gradual y financiamiento específico.',
+        abstract: 'El informe de la OISS para ANSES analiza los regímenes previsionales argentinos y propone criterios objetivos para evaluar su legitimidad, sostenibilidad y equidad. Distingue regímenes diferenciales (basados en la naturaleza del trabajo), especiales (por pertenencia institucional) y privilegiados (sin fundamento técnico). El sistema argentino es fragmentado, con informalidad, falta de financiamiento específico y ausencia de revisión periódica. La comparación con Brasil, Colombia, Chile, Uruguay, México, España y Portugal aporta cinco criterios de legitimidad y recomienda ordenamiento, convergencia gradual, financiamiento específico y consenso político duradero.',
+        ruta: '/ficha/CRCS/CRCS26-3FB2-1790772114674',
+      },
+      {
+        codigo: '3.1.1.1.B.2',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe sobre regímenes especiales y diferenciales en los países iberoamericanos comparables',
+        contraparte: 'ANSES',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis comparativo para ANSES de regímenes previsionales especiales y diferenciales por colectivos laborales, concluyendo la necesidad de un piso común de derechos y financiamiento explícito.',
+        abstract: 'El documento es un informe de avance de la OISS para la ANSES que analiza los regímenes previsionales argentinos. Pasa de clasificar a medir diferencias según parámetros, trayectoria de reforma y sostenibilidad fiscal. Distingue régimen general, especial y diferencial, y examina colectivos: empleo público (integración nacional vs. fragmentación provincial), fuerzas armadas y seguridad (especificidad funcional con respaldo fiscal), profesionales e independientes (integración vs. autonomía), regímenes por desgaste, prestaciones no contributivas y moratorias, e informalidad laboral heterogénea. Concluye que converger no es uniformar: se requiere un piso común de derechos, financiamiento explícito y revisión periódica.',
+        ruta: '/ficha/CRCS/CRCS26-8A63-1790776717112',
+      },
+      {
+        codigo: '3.1.1.1.B.3',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Regímenes Especiales en los países europeos del espacio Iberoamericano (España, Portugal Y Andorra) y diagnóstico integrado, buenas prácticas y recomendaciones de política para Argentina',
+        contraparte: 'ANSES',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-09-2026 al 31-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estudio comparado de regímenes previsionales especiales en España, Portugal y Andorra para ANSES, proponiendo transiciones graduales, financiamiento explícito y mejores registros actuariales en Argentina.',
+        abstract: 'El informe de la OISS compara los regímenes previsionales especiales de Argentina con España, Portugal y Andorra, bajo la premisa de que converger no implica uniformar, sino construir una base común que ubique la diferenciación en el parámetro específico y no en la institución. Analiza el empleo público (docentes, magistrados, diplomáticos), las fuerzas armadas y de seguridad, los trabajadores independientes y los regímenes por desgaste, destacando en Europa el cierre generacional, la separación entre estatuto profesional y pensión, y la evaluación técnica del riesgo. Señala que Argentina presenta fragmentación institucional (13 cajas provinciales y 76 cajas profesionales), moratorias cíclicas y umbrales contributivos elevados. Recomienda una matriz común con transiciones graduales, financiamiento explícito de regímenes diferenciales, inclusión previsional permanente y mejores registros actuariales.',
+        ruta: '/ficha/CRCS/CRCS26-C3A0-1796149150692',
+      },
+      {
+        codigo: '3.1.1.1.C.1',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Otros',
+        titulo: 'Estudio Desarrollo Productivo, Envejecimiento Poblacional y Mercado Laboral en América Latina y el Caribe',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-02-2026 al 30-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estudio sobre envejecimiento poblacional y productividad laboral con foco en Córdoba, proponiendo posicionarla como hub de capital humano, clúster de economía plateada e innovación tecnológica.',
+        abstract: 'El documento analiza la intersección entre estancamiento productivo, transición demográfica y mercado laboral en América Latina, con foco en Córdoba. La región enfrenta una trampa de baja productividad y envejecimiento acelerado, lo que limita recursos fiscales y presiona la protección social. Propone políticas de desarrollo productivo, un segundo dividendo demográfico basado en productividad y capital humano, y estrategias para cerrar brechas de género y combatir el edadismo. Para Córdoba, plantea posicionarla como nodo global de conocimiento mediante un hub de capital humano, clúster de economía plateada e innovación tecnológica.',
+        ruta: '/ficha/CRCS/CRCS26-7AE9-1796214549881',
+      },
+      {
+        codigo: '3.1.1.1.C.2',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Otros',
+        titulo: 'Informe "Mecanismos concretos para amplificar el empleo verde"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-02-2026 al 30-03-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Propuesta de quince ejes para impulsar el empleo verde y la economía circular en Córdoba mediante compras públicas sostenibles, inclusión de recuperadores y competencias verdes.',
+        abstract: 'El estudio analiza cómo amplificar el empleo verde en Córdoba mediante emprendimientos, articulación municipal y valorización de residuos sólidos urbanos. Frente a la informalidad laboral, la transición sostenible requiere políticas transversales y transición justa hacia el trabajo decente. La economía circular convierte residuos en plataforma de valor, innovación e inclusión social. Se destaca fortalecer el ecosistema emprendedor con asistencia técnica, financiamiento y compras públicas sostenibles. Para Córdoba se proponen quince ejes: fortalecimiento institucional, simplificación administrativa, formación en competencias verdes, inclusión de recuperadores, salud laboral y gobernanza compartida de largo plazo.',
+        ruta: '/ficha/CRCS/CRCS26-CFDA-1796215030330',
+      },
+      {
+        codigo: '3.1.1.1.C.3',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe "Riesgos del trabajo específicos del transporte y la recolección de residuos sólidos urbanos"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-03-2026 al 20-04-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Informe preventivo sobre seguridad vial y riesgos biológicos en transporte y recolección de residuos en Córdoba, articulando planificación urbana, vigilancia sanitaria y tecnologías supervisadas.',
+        abstract: 'El informe articula seguridad vial laboral, prevención de riesgos, sostenibilidad ambiental, innovación tecnológica y fortalecimiento institucional en la Municipalidad de Córdoba. Propone consolidar una cultura de anticipación y cuidado, articulando políticas preventivas con formación, participación, infraestructura y gobernanza. En movilidad, busca reducir la siniestralidad vial laboral integrando criterios preventivos en planificación urbana y logística. Analiza tecnologías para optimizar servicios, condicionadas a supervisión humana y transparencia. En residuos y aguas residuales, enfatiza riesgos biológicos y medidas de higiene y vigilancia. La economía circular puede combinar sostenibilidad, inclusión y trabajo decente.',
+        ruta: '/ficha/CRCS/CRCS26-0812-1796215431327',
+      },
+      {
+        codigo: '3.1.1.1.C.4',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Estudio',
+        titulo: 'Estudio "Economía del cuidado, implicaciones para el distrito córdoba con avanzado envejecimiento"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-05-2026 al 28-05-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis de la economía del cuidado ante el envejecimiento en Córdoba, proponiendo una política municipal multinivel con hábitat accesible, profesionalización y formalización laboral de cuidadoras.',
+        abstract: 'El informe analiza el impacto de la economía del cuidado en Córdoba, ciudad con envejecimiento poblacional avanzado y feminización de la vejez. El envejecimiento transforma necesidades de salud, vivienda, movilidad y redes familiares, mientras las cuidadoras -mayoritariamente mujeres- enfrentan sobrecargas, menores ingresos e informalidad. Se contrastan experiencias internacionales (Uruguay, Brasil, Banco Mundial) y la Opinión Consultiva 31/2025 de la Corte IDH, que vincula el cuidado con autonomía y dignidad. Se propone una política municipal gradual, territorial, articulada multinivel, con hábitat accesible, profesionalización y formalización del cuidado.',
+        ruta: '/ficha/CRCS/CRCS26-4979-1796215872155',
+      },
+      {
+        codigo: '3.1.1.1.C.5',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe "Empleo independiente, formalización, capacitación de trabajadores a la luz de las reformas nacionales"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '20-05-2026 al 18-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Diagnóstico del trabajo independiente en Córdoba, recomendando un observatorio laboral, ventanilla única, capacitaciones segmentadas y pilotos cooperativos para ampliar su protección social.',
+        abstract: 'El informe analiza el empleo independiente en Córdoba como dimensión estructural del mercado laboral, donde conviven profesionales, microemprendedores, trabajadores de plataformas y cooperativas. Frente al envejecimiento poblacional, la automatización y la informalidad, los sistemas de protección social tradicionales resultan limitados. Propone esquemas más flexibles, portables y equitativos, y aborda brechas en salud y discapacidad. También destaca la capacitación vinculada a demandas locales y el cooperativismo. Para el municipio recomienda medidas graduales: observatorio del trabajo independiente, ventanilla única, capacitaciones segmentadas y pilotos de cooperativas, buscando inclusión y desarrollo sostenible.',
+        ruta: '/ficha/CRCS/CRCS26-E48E-1796216154001',
+      },
+      {
+        codigo: '3.1.1.1.C.6',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe "Convenio 192 OIT, su posible impacto en la Ciudad de Córdoba"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-07-2026 al 30-07-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Evaluación del impacto del Convenio 192 de la OIT en Córdoba, promoviendo seguridad laboral en la economía circular, formalización protegida de recuperadores y vigilancia sanitaria.',
+        abstract: 'El informe analiza el impacto del Convenio 192 de la OIT en Córdoba, planteando que la transición hacia la economía circular exige integrar la seguridad y salud laboral para garantizar una transición justa. Dada la diversidad de riesgos en la cadena ambiental, fundamenta el valor de la prevención y los estándares internacionales. Asimismo, advierte que la automatización requiere gobernanza y participación de los trabajadores, y destaca el rol de cooperativas y recuperadores urbanos, cuya formalización debe acompañarse de protección integral. Finalmente, propone fortalecer la infraestructura preventiva, la vigilancia sanitaria y la coordinación interinstitucional.',
+        ruta: '/ficha/CRCS/CRCS26-D021-1796216738678',
+      },
+      {
+        codigo: '3.1.1.1.C.7',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Otros',
+        titulo: 'Estudio "Convenio 190 OIT - Fallos Jurisprudenciales"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-08-2026 al 30-08-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estudio jurisprudencial sobre el Convenio 190 de la OIT para la Municipalidad de Córdoba, proponiendo protocolos contra violencia y acoso, desconexión digital y prevención psicosocial.',
+        abstract: 'El estudio analiza la aplicación del Convenio 190 de la OIT y su Recomendación 206 en la Municipalidad de Córdoba, orientado a la gestión del capital humano. El Convenio consagra el derecho a un trabajo libre de violencia y acoso, incluyendo daños físicos, psicológicos, sexuales o económicos, dentro y fuera del espacio laboral, y en entornos digitales. Incorporado por Ley 27.580, la jurisprudencia lo utiliza como estándar de interpretación y exigencia preventiva, destacando la debida diligencia institucional y la incorporación de riesgos psicosociales. Se propone una implementación gradual con protocolos, formación de mandos y reglas de desconexión digital, fortaleciendo un liderazgo preventivo, transparente y sostenible.',
+        ruta: '/ficha/CRCS/CRCS26-ED9D-1796218167701',
+      },
+      {
+        codigo: '3.1.1.1.C.8',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe "Alternativas para medidas de gobierno dirigidas al empleo, salud y riesgos del trabajo en la población joven"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '23-08-2026 al 20-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Propuestas de políticas juveniles de empleo, salud mental y prevención laboral en Córdoba, articulando universidades, sector productivo, emprendimientos juveniles y formación en economía del cuidado.',
+        abstract: 'El informe analiza políticas de empleo, salud y riesgos laborales para jóvenes de Córdoba, partiendo del envejecimiento poblacional. Propone aprovechar el capital humano universitario y científico articulando municipio, provincia, universidades y sector productivo mediante formación e intermediación laboral. Destaca garantizar trabajo decente y prevención de riesgos desde la educación, y abordar la salud mental para sostener trayectorias laborales. Recomienda apoyos diferenciados para emprendimientos juveniles y cooperativas, y vincular la formación con sectores dinámicos como la economía del cuidado, promoviendo el arraigo juvenil.',
+        ruta: '/ficha/CRCS/CRCS26-614A-1796219414853',
+      },
+      {
+        codigo: '3.1.1.1.C.9',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Informe',
+        titulo: 'Informe "Economía plateada y sus oportunidades para Córdoba"',
+        contraparte: 'Municipalidad de Córdoba',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-10-2026 al 23-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Análisis de la economía plateada como motor productivo e inclusivo en Córdoba, proponiendo una estrategia metropolitana articulada entre universidades, empresas y gobierno local.',
+        abstract: 'El informe analiza la economía plateada como oportunidad económica, productiva y de inclusión ante el envejecimiento poblacional, partiendo de que la dignidad no disminuye con la edad. Propone abordar la vejez como motor de diversificación de mercados, empleo y bienestar, generando demandas en salud, cuidados, vivienda, tecnología, turismo y servicios financieros. Analiza experiencias internacionales (Barcelona, Tokio, Oulu, Bogotá, Singapur, CABA) que valoran la innovación tecnológica probada en entornos reales, la proximidad y redes comunitarias, con gobiernos locales como articuladores. Córdoba reúne condiciones para una estrategia metropolitana de economía plateada, articulando universidades, empresas y sector público.',
+        ruta: '/ficha/CRCS/CRCS26-9BBA-1796219947678',
+      },
+      {
+        codigo: '3.1.1.1.E',
+        oe: 'OE.3',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio sobre Desafíos y Sostenibilidad en Salud, Riesgos Laborales y Seguridad Social',
+        contraparte: 'CR Cono Sur',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '23-04-2026',
+        estado: 'Finalizado',
+        participantes: '59',
+        descripcion: 'Conversatorio presencial con expertos sobre sostenibilidad sanitaria, judicialización laboral y envejecimiento previsional, reafirmando el rol técnico de la OISS ante cambios demográficos y tecnológicos.',
+        abstract: 'El Centro Regional Cono Sur de la OISS reunió a 55 expertos en un conversatorio sobre sostenibilidad en salud, riesgos laborales y seguridad social. El Dr. Bustos destacó la urgencia de respuestas coordinadas ante cambios demográficos y tecnológicos. Daniel Maceira analizó la crisis financiera sanitaria y propuso seguros integrados. José Luis Bettoli abordó la judicialización laboral pese a menor siniestralidad. Esteban Eseverri advirtió sobre el impacto del envejecimiento previsional. El evento reafirmó el rol de la OISS como espacio técnico plural.',
+        ruta: '/ficha/CRCS/CRCS26-A25E-1789481215928',
+      },
+      {
+        codigo: '3.1.1.1.F',
+        oe: 'OE.3',
+        tipo: 'Formación',
+        subtipo: 'Taller',
+        titulo: 'Participación del Director Regional en el Taller de Implementación del Protocolo Iberoamericano para la Buena Gestión en la Seguridad Social',
+        contraparte: 'Secretaría General OISS',
+        formato: 'Presencial',
+        lugar: 'Madrid, España',
+        fechas: '29-06-2026 al 30-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación del Director Regional del Cono Sur en taller técnico en Madrid sobre gestión transparente en seguridad social, preparatorio del Encuentro Iberoamericano de Avilés.',
+        abstract: 'ACTIVIDAD EXTERNA: Este destacado encuentro técnico contó con la participación directa del Director Regional del Centro Cono Sur, Dr. José Bustos, cuya intervención aportó la perspectiva regional sobre las prioridades institucionales en materia de gestión transparente. La realización de este taller sirvió, asimismo, como una estratégica antesala política e institucional de cara al trascendental Encuentro Iberoamericano sobre Buena Gestión, programado para los primeros días de julio en la localidad española de Avilés.',
+        ruta: '/ficha/CRCS/CRCS26-CBEB-1789488136023',
+      },
+      {
+        codigo: '3.1.1.1.G',
+        oe: 'OE.3',
+        tipo: 'Evento',
+        subtipo: 'Reunión',
+        titulo: 'Reunión Virtual de Trabajo: Avances, Innovación y Perspectivas para el Fortalecimiento de la Protección Social en el Cono Sur',
+        contraparte: 'CR Cono Sur',
+        formato: 'Virtual sincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '04-08-2026',
+        estado: 'Finalizado',
+        participantes: '15',
+        descripcion: 'Reunión virtual con representantes de Argentina, Paraguay, Uruguay y Chile sobre diversificación previsional, compras conjuntas de medicamentos, indicadores demográficos y regulación de inteligencia artificial.',
+        abstract: 'El Centro Regional Cono Sur de la OISS realizó una reunión virtual con representantes de Argentina, Paraguay, Uruguay y Chile. Se destacó la experiencia de la Caja Forense de La Pampa sobre inversión en cultivo de pistachos como modelo seguro de diversificación previsional. También se debatieron compras conjuntas de medicamentos de alto costo en el Mercosur, tableros con indicadores demográficos estandarizados y normativa sobre Inteligencia Artificial. Se fijaron hitos: comité técnico en Bahía, reunión binacional en Montevideo sobre trabajo doméstico y presentación en Madrid del informe sobre la inversión pampeana en 2026.',
+        ruta: '/ficha/CRCS/CRCS26-6D89-1789490219307',
+      },
+      {
+        codigo: '3.1.2.1.A.1',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe sobre el Impacto Normativo de la Ley 27.802 y Transferencia del Fuero Laboral a la Ciudad Autónoma de Buenos Aires',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-04-2026 al 01-05-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Primer informe OISS-GCBA sobre la Ley 27.802 y traspaso del fuero laboral porteño, proponiendo fortalecer el CLAP, crear un Cuerpo Médico Forense y evitar colapsos.',
+        abstract: 'La OISS presenta su primer informe, en convenio con el Gobierno de la Ciudad de Buenos Aires, para evaluar el impacto institucional y jurídico de la Ley 27.802 y el traspaso del fuero laboral nacional a la jurisdicción porteña. El documento advierte sobre el riesgo de colapso por una transferencia desordenada de causas y propone fortalecer la instancia prejudicial mediante el CLAP, crear un Cuerpo Médico Forense y coordinar con la SECTE. El informe constituye una hoja de ruta para garantizar seguridad jurídica y gobernabilidad en la transición.',
+        ruta: '/ficha/CRCS/CRCS26-A7EB-1790703925060',
+      },
+      {
+        codigo: '3.1.2.1.A.2',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Análisis de la Litigiosidad Laboral y Sistema Integrado de Información para la Ciudad de Buenos Aires',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-05-2026 al 01-06-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Segundo informe para el GCBA proponiendo un Sistema Integrado de Información Judicial y Laboral interoperable con alertas tempranas para desjudicializar conflictos en la justicia porteña.',
+        abstract: 'El Segundo Informe de la OISS analiza la conflictividad laboral como problema sistémico, vinculado al mercado de trabajo y la insolvencia, superando el enfoque basado solo en expedientes judiciales. Propone crear un Sistema Integrado de Información Judicial y Laboral entre el Ministerio de Justicia y el Consejo de la Magistratura, con gobernanza de datos, interoperabilidad institucional y cruce de información con organismos laborales, comerciales y de seguridad social. Una Unidad Técnica Mixta gestionará su operatividad, permitiendo alertas tempranas, desjudicialización y políticas públicas preventivas para la Justicia laboral porteña.',
+        ruta: '/ficha/CRCS/CRCS26-9B1F-1790704195897',
+      },
+      {
+        codigo: '3.1.2.1.A.3',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Buenas Prácticas Internacionales y Sistemas Comparados de Información para la Justicia Laboral Porteña',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-06-2026 al 01-07-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Tercer informe comparado para el Ministerio de Justicia porteño, recomendando crear un Observatorio de Conflictividad Laboral, datos interoperables y baremos unificados para el Cuerpo Médico Forense.',
+        abstract: 'El Tercer Informe de la OISS, elaborado para el Ministerio de Justicia porteño, analiza experiencias comparadas para vincular al Poder Ejecutivo con la nueva Justicia del Trabajo. Parte de una paradoja: la siniestralidad laboral desciende, pero la litigiosidad aumenta, evidenciando fallas institucionales y periciales más que accidentológicas. Propone construir una "epidemiología del conflicto laboral" mediante arquitecturas de datos interoperables entre salud, trabajo y justicia. Los modelos iberoamericanos muestran que la cooperación técnica permite detección temprana, trazabilidad y baremos unificados. Recomienda crear un Observatorio de Conflictividad Laboral y protocolos unificados para el Cuerpo Médico Forense, promoviendo desjudicialización y fortalecimiento institucional.',
+        ruta: '/ficha/CRCS/CRCS26-4557-1790704366764',
+      },
+      {
+        codigo: '3.1.2.1.A.4',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Libro de Recomendaciones para la Justicia Laboral de la Ciudad Autónoma de Buenos Aires',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-07-2026 al 01-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Síntesis modular de recomendaciones validadas por expertos para transferir la competencia laboral a CABA, fortaleciendo inspección laboral, comisiones médicas jurisdiccionales e interoperabilidad institucional.',
+        abstract: 'El reporte sintetiza el Libro de Recomendaciones de la OISS para la Subsecretaría de Relaciones Gubernamentales de Buenos Aires, integrando tres informes previos. Elaborado mediante consulta a un panel independiente de expertos, constituye un insumo de soft law para la transferencia de la competencia laboral al ámbito local. Propone una Justicia del Trabajo moderna, ágil y sistémica, con recomendaciones modulares: consolidar el CLAP, fortalecer la inspección laboral, crear el Cuerpo Médico Forense y Comisiones Médicas Jurisdiccionales, e impulsar la interoperabilidad de datos. Es un mapa de ruta para una transición institucional previsible y eficiente.',
+        ruta: '/ficha/CRCS/CRCS26-28AA-1790704684392',
+      },
+      {
+        codigo: '3.1.2.1.A.5',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Informe',
+        titulo: 'Informe sobre Trabajo en Plataformas, Protección Social e Innovación Regulatoria en la Ciudad de Buenos Aires (Adenda)',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-08-2026 al 01-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Adenda para el GCBA analizando trabajadores de plataformas bajo la Ley 27.802, proponiendo registro territorial, microseguros, fondos por siniestralidad vial y dimensionamiento de juzgados porteños.',
+        abstract: 'El informe de la OISS analiza el impacto de la Ley 27.802, que califica a repartidores y choferes de plataformas como trabajadores independientes, contrastándola con estándares internacionales que exigen protección social efectiva. Advierte que la deslaboralización no evita litigios judiciales. Destaca la siniestralidad vial que sobrecarga la salud pública porteña, proponiendo fondos financiados por las plataformas. También anticipa una litigiosidad multifuero masiva ante la transferencia del fuero laboral a CABA, recomendando dimensionar juzgados y capacitación. Finalmente, propone registro territorial, microseguros y protocolos algorítmicos para una transición ordenada.',
+        ruta: '/ficha/CRCS/CRCS26-62DC-1790705248190',
+      },
+      {
+        codigo: '3.1.2.1.B',
+        oe: 'OE.3',
+        tipo: 'Comunicación',
+        subtipo: 'Redes Sociales',
+        titulo: 'Participación del Director Regional en streaming "El Seguro y la Prevención Digital"',
+        contraparte: 'Foro para el Desarrollo de las Ciencias',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '03-11-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación del Director Regional en programa digital analizando brecha digital en adultos mayores, protección para trabajadores independientes y soluciones ante la judicialización en salud.',
+        abstract: 'ACTIVIDAD EXTERNA: El 3 de noviembre de 2026, el programa «El Seguro y la Prevención» reunió al Dr. José Pedro Bustos (OISS) y al Dr. Miguel Secchi (Foro para el Desarrollo de las Ciencias) para analizar los desafíos de la seguridad social y la salud en Iberoamérica y Argentina. Bustos advirtió sobre el agotamiento del esquema contributivo, la brecha digital en adultos mayores y la necesidad de ampliar la protección a trabajadores autónomos y de plataformas. Secchi abordó la judicialización en salud y propuso una agencia nacional de evaluación de tecnologías sanitarias, peritos especializados y seguros complementarios.',
+        ruta: '/ficha/CRCS/CRCS26-46C5-1795448272607',
+      },
+      {
+        codigo: '3.1.3.1.B',
+        oe: 'OE.3',
+        tipo: 'Producto',
+        subtipo: 'Otros',
+        titulo: 'Desarrollo aplicación web para la Ponderación del Grado de Incapacidad Laboral (SRT) (EXTENSIÓN ADMINISTRATIVA)',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-07-2025 al 31-05-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Desarrollo de aplicación web con inteligencia artificial en Microsoft Azure para estandarizar la ponderación del grado de incapacidad laboral en sistemas de la SRT.',
+        abstract: 'Este proyecto, encargado por la SRT a la OISS, desarrolla una aplicación web con IA para estandarizar la evaluación del grado de incapacidad laboral. Tras superar desafíos iniciales en la selección del modelo de IA (optándose finalmente por Microsoft Azure) y en la integración con los sistemas de la SRT, el desarrollo ha progresado significativamente. A noviembre de 2025, el núcleo para usuarios médicos internos está operativo, y se trabaja en el módulo para usuarios externos (ART y peritos). La proyección actual estima la finalización e implementación del sistema para diciembre de 2025.',
+        ruta: '/ficha/CRCS/CRCS25-5F47-1755287038102',
+      },
+      {
+        codigo: '3.1.3.1.C',
+        oe: 'OE.3',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada "El presente y el futuro de la modernización en los sistemas de riesgos del trabajo"',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '19-05-2026',
+        estado: 'Finalizado',
+        participantes: '89',
+        descripcion: 'Jornada OISS-SRT sobre diálogo social tripartito, modernización del sistema de riesgos del trabajo y Ecosistema Prevención 4.0 para consolidar una cultura preventiva federal.',
+        abstract: 'La OISS Cono Sur organizó una jornada sobre los desafíos del sistema de previsión y protección social, con énfasis en salud, seguridad laboral y modernización tecnológica, junto a la SRT. José Bustos y Fernando Pérez destacaron la importancia del diálogo social tripartito y las políticas articuladas para reducir la accidentabilidad. Se realizaron dos paneles: uno sobre la modernización del sistema de riesgos del trabajo y otro sobre el "Ecosistema Prevención 4.0", donde expertos coincidieron en que la tecnología redefine la seguridad laboral, optimizando barreras protectoras y consolidando una cultura preventiva federal e inclusiva.',
+        ruta: '/ficha/CRCS/CRCS26-E8F9-1789485048892',
+      },
+      {
+        codigo: '3.1.3.1.D',
+        oe: 'OE.3',
+        tipo: 'Asesoramiento',
+        subtipo: 'Asistencia técnica',
+        titulo: 'Estrategia de Maduración, Integración y Escalamiento de IA (Convenio OISS-SRT)',
+        contraparte: 'Superintendencia de Riesgos del Trabajo (SRT)',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '08-07-2026 al 31-12-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo Técnico OISS',
+        descripcion: 'Estrategia OISS-SRT para escalar soluciones de inteligencia artificial en Comisiones Médicas, evolucionando la valoración del daño, trámites inteligentes y ciberseguridad de datos médicos sensibles.',
+        abstract: 'El Convenio entre la O.I.S.S. y la S.R.T. establece una Estrategia de Maduración, Integración y Escalamiento de IA para consolidar soluciones que apoyan los procesos médico-administrativos de las Comisiones Médicas, sin sustituir la responsabilidad profesional. Incluye tres líneas estratégicas: consolidar y evolucionar la IA en la valoración del daño; implementar un módulo de inicio inteligente del trámite médico para prevenir errores desde el origen; y fortalecer la ciberseguridad y protección de información médica sensible, estableciendo gobernanza institucional.',
+        ruta: '/ficha/CRCS/CRCS26-0BDB-1789667172832',
+      },
+      {
+        codigo: '3.1.3.1.E',
+        oe: 'OE.3',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio "El futuro del trabajo en la era de la IA: Empleo, formación y protección social a lo largo de la vida"',
+        contraparte: 'Asociación Civil Gobierno Abierto',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '19-11-2026',
+        estado: 'Finalizado',
+        participantes: '25',
+        descripcion: 'Conversatorio híbrido OISS-Gobierno Abierto sobre inteligencia artificial y empleo, analizando reconversión profesional, primer empleo y políticas públicas centradas en el ser humano hacia 2027.',
+        abstract: 'El 19 de noviembre de 2026, la OISS y Gobierno Abierto Asociación Civil realizaron el último conversatorio anual sobre el futuro del trabajo en la era de la IA, en modalidad híbrida desde Buenos Aires. Especialistas analizaron la transformación de perfiles laborales, el acceso al primer empleo, la reconversión profesional y la adaptación de la seguridad social y los marcos regulatorios. Se destacó la necesidad de poner al ser humano en el centro de las políticas públicas, potenciar capacidades sin frenar la innovación y construir políticas de Estado perdurables, reafirmando el diálogo multisectorial hacia 2027.',
+        ruta: '/ficha/CRCS/CRCS26-C2A9-1795465167279',
+      },
+      {
+        codigo: '3.1.5.1.A',
+        oe: 'OE.3',
+        tipo: 'Formación',
+        subtipo: 'Diplomado',
+        titulo: 'Diplomatura en Seguridad Social y Protección Social (OISS - UNAB)',
+        contraparte: 'Universidad Nacional Guillermo Brown (UNAB)',
+        formato: 'Virtual asincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '03-04-2026 al 10-12-2026',
+        estado: 'Finalizado',
+        participantes: '29',
+        descripcion: 'Diplomatura virtual de 240 horas organizada por UNAB y OISS para fortalecer capacidades técnicas en protección social, abordando fundamentos, sistemas comparados, cálculo actuarial y transformación digital.',
+        abstract: 'La Diplomatura en Seguridad Social y Protección Social, organizada por la UNAB y la OISS, buscó fortalecer capacidades técnicas y estratégicas en protección social en el Cono Sur, formando profesionales con comprensión integral de los debates contemporáneos. Fue el primer tramo del ecosistema académico de la OISS. Se cursó virtualmente durante ocho meses (240 horas), combinando encuentros sincrónicos y acceso asincrónico. El plan de estudios abordó fundamentos, sistemas comparados, marcos jurídicos, cálculo actuarial, transformación digital, salud, comunicación y género, culminando con un trabajo integrador. Finalizó el 10 de diciembre de 2026 con entrega de títulos.',
+        ruta: '/ficha/CRCS/CRCS26-2737-1797518955909',
+      },
+      {
+        codigo: '4.2.1.1.E',
+        oe: 'OE.4',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Charla abierta "IA y modernización de procesos en obras sociales"',
+        contraparte: 'TicksAr y SOWTIC',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '03-11-2026',
+        estado: 'Finalizado',
+        participantes: '32',
+        descripcion: 'Charla presencial organizada junto a TicksAr y SOWTIC sobre incorporación de inteligencia artificial y automatización para optimizar procesos y proteger datos en obras sociales.',
+        abstract: 'El 3 de noviembre de 2026 se realizó en Buenos Aires la charla "IA y modernización de procesos en obras sociales", organizada por la OISS Centro Regional Cono Sur con TicksAr y SOWTIC. El objetivo fue analizar la incorporación de inteligencia artificial y transformación digital en obras sociales y entidades de salud, presentando herramientas para ordenar la gestión, proteger datos sensibles y optimizar recursos. Expusieron José Pedro Bustos, Gastón Menvielle y Kevin Invernoz, abordando métricas para decisiones basadas en evidencia, protección de información y reducción de costos mediante automatización. Participaron 30 asistentes del sector salud y seguridad social.',
+        ruta: '/ficha/CRCS/CRCS26-28AB-1793721029157',
+      },
+      {
+        codigo: '4.2.1.1.F',
+        oe: 'OE.4',
+        tipo: 'Evento',
+        subtipo: 'Encuentro',
+        titulo: 'Encuentro Metropolitano de Salud Pública en la Facultad de Medicina de la UBA',
+        contraparte: 'Facultad de Medicina - UBA',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '19-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación del Director Regional en la comisión de Coordinación Intersectorial del Encuentro Metropolitano de Salud Pública en la UBA, debatiendo articulación interjurisdiccional y cooperación iberoamericana.',
+        abstract: 'ACTIVIDAD EXTERNA: El Encuentro Metropolitano de Salud Pública se realizó el 19 de septiembre en la Facultad de Medicina de la UBA, convocando a referentes institucionales y de gestión sanitaria para debatir estrategias de optimización del sistema de salud metropolitano. El Dr. José Bustos, Director Regional de la OISS, participó como especialista invitado en la comisión de Coordinación Intersectorial, posicionando la perspectiva de cooperación iberoamericana junto a funcionarios municipales y representantes de la seguridad social y el sector privado. Se abordaron la articulación interjurisdiccional entre CABA, Nación y Provincia, y la integración de la seguridad social y el sector privado.',
+        ruta: '/ficha/CRCS/CRCS26-82A4-1797435495619',
+      },
+      {
+        codigo: '4.2.2.1.A',
+        oe: 'OE.4',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio "Seguros de salud prestacionales: Un nuevo desafío"',
+        contraparte: 'CR Cono Sur',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '09-09-2026',
+        estado: 'Finalizado',
+        participantes: '92',
+        descripcion: 'Jornada técnico-regulatoria con más de noventa profesionales sobre seguros de salud prestacionales, analizando aspectos legales y la ampliación del objeto asegurable mediante Resolución SSN 258/2026.',
+        abstract: 'La OISS acogió la jornada «Seguros de salud prestacionales: Un nuevo desafío», con más de noventa profesionales e instituciones del sector. Tras la apertura del Dr. Bustos, expusieron los doctores Salinas, Torres, Worner y Glanc, junto a la Dra. Gómez Rettinger, quien analizó la Resolución SSN N.° 258/2026 y la ampliación del objeto asegurable hacia la modalidad prestacional. Glanc abordó los aspectos legales. El Dr. Secchi coordinó el debate final, cerrando una jornada técnico-regulatoria de alto nivel.',
+        ruta: '/ficha/CRCS/CRCS26-CBC1-1789493977251',
+      },
+      {
+        codigo: '4.2.4.1.A',
+        oe: 'OE.4',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Curso "Obras Sociales: nociones básicas y mecanismos de gestión"',
+        contraparte: 'Confederación Argentina de Trabajadores del Transporte (CATT)',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '20-10-2026 al 03-12-2026',
+        estado: 'Finalizado',
+        participantes: '39',
+        descripcion: 'Curso mixto OISS-CATT para trabajadores y cuadros sindicales sobre el aseguramiento en salud argentino, abarcando cuatro módulos: obras sociales y prepagas, PMO, financiamiento y gestión de reclamos.',
+        abstract: 'La OISS y la CATT desarrollan el curso "Obras Sociales: nociones básicas y mecanismos de gestión", dirigido por Mariano Vilar, José Pedro Bustos y Oscar Cochlar. Su objetivo es brindar una visión histórica, legal, financiera y operativa del aseguramiento en salud argentino, destinado especialmente a trabajadores y cuadros sindicales de la CATT, con inscripción abierta y gratuita para afiliados. El programa comprende cuatro módulos sobre obras sociales y prepagas, PMO, financiamiento y gestión de reclamos. Se dicta en modalidad mixta entre octubre y diciembre de 2026, con certificación conjunta previa asistencia del 75 % y trabajo final optativo.',
+        ruta: '/ficha/CRCS/CRCS26-75ED-1797446534671',
+      },
+      {
+        codigo: '4.2.4.1.B',
+        oe: 'OE.4',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada de Salud Pública: "El PMO" y "El Fondo Solidario de Redistribución"',
+        contraparte: 'Prosanity Consulting y USAL',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '11-12-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación del Director Regional en la jornada organizada por Prosanity Consulting en la USAL sobre el impacto económico del PMO 2026, reintegros, subsidios y equidad distributiva.',
+        abstract: 'ACTIVIDAD EXTERNA: El 11 de diciembre de 2026 se realizó la Jornada de Salud Pública sobre el PMO y el Fondo Solidario de Redistribución, organizada por Prosanity Consulting en la USAL, Buenos Aires. Dirigida a profesionales y referentes del sistema de salud, buscó analizar el impacto económico del PMO 2026 y la sostenibilidad y equidad distributiva del sector. El programa incluyó la estimación del gasto para la cobertura del PMO y un conversatorio sobre reintegros, subsidios y equidad, con participación del Dr. José Pedro Bustos, Director Regional de la OISS, fortaleciendo la presencia institucional en el debate.',
+        ruta: '/ficha/CRCS/CRCS26-F697-1797523531766',
+      },
+      {
+        codigo: '5.1.1.1.A',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Conversatorio',
+        titulo: 'Conversatorio Abierto: RIGI, Súper RIGI y el futuro del trabajo y la protección social en Argentina',
+        contraparte: 'Asociación Civil Gobierno Abierto',
+        formato: 'Híbrida (retransmisión en directo)',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '20-08-2026',
+        estado: 'Finalizado',
+        participantes: '77',
+        descripcion: 'Conversatorio híbrido Gobierno Abierto-OISS sobre el impacto productivo y laboral del RIGI y Súper RIGI, vinculando inversiones con federalismo, empleo y protección social.',
+        abstract: 'La Asociación Civil Gobierno Abierto y la OISS realizaron un conversatorio sobre las transformaciones productivas, tecnológicas y sociales en Argentina, centrado en el RIGI y Súper RIGI. Martín Maquieyra destacó la seguridad jurídica del régimen, el potencial exportador de Vaca Muerta y la creación de más de 38.000 empleos. Damián Canuto abordó el federalismo y las adhesiones provinciales. Esteban Eseverri vinculó la inversión con el empleo y la protección social, analizando desafíos como la informalidad, la transición demográfica y la inteligencia artificial.',
+        ruta: '/ficha/CRCS/CRCS26-A293-1789493206994',
+      },
+      {
+        codigo: '5.1.2.1.A',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada Internacional Iberoamericana de Gerontoprevisión y Derechos de las Personas Mayores',
+        contraparte: 'Coordinadora de Cajas Profesionales y Plataforma Mayor',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '25-11-2026',
+        estado: 'Finalizado',
+        participantes: '58',
+        descripcion: 'Jornada internacional sobre envejecimiento, gerontoprevisión y perspectiva de género, culminando con la creación de la Comisión de Gerontoprevisión para articular setenta y nueve cajas profesionales.',
+        abstract: 'La Jornada Internacional Iberoamericana de Gerontoprevisión y Derechos de las Personas Mayores se realizó el 25 de noviembre de 2026 en Buenos Aires, organizada por la OISS, la Coordinadora de Cajas Profesionales y Plataforma Mayor. Reunió a unos cincuenta especialistas para promover el diálogo interinstitucional sobre el envejecimiento poblacional y la gerontoprevisión como política preventiva, con enfoque de derechos y perspectiva de género. Se trataron sostenibilidad previsional, edadismo y desigualdades de las mujeres mayores. Como resultado, se creó la Comisión de Gerontoprevisión, que articulará a las 79 cajas profesionales del país.',
+        ruta: '/ficha/CRCS/CRCS26-81ED-1795793117099',
+      },
+      {
+        codigo: '5.1.3.1.E',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada "Hablemos de Autismo"',
+        contraparte: 'UdeMM y Autismored',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '10-04-2026',
+        estado: 'Finalizado',
+        participantes: '28',
+        descripcion: 'Jornada organizada por UdeMM, CIAPAT-OISS y Autismored sobre inclusión, acompañamiento, accesibilidad, inteligencia artificial y tecnologías de apoyo para personas con autismo.',
+        abstract: 'El 10 de abril de 2026, la UdeMM, el CIAPAT de la OISS y Autismored realizaron la jornada "Hablemos de Autismo" en el Aula Magna. El evento buscó compartir experiencias y herramientas para una sociedad más inclusiva. Contó con apertura del Rector Luis Franchi, Laura Glanc y Pedro Bustos de la OISS. Incluyó conferencias de Luz Romano y Gustavo Fulco, y paneles de Autismored y CIAPAT sobre acompañamiento, accesibilidad, inteligencia artificial y tecnologías de apoyo. Cerró agradeciendo a participantes y reafirmando el compromiso con la inclusión y diversidad.',
+        ruta: '/ficha/CRCS/CRCS26-AB4E-1789477267117',
+      },
+      {
+        codigo: '5.1.3.1.F',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Visita de estudio',
+        titulo: 'Mateadas Inclusivas - CIAPAT',
+        contraparte: 'Red Mateadas Inclusivas',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '11-04-2026',
+        estado: 'Finalizado',
+        participantes: '11',
+        descripcion: 'Visita de la red autogestiva Mateadas Inclusivas al CIAPAT, recorriendo tecnologías de apoyo para autonomía personal e intercambiando experiencias sobre recreación e inclusión comunitaria.',
+        abstract: 'El centro regional recibió a la red Mateadas Inclusivas, espacio autogestivo formado por personas con discapacidad y profesionales comprometidos con la transformación social. Los visitantes recorrieron la Exposición Permanente del CIAPAT, conociendo tecnologías de apoyo para la autonomía personal. También recibieron una charla sobre el CIAPAT y el rol de la OISS en inclusión laboral, educativa y social. La red trabaja con Recreación Integral mediante juego, arte y ocio, creando Espacios de Pertenencia en plazas y parques de la CABA, impulsando talleres artísticos y respetando la singularidad. El intercambio consolidó el compromiso del CIAPAT con las redes territoriales.',
+        ruta: '/ficha/CRCS/CRCS26-65DD-1789478749728',
+      },
+      {
+        codigo: '5.1.3.1.G',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Jornada',
+        titulo: 'Jornada "Abordaje moderno de la baja visión: Integrando Reptiplus 2 y telescopios biópticos"',
+        contraparte: 'Tecnoayudas',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '21-05-2026',
+        estado: 'Finalizado',
+        participantes: '24',
+        descripcion: 'Capacitación técnica organizada por Tecnoayudas y CIAPAT-OISS sobre soluciones ópticas como Reptiplus 2 y telescopios biópticos para potenciar la inclusión de personas con baja visión.',
+        abstract: 'Tecnoayudas y el CIAPAT de la OISS Cono Sur organizaron una jornada de capacitación técnica sobre soluciones ópticas para promover autonomía e inclusión. Participaron usuarios y profesionales de salud visual. El director José Bustos destacó el compromiso de la OISS con políticas inclusivas. Las disertantes Valeria Bordese y Constanza Bordón presentaron dispositivos como Reptiplus 2 y telescopios biópticos, compartiendo conocimientos y experiencias. Se agradeció la asistencia y se subrayó que el acceso a estas tecnologías es clave para la inserción educativa, laboral y social de personas con baja visión.',
+        ruta: '/ficha/CRCS/CRCS26-F3BB-1789485770789',
+      },
+      {
+        codigo: '5.1.3.1.H',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Taller',
+        titulo: 'Taller interorganizacional - Violencias de género y discapacidad',
+        contraparte: 'ELA y ACCESAR',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '04-06-2026 al 06-06-2026',
+        estado: 'Finalizado',
+        participantes: '22',
+        descripcion: 'Taller interseccional coordinado por ELA, ACCESAR y CIAPAT-OISS con organizaciones sociales, sistematizando en una guía las barreras que enfrentan mujeres con discapacidad ante violencias.',
+        abstract: 'Se realizó un taller interseccional sobre violencias de género y discapacidad, reuniendo a veinte mujeres de organizaciones sociales. Coordinado por ELA, ACCESAR y CIAPAT-OISS, con participación de MUDEBA, Mariposas Disidentes y Shalom Bait. La metodología articuló saberes diversos, identificando puntos de encuentro y promoviendo aprendizaje mutuo. Se visibilizaron las barreras materiales, simbólicas e institucionales que enfrentan las mujeres con discapacidad en situaciones de violencia. Las conclusiones se sistematizaron en un documento guía para futuras intervenciones públicas y comunitarias.',
+        ruta: '/ficha/CRCS/CRCS26-1A59-1789486269704',
+      },
+      {
+        codigo: '5.1.3.1.I',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Curso Internacional "Las Personas Mayores en las Sociedades Contemporáneas" (en línea)',
+        contraparte: 'ALGEC',
+        formato: 'Virtual asincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '10-08-2026 al 10-10-2026',
+        estado: 'Finalizado',
+        participantes: '35',
+        descripcion: 'Curso virtual internacional dirigido por ALGEC y OISS sobre derechos de personas mayores, envejecimiento, empoderamiento y Convención Interamericana, integrando tutorías e inteligencia artificial.',
+        abstract: 'El curso internacional "Las Personas Mayores en las Sociedades Contemporáneas", dirigido por Mónica Roqué (ALGEC) y José Pedro Bustos (OISS), capacitó a 35 profesionales y actores sociales mediante la plataforma virtual de la OISS. Se organizó en cuatro módulos durante ocho semanas, abordando envejecimiento, sexualidades en la vejez, empoderamiento y la Convención Interamericana de 2015, desde un enfoque holístico de derechos que supera el asistencialismo. Combinó instancias sincrónicas y asincrónicas, tutorías personalizadas y herramientas de inteligencia artificial. La certificación requirió 80% de asistencia, actividades aprobadas y examen integrador. La iniciativa reafirmó el compromiso de ambas instituciones con una atención libre de discriminación por edad o género.',
+        ruta: '/ficha/CRCS/CRCS26-E6C8-1792770986640',
+      },
+      {
+        codigo: '5.1.3.1.J',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Curso',
+        titulo: 'Curso "Las violencias invisibles: Herramientas para el trabajo institucional y comunitario con personas mayores" (en línea)',
+        contraparte: 'ALGEC',
+        formato: 'Virtual asincrónica',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '04-11-2026 al 02-12-2026',
+        estado: 'Finalizado',
+        participantes: '28',
+        descripcion: 'Curso virtual conjunto OISS-ALGEC fundamentado en la CIPDHPM sobre prevención y abordaje de violencias por razones de género y edad en la vejez, derechos sexuales y salud integral.',
+        abstract: 'El curso, organizado conjuntamente por OISS Cono Sur y ALGEC en el marco de su convenio de cooperación, fue dirigido por la Dra. Mónica Roqué y el Dr. José Pedro Bustos, con coordinación docente del Lic. Juan Sebastián Amaro y un equipo interdisciplinario. Fundamentado en la CIPDHPM (artículo 9), su objetivo fue desarrollar competencias para prevenir, detectar y abordar violencias por razones de género y edad en la vejez, promoviendo derechos sexuales y salud integral. Participaron 24 personas en modalidad virtual de 5 semanas (25 horas), con encuentros sincrónicos los martes y actividades asincrónicas. Se abordaron cinco ejes temáticos: violencias estructurales de género, marco normativo, abordaje integral, organismos de intervención y educación sexual integral. La certificación conjunta requirió 75% de asistencia y actividades, más examen final. El curso consolidó un espacio de formación especializada para mejorar la atención y promover los derechos de las personas mayores.',
+        ruta: '/ficha/CRCS/CRCS26-CF80-1797514560664',
+      },
+      {
+        codigo: '5.2.1.1.E',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Encuentro',
+        titulo: 'Expo Ortopédica 2026 - Participación del CIAPAT',
+        contraparte: 'Expo Ortopédica 2026',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '05-08-2026 al 06-08-2026',
+        estado: 'Finalizado',
+        participantes: 'Equipo CIAPAT-AR',
+        descripcion: 'Participación institucional del CIAPAT con stand propio en la Expo Ortopédica 2026, exhibiendo tecnologías asistivas, soluciones de rehabilitación y fortaleciendo la vinculación interinstitucional.',
+        abstract: 'ACTIVIDAD EXTERNA: Durante las jornadas del 5 y 6 de agosto, el Centro Iberoamericano de Autonomía Personal y Apoyos Tecnológicos (CIAPAT) tuvo una destacada participación institucional en la trigésima edición de la Expo Ortopédica 2026. Este importante evento se consolida año tras año como el espacio de encuentro por excelencia en torno a la accesibilidad universal, la rehabilitación física, la tecnología asistiva y el conjunto de soluciones orientadas a potenciar la autonomía y la calidad de vida de las personas con discapacidad y personas mayores. Para esta ocasión, el CIAPAT dispuso de un stand institucional propio que sirvió como punto de referencia para compartir experiencias, exhibir soluciones tecnológicas avanzadas y propiciar nuevos espacios de vinculación interinstitucional.',
+        ruta: '/ficha/CRCS/CRCS26-D8F5-1789491089209',
+      },
+      {
+        codigo: '5.2.1.1.F',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Visita de estudio',
+        titulo: 'Visita al Centro de Exposición Permanente del CIAPAT - Universidad Nacional del San Martín',
+        contraparte: 'Universidad Nacional de San Martín (UNSAM)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '21-08-2026',
+        estado: 'Finalizado',
+        participantes: '38',
+        descripcion: 'Visita pedagógica de estudiantes de Terapia Ocupacional de la UNSAM al CIAPAT, explorando tecnologías de apoyo y adaptación del entorno para promover autonomía e inclusión.',
+        abstract: 'El 21 de agosto de 2026, el CIAPAT de la OISS recibió a 36 estudiantes de Terapia Ocupacional de la UNSAM, acompañados por la docente Fanny Cruz. La visita se organizó en dos turnos para optimizar la dinámica pedagógica. Los futuros profesionales exploraron el Centro de Exposición Permanente y conocieron tecnologías de apoyo en accesibilidad, adaptación del entorno y autonomía personal. La actividad articuló teoría y práctica, reforzando su formación en prescripción y diseño de apoyos que promueven la inclusión de personas con discapacidad y personas mayores.',
+        ruta: '/ficha/CRCS/CRCS26-C76F-1790600311536',
+      },
+      {
+        codigo: '5.2.1.1.G',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Visita de estudio',
+        titulo: 'Visita al Centro de Exposición Permanente del CIAPAT - Unidad de Formadoras',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '25-09-2026',
+        estado: 'Finalizado',
+        participantes: '25',
+        descripcion: 'Visita guiada del CIAPAT para cuidadores domiciliarios del GCBA en actualización profesional, interactuando con tecnologías de apoyo para mejorar la atención cotidiana y autonomía.',
+        abstract: 'El 25 de septiembre de 2026, el CIAPAT Argentina de la OISS, como Unidad Formadora del Gobierno de la Ciudad de Buenos Aires, organizó una visita guiada para cuidadores domiciliarios en actualización profesional obligatoria. Recorrieron el Centro de Exposición Permanente e interactuaron con recursos, productos y tecnologías de apoyo, fortaleciendo sus competencias prácticas para la atención cotidiana. La actividad les brindó herramientas concretas para favorecer la autonomía, el confort, la seguridad y la calidad de vida de las personas mayores y con discapacidad a las que asisten.',
+        ruta: '/ficha/CRCS/CRCS26-74E2-1790600930632',
+      },
+      {
+        codigo: '5.2.1.1.H',
+        oe: 'OE.5',
+        tipo: 'Evento',
+        subtipo: 'Encuentro',
+        titulo: 'CIAPAT - Experiencia CICLOS 2026',
+        contraparte: 'Experiencia CICLOS 2026',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '10-10-2026',
+        estado: 'Finalizado',
+        participantes: 'Director Regional CR Cono Sur',
+        descripcion: 'Participación del CIAPAT en la jornada inmersiva Experiencia CICLOS 2026 sobre discapacidad en Buenos Aires, promoviendo autonomía laboral, entornos accesibles e igualdad de oportunidades.',
+        abstract: 'ACTIVIDAD EXTERNA: El CIAPAT participó en la Experiencia CICLOS 2026, primera jornada inmersiva e inclusiva sobre discapacidad en Argentina, realizada el 10 de octubre en Buenos Aires. La propuesta buscó experimentar la inclusión en primera persona, con ejes sobre infancia, adolescencias y vida adulta: educación, salud, autonomía laboral, derechos y vida independiente. José Bustos, director de la OISS, presentó los objetivos del CIAPAT y destacó la participación comunitaria, la igualdad de oportunidades y los entornos accesibles.',
+        ruta: '/ficha/CRCS/CRCS26-54FA-1792767825609',
+      },
+      {
+        codigo: '5.2.1.1.I',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Visita de estudio',
+        titulo: 'Visita Asistentes Gerontológicos de Unidad de Formadores del Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        contraparte: 'Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '25-09-2026 al 23-10-2026',
+        estado: 'Finalizado',
+        participantes: '73',
+        descripcion: 'Jornadas teórico-prácticas en el CIAPAT para setenta y un asistentes gerontológicos del GCBA, incorporando criterios sobre ayudas técnicas para promover autonomía y dignidad en personas mayores.',
+        abstract: 'Jornadas formativas del GCBA para Asistentes Gerontológicos en el CIAPAT, articulando teoría y práctica mediante el contacto con dispositivos de apoyo. Los objetivos fueron difundir el rol de la OISS y el CIAPAT, acercar tecnologías de apoyo y consolidar contenidos teóricos. La visita incluyó dos módulos: marco institucional y recorrido práctico guiado por la Terapista Ocupacional Jimena Garriga. Participaron 71 estudiantes entre septiembre y octubre de 2026, con balance positivo. La experiencia permitió incorporar criterios prácticos sobre ayudas técnicas, promoviendo autonomía y dignidad de las personas mayores.',
+        ruta: '/ficha/CRCS/CRCS26-F3B9-1794924064328',
+      },
+      {
+        codigo: '5.2.1.1.J',
+        oe: 'OE.5',
+        tipo: 'Formación',
+        subtipo: 'Visita de estudio',
+        titulo: 'Visita al CIAPAT de Estudiantes la materia "Desempeño Ocupacional: Actividades de la Vida Diaria" de la Licenciatura en Terapia Ocupacional de la Universidad Nacional de Quilmes',
+        contraparte: 'Universidad Nacional de Quilmes (UNQ)',
+        formato: 'Presencial',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '09-12-2026',
+        estado: 'Finalizado',
+        participantes: '8',
+        descripcion: 'Visita guiada en el CIAPAT para estudiantes de Terapia Ocupacional de la UNQ, explorando herramientas tecnológicas de rehabilitación con bioinformática, sensores, electromiografía e inteligencia artificial.',
+        abstract: 'El CIAPAT Argentina organizó una visita guiada para estudiantes de Terapia Ocupacional de la UNQ, acompañados por el Lic. Guillermo Pereyra. El objetivo fue presentar herramientas tecnológicas de rehabilitación basadas en bioinformática y computación. Las metas incluyeron examinar aplicaciones para voz y habla, instrumentos con sensores y bioseñales, plataformas con retroalimentación visual, e inteligencia artificial para intervenciones fonoaudiológicas. En las postas prácticas, los estudiantes operaron programas de evaluación acústica, probaron detectores de movimiento y electromiografía superficial, y emplearon sistemas de feedback visual. La visita fue valorada favorablemente, ampliando su horizonte profesional.',
+        ruta: '/ficha/CRCS/CRCS26-0ECA-1797515221267',
+      },
+      {
+        codigo: '6.2.3.1.A',
+        oe: 'OT.6',
+        tipo: 'Producto',
+        subtipo: 'Otros',
+        titulo: 'Desarrollo de aplicación web - Sistema de gestión y seguimiento de fichas de actividades (Tercer tramo)',
+        contraparte: 'CR Cono Sur - Secretaría General OISS',
+        formato: 'Digital',
+        lugar: 'Buenos Aires, Argentina',
+        fechas: '01-01-2026 al 30-09-2026',
+        estado: 'Finalizado',
+        participantes: 'Personal OISS',
+        descripcion: 'Consolidación de la aplicación web institucional del CR Cono Sur integrando Dirección, Contabilidad y CIAPAT, centralizando documentación, trazabilidad estadística y reduciendo errores operativos.',
+        abstract: 'Se consolidó la aplicación web de gestión del Centro Regional Cono Sur de la OISS, con una interfaz mejorada y prácticamente definitiva. La plataforma se integró transversalmente con Dirección, Área Contable y CIAPAT, centralizando actividades y documentación. Esto evita la dispersión de información, garantiza accesibilidad y medición estadística, optimiza la trazabilidad documental y agiliza la toma de decisiones y la generación de informes. Además, redujo trabajo manual, errores y redundancias, y quedó disponible para la Secretaría General, fortaleciendo la colaboración interdepartamental y los objetivos estratégicos institucionales.',
+        ruta: '/ficha/CRCS/CRCS26-4E8F-1792446587514',
+      }
+    ];    
+    
+    // Extrae la Línea de Acción (LA) del 2do y 3er número del código (ej: '1.2.2.1.B.1' -> '1.2.2')
+    function getLAFromCode(codigo) {
+      const partes = String(codigo || '').split('.');
+      if (partes.length >= 3) {
+        return `${partes[0]}.${partes[1]}.${partes[2]}`;
+      }
+      return '';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tabId)?.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-oiss-blue', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToLA(la) {
+      const searchInput = document.getElementById('filter-search');
+      if (searchInput) searchInput.value = la;
+      document.getElementById('filter-oe').value = 'ALL';
+      switchTab('catalogo');
+      filterCatalog();
+    }
+
+    function showAllSectionsForPrint() {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('hidden'));
+      setTimeout(() => window.print(), 200);
+    }
+
+    function renderCatalog(list) {
+      const container = document.getElementById('catalog-list');
+      document.getElementById('catalog-count').textContent = list.length;
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
+            No se encontraron actividades con los filtros seleccionados.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div
+          onclick="openActivityModal('${item.codigo}')"
+          class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800">
+                ${item.codigo}
+              </span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                ${item.oe}
+              </span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">
+                ${item.tipo} · ${item.subtipo}
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              ${item.titulo}
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+              ${item.descripcion}
+            </p>
+            <div class="text-[11px] text-slate-500 pt-1">
+              <strong>Contraparte:</strong> ${item.contraparte} · <strong>Fechas:</strong> ${item.fechas}
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+              item.estado === 'Finalizado'
+                ? 'bg-green-100 text-green-800'
+                : 'bg-amber-100 text-amber-800'
+            }">
+              ${item.estado}
+            </span>
+            <span class="text-xs font-semibold text-blue-600 hover:underline whitespace-nowrap">
+              Ver ficha técnica →
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCatalog() {
+      const q = document.getElementById('filter-search').value.toLowerCase().trim();
+      const oe = document.getElementById('filter-oe').value;
+      const type = document.getElementById('filter-type').value;
+
+      renderCatalog(CATALOGO_ACTIVIDADES.filter(i => {
+        const la = getLAFromCode(i.codigo).toLowerCase();
+        return (
+          (!q ||
+            i.codigo.toLowerCase().includes(q) ||
+            la.includes(q) ||
+            i.titulo.toLowerCase().includes(q) ||
+            i.contraparte.toLowerCase().includes(q) ||
+            i.descripcion.toLowerCase().includes(q)) &&
+          (oe === 'ALL' || i.oe === oe) &&
+          (type === 'ALL' || i.tipo.toLowerCase().includes(type.toLowerCase()))
+        );
+      }));
+    }
+
+    function openActivityModal(code) {
+      const item = CATALOGO_ACTIVIDADES.find(a => a.codigo === code);
+      if (!item) return;
+      const la = getLAFromCode(item.codigo);
+      document.getElementById('modal-code').textContent = item.codigo;
+      document.getElementById('modal-oe').textContent = `${item.oe} · LA ${la}`;
+      document.getElementById('modal-title').textContent = item.titulo;
+      document.getElementById('modal-type').textContent = `${item.tipo} (${item.subtipo})`;
+      document.getElementById('modal-format').textContent = `${item.formato} · ${item.lugar}`;
+      document.getElementById('modal-dates').textContent = item.fechas;
+      document.getElementById('modal-desc').textContent = item.abstract || item.descripcion;
+      document.getElementById('modal-partner').textContent = item.contraparte;
+      document.getElementById('modal-reach').textContent = item.participantes;
+
+      // Generar código QR a partir de la ruta de la actividad
+      const qrContainer = document.getElementById('modal-qr');
+      const qrLink = document.getElementById('modal-qr-link');
+      if (qrContainer) {
+        qrContainer.innerHTML = '';
+        if (item.ruta) {
+          const isAbsolute = /^https?:\/\//i.test(item.ruta);
+          const normalizedPath = item.ruta.startsWith('/') ? item.ruta : `/${item.ruta}`;
+          const fullUrl = isAbsolute
+            ? item.ruta
+            : `${window.location.origin}${normalizedPath}`;
+          new QRCode(qrContainer, {
+            text: fullUrl,
+            width: 64,
+            height: 64,
+            colorDark: '#00325B',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          if (qrLink) {
+            qrLink.href = fullUrl;
+            qrLink.classList.remove('hidden');
+          }
+        } else if (qrLink) {
+          qrLink.classList.add('hidden');
+        }
+      }
+
+      const m = document.getElementById('activity-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+
+    function closeModal() {
+      const m = document.getElementById('activity-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+function initCharts() {
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.color = '#475569';
+
+      new Chart(document.getElementById('chartTipologiaResumen'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Asesoramiento (30)', 'Eventos (18)', 'Formación (16)', 'Productos (14)', 'Comunicación (1)'],
+          datasets: [{ data: [30, 18, 16, 14, 1], backgroundColor: ['#0066B3', '#218C44', '#4F46E5', '#0D9488', '#F59E0B'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11, weight: '600' } } } } }
+      });
+
+      const rawValuesLA = [2.53, 2.53, 35.44, 20.25, 7.59, 5.06, 1.27, 2.53, 1.27, 2.53, 1.27, 1.27, 7.59, 7.59, 1.27];
+
+      new Chart(document.getElementById('chartLA'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'LA 1.1.2 (Sostenib.)',
+            'LA 1.2.1 (Formaliz.)',
+            'LA 1.2.2 (SST)',
+            'LA 3.1.1 (Gobernanza)',
+            'LA 3.1.2 (Judicializ.)',
+            'LA 3.1.3 (Digital/IA)',
+            'LA 3.1.5 (UNAB)',
+            'LA 4.2.1 (Salud)',
+            'LA 4.2.2 (Regul.)',
+            'LA 4.2.4 (Econ. Salud)',
+            'LA 5.1.1 (Pol. Soc.)',
+            'LA 5.1.2 (Serv. Soc.)',
+            'LA 5.1.3 (Vulnerab.)',
+            'LA 5.2.1 (Autonomía)',
+            'OT 2.3 (Calidad Int.)'
+          ],
+          datasets: [{
+            label: 'Porcentaje sobre el total (%)',
+            // Multiplica por 1.3 visualmente si el valor es menor a 2.6%
+            data: rawValuesLA.map(v => v < 2.6 ? v * 1.3 : v),
+            backgroundColor: [
+              '#0066B3', // LA 1.1.2
+              '#0066B3', // LA 1.2.1
+              '#0066B3', // LA 1.2.2
+              '#218C44', // LA 3.1.1
+              '#218C44', // LA 3.1.2
+              '#218C44', // LA 3.1.3
+              '#218C44', // LA 3.1.5
+              '#0284C7', // LA 4.2.1
+              '#0284C7', // LA 4.2.2
+              '#0284C7', // LA 4.2.4
+              '#0D9488', // LA 5.1.1
+              '#0D9488', // LA 5.1.2
+              '#0D9488', // LA 5.1.3
+              '#0D9488', // LA 5.2.1
+              '#4F46E5'  // OT 2.3
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  // El tooltip sigue leyendo rawValuesLA para mostrar el % real
+                  const val = rawValuesLA[ctx.dataIndex].toFixed(1).replace('.', ',');
+                  return ` ${val}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              min: 0,
+              max: 40,
+              ticks: {
+                stepSize: 10,
+                callback: (value) => value + '%'
+              }
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chartTipologiasBar'), {
+        type: 'bar',
+        data: {
+          labels: ['Asesoramiento', 'Eventos', 'Formación', 'Productos', 'Comunicación'],
+          datasets: [{ data: [30, 18, 16, 14, 1], backgroundColor: ['#0066B3', '#218C44', '#4F46E5', '#0D9488', '#F59E0B'], borderRadius: 8, barThickness: 28 }]
+        },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      new Chart(document.getElementById('chartModalidades'), {
+        type: 'bar',
+        data: {
+          labels: ['Digital', 'Presencial', 'Híbrida', 'Virtual Asinc.', 'Virtual Sinc.'],
+          datasets: [
+            { label: 'Actividades (79)', data: [45, 22, 6, 4, 2], backgroundColor: '#0066B3', borderRadius: 6, yAxisID: 'y' },
+            { label: 'Asistentes (1.519)', data: [39, 766, 378, 291, 45], backgroundColor: '#218C44', borderRadius: 6, yAxisID: 'y1' }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, position: 'left' }, y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false } } } }
+      });
+
+      new Chart(document.getElementById('chartGenero'), {
+        type: 'bar',
+        data: {
+          labels: ['Asistentes (1.519)', 'Ponentes (97)'],
+          datasets: [
+            { label: 'Mujeres', data: [858, 40], backgroundColor: '#218C44', borderRadius: 6 },
+            { label: 'Hombres', data: [661, 57], backgroundColor: '#0066B3', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      new Chart(document.getElementById('chartTransversales'), {
+        type: 'polarArea',
+        data: {
+          labels: ['Género (30)', 'Accesibilidad (26)', 'Huella Carbono (23)'],
+          datasets: [{ data: [30, 26, 23], backgroundColor: ['rgba(124,58,237,0.8)', 'rgba(0,102,179,0.8)', 'rgba(33,140,68,0.8)'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+      });
+    }
+
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog(CATALOGO_ACTIVIDADES);
+      initCharts();
+    });
+  </script>
+</body>
+</html>

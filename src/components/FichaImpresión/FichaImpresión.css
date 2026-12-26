@@ -1,21 +1,46 @@
+.headerFichaView {
+    display: flex;
+    flex-direction: row;
+    /*flex-wrap: wrap;*/
+    align-items: center;
+    background-color: white;
+    padding-top: 2px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+
 .ficha {
     display: flex;
-    padding: 10px;
+    padding: 0px;
     flex-direction: column;
-    max-width: 700px;
-    min-width: 680px;
+    max-width: 650px;
+    min-width: 640px;
     margin: auto;
     font-family: Arial, Helvetica, sans-serif;
     margin-top: 20px;
+    margin-bottom: 20px;
+    width: 850px;
 }
 
-.ficha h1 {
+.fichaPrint {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important
+}
+
+h2.cabecera {
     font-weight: 400;
     text-align: center;
-    margin-bottom: 20px;
     color: #4472C4;
-    font-size: 34.5px;
+    font-size: 36px;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
 
+.tituloFicha{
+    font-weight: bold;
+    font-size: 20px;
 }
 
 .ficha-info {
@@ -29,8 +54,66 @@
 }
 
 
+.tablaHeader {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+   
+}
+
+.tablaHeaderPrint {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+   
+}
+
+.tablaTitulo{
+   width: 100%;
+   max-width: 100%;
+}
+
+.logooissSmall {
+   height: 45px;
+   margin-left: 5px;
+   /*float: right;*/
+}
+
+.tablaTitulo td {
+    font-size: 12px;
+}
+
+/* Permite cortar cadenas largas unidas con "_" dentro de la celda */
+.nombre-archivo-celda {
+  white-space: normal;      /* Anula cualquier nowrap heredado de overflow-ellipsis */
+  text-overflow: clip;      /* Evita que recorte con "..." en vez de saltar de línea */
+  overflow-wrap: anywhere;  /* Fuerza el corte cuando el texto supera el ancho de la celda */
+  word-break: break-word;   /* Respaldo adicional para motores de impresión */
+  min-width: 0;
+}
+
+/*tabla del header*/
+.ficha-fila-head {
+    border: solid 0.5px rgb(224, 224, 224);;
+    display: flex;
+    /*align-items: center;*/
+}
+
+.ficha-colHead {
+    padding: 3px 7px;
+    font-family: "Arial",sans-serif;
+    font-size: 14px;
+    font-weight: 200;
+    min-width: 150px;
+    text-align: right;
+}
+
+
+
 .ficha-fila-standard {
-    min-height: 40px;
+    /*min-height: 40px;*/
     border: solid 0.5px rgb(224, 224, 224);;
     border-top: 0;
     display: flex;
@@ -54,8 +137,25 @@
     padding: 3px 7px;
     font-family: "Arial",sans-serif;
     font-size: 14.6px;
-    font-weight: 200;
-    
+    /*font-weight: 200; ESTROPEA LAS NEGRITAS !!!!!!!! */ 
+}
+
+.ficha-col ol {
+    padding-left: 15px;
+}
+
+.ficha-col ul {
+    padding-left: 25px;
+}
+
+.ficha-col h2 {
+    font-size: 17px;
+
+}
+
+.centramiento {
+    display: flex;
+    align-items: center;
 }
 
 .pc10 {
@@ -104,11 +204,26 @@
     border-bottom: solid 0.5px rgb(224, 224, 224);;
 }
 
+.bt {
+    border-top: solid 0.5px rgb(224, 224, 224);;
+}
+
+.bt0 {
+    border-top: 0
+}
+
+.bb0 {
+    border-bottom: 0
+}
+
+
 .remains {
     flex-grow: 100;
 }
 
-
+.remainsTabHead {
+    width: 100%;
+}
 
 .textc {
     text-align:initial
@@ -131,7 +246,7 @@
   padding-left: 5px;
 }
 
-.pl10 {
+.pl10 {padding:15mm;
     padding-left: 10px;
   }
 
@@ -139,6 +254,17 @@
     padding-left:
      15px;
   }
+
+.pl20 {
+    padding-left:
+     20px;
+  }
+
+.pl30 {
+    padding-left:
+     30px;
+  }
+
 
 .pr5 {
     padding-right: 5px;
@@ -171,6 +297,20 @@
     padding-top: 3px;
   }
 
+
+.pb20 {
+    padding-bottom: 20px;
+  }
+
+
+.p0 {
+    padding: 0 !important;
+   }
+
+.pb0 {
+    padding-bottom: 0;
+   }
+
 .c {
     display: flex;
     /*align-items: center;*/
@@ -185,14 +325,28 @@
     margin-top: 3px
 }
 
+.mt-15 {
+    margin-top: 15px
+}
+
+.mb-15 {
+    margin-bottom: 15px
+}
+
+.mt-20 {
+    margin-top: 20px
+}
+
+.mb-20 {
+    margin-bottom: 20px
+}
+
 .ft {
  display: flex;
 }
 
 
-.p0 {
-    padding: 0;
-   }
+
 
 .ai {
     align-items: center;
@@ -201,5 +355,114 @@
 
 .avisoEncurso {
     color: red;
-    font-size: 14px;
+    font-size: 11px;
+}
+
+.textoNaranja {
+    color: #C86421
+}
+
+.textoVerde {
+    color: #0c8c00
+}
+
+
+.overflow-ellipsis {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;  
+        overflow: hidden;
+        padding-top: 3px;     
+        max-height: 35px;
+
+  }
+
+.printYes{
+    display: none;
+}
+
+
+.gridCod{
+    display: inline-flex;
+}
+.spaceBtw{
+justify-content: space-between;
+
+}
+
+#tablaFicha {
+    margin: auto;
+}
+
+
+@media print {
+    .headerFichaView  {
+        display: none;
+      }
+  
+      .navcontainer {
+         display: none;
+      }
+
+      .header-space-impre {
+        height: 100px;
+    }
+  
+
+    .tablaHeader {
+        position: fixed;
+        top: 15px;
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .tablaHeaderPrint {
+        top: 0;
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .QR {
+        position: fixed;
+        left: -92px;
+        bottom: 80px;
+        transform: translateY(-50%) rotate(-90deg);
+        transform-origin: center center;
+        z-index: 1000;
+        background-color: #ffffff;
+        padding: 2px 6px;
+        display: flex !important;
+    }
+
+    /* Pequeño respiro a la izquierda de la ficha para que no choque con el sello vertical */
+    /*.ficha {
+        padding-left: 32px;
+        box-sizing: border-box;
+    }*/
+
+    h2.cabecera {
+        margin-top: -30px !important;
+    }
+
+
+    .print-container {
+        visibility: visible;
+    }
+
+    .border-content {
+        box-decoration-break: clone; /* Aplica bordes a cada fragmento */
+        -webkit-box-decoration-break: clone; /* Compatibilidad con navegadores WebKit */
+        border-top: solid 0.5px rgb(224, 224, 224); /* Borde al inicio de cada fragmento */
+        border-bottom: solid 0.5px rgb(224, 224, 224); /* Borde al final de cada fragmento */
+        position: relative;
+        
+      }
+
+
 }

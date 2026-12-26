@@ -1,0 +1,10 @@
+.editorRTF {
+    margin-top: 100px;
+    width: 100%;
+    margin: auto
+}
+
+.ql-editor {
+    min-height: 200px; /* Altura mínima inicial */
+    font-size: 15px;
+  }

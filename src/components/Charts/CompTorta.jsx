@@ -39,7 +39,7 @@ useEffect(() => {
       top: 60,
       bottom: 10},
   colors: colors,
-  selectionMode: "multiple",
+  selectionMode: "multiple", 
   tooltip: {
       trigger: "focus",
       isHtml: true,

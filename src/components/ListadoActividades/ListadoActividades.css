@@ -11,7 +11,9 @@ a {
 
 
 .fijo-menu {
-    background-color: white;
+    background-color: transparent !important;
+    /* El blanco se mantiene sólido hasta el 30% y luego empieza a desvanecer */
+    background: linear-gradient(to bottom, white 70%, transparent) !important;
     padding-top: 2px;
     position: sticky; 
     top: 0; 
@@ -27,7 +29,11 @@ a {
     margin: 5px;
     padding: 5px 15px;
     text-align: center;
+    font-weight: 300;
+    overflow: visible !important;
+    display: inline-block;
 }
+
 
 .buttonNew:hover {
     cursor: pointer;
@@ -98,6 +104,25 @@ span.accion {
     text-align: center;
 }
 
+.revisar {
+    margin-left: 5px;
+}
+
+.revisarDiv {
+    /* max-width: 130px; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.fa-paperclip {
+    margin-left: 5px;
+    margin-right: 5px;
+    font-size: medium;
+}
+
 .buttonRow:hover {
     cursor: pointer;
     
@@ -132,9 +157,17 @@ span.accion {
     background-color: #000000;
 }
 
+.lightGreen {
+    background-color: #eafff0;
+}
+
 .green {
     background-color: #299849;
     
+}
+
+.transGreen {
+    background-color: #2998494f;
 }
 
 .yellow {
@@ -143,6 +176,10 @@ span.accion {
 
 .aliceBlue {
     background-color: aliceblue;
+}
+
+.LightBlue {
+    background-color: rgb(255, 226, 182);
 }
 
 .warn {
@@ -156,8 +193,18 @@ span.accion {
     display: flex;
 }
 
+
+
 .mb-10 {
     margin-bottom: 10px;
+}
+
+.ml-5 {
+    margin-left: 5px;
+}
+
+.mr-5 {
+    margin-right: 5px;
 }
 
 .sinFichas {
@@ -179,6 +226,7 @@ span.accion {
 .labels p {
     font-size: 14px;
     font-weight: bold;
+    margin-right: 7px;
 }
 #circle {
     background: rgb(255, 248, 205);
@@ -190,7 +238,168 @@ span.accion {
 #square {
     background: rgb(255, 248, 205);
     border-radius: 10%;
-    width: 40px;
-    height: 20px;
-    margin-right: 10px;
+    width: 20px;
+    height: 20px !important;
+    margin-right: 3px;
 }
+
+.greenBack {
+    background: #eafff0 !important
+}
+
+.orangeBack {
+    background: rgb(255, 226, 182) !important;
+}
+.redBack {
+    background: rgb(233, 159, 150) !important;
+    height: 35px;
+}
+.fw300 {
+font-weight: 300;
+}
+
+.botoneraFlex {
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: flex-end;
+    margin-top: 10px;
+}
+
+.encabezadoListadoPrint {
+    display: none;
+}
+
+/* Contenedor del filtro */
+.filter-section {
+    display: flex;
+    gap: 15px;
+    padding: 8px;
+    background-color: #eff3fa;
+    border-radius: 5px;
+    /* margin: 20px 0; */
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.filter-section:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background-color: #dbe8ff;
+    cursor: pointer;
+} 
+
+.hovNot:hover {
+    cursor: default;
+}
+
+
+.filter-section label {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 300;
+}
+
+/* Estilo del Input de fecha */
+.input-fecha-filtro {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-fecha-filtro:focus {
+    border-color: #007bff; /* O el color primario de tu app */
+}
+
+/* Botón de limpiar filtro con estilo similar a tus otros botones */
+.btn-limpiar {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: opacity 0.2s;
+}
+
+.btn-limpiar:hover {
+    opacity: 0.8;
+}
+
+@media print {
+
+    .encabezadoListadoPrint {
+        visibility: visible;
+        display: flex;
+        justify-content: space-between;
+        position:fixed;
+        width: 980px;
+        top:0;
+    }
+
+    .listado {
+        visibility: visible;
+        
+    }
+ 
+    .subidaTop {
+        margin-top: -110px  
+    }
+
+    /* Ocultar elementos no deseados al imprimir listado actividades*/
+    .accion, .editor1, .auto, .revisar  {
+        display: none;
+    }
+
+    .headRow, .fileRow {
+        font-size: 1.2em !important;
+    }   
+    
+    span.titulo {
+        width: 65% !important;
+        margin-right: 20px !important;
+
+    }
+
+    span.estado {
+        width: 20% !important
+    }
+
+    span.fecha {
+        width: 10% !important
+    }
+
+    .transGreen, .green {
+        display: none !important;
+    }
+
+    .apartado {
+        font-size: 1.4em !important;
+        margin-top: 30px !important;
+    }
+
+
+    .page-number::before {
+        content: "Página " counter(page); /* Muestra el número de página */
+    }
+
+    @page {
+        margin: 0.8cm;
+        @bottom-right {
+          content: "Página " counter(page); /* Muestra el número de página */
+          font-size: 10px;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        @top-left {
+          content: ""; /* Elimina el contenido predeterminado del navegador */
+        }
+      }
+    
+}
+

@@ -1,0 +1,288 @@
+/* DescargaAnexosButtonSimple.css */
+/* Estilos para el componente de descarga de anexos */
+
+/* Contenedor principal */
+.DA-container {
+  max-width: 520px;
+  /*margin: 20px auto;*/
+  padding: 22px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  font-family: system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+/* Cabecera con icono */
+.DA-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.DA-icon {
+  background-color: #007bff;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+.DA-header-content {
+  flex: 1;
+}
+
+.DA-title {
+  margin: 0 0 6px 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.DA-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Botón principal */
+.DA-button {
+  padding: 15px 30px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  width: 100%;
+  transition: all 0.3s ease;
+  /*box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.DA-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
+}
+
+.DA-button:disabled {
+  background-color: #6c757d;
+  /*animation: DA-pulse 1.5s infinite;*/
+}
+
+.DA-button-disabled {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.DA-button-icon {
+  font-size: 18px;
+}
+
+/* Spinner */
+.DA-spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: DA-spin 1s linear infinite;
+}
+
+/* Estado */
+.DA-status {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.DA-status-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.DA-status-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.DA-status-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.DA-status-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.DA-status-processing {
+  background-color: #e2e3e5;
+  color: #383d41;
+  border: 1px solid #d6d8db;
+}
+
+.DA-status-downloading {
+  background-color: #d1f7ff;
+  color: #006d80;
+  border: 1px solid #a6e9f5;
+}
+
+/* Barra de progreso */
+.DA-progress-container {
+  margin-top: 28px;
+}
+
+.DA-progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #495057;
+  font-weight: 500;
+}
+
+.DA-progress-bar-container {
+  width: 100%;
+  height: 18px;
+  background-color: #e9ecef;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.DA-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.5s ease, background-color 0.5s ease;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1.2rem 1.2rem;
+  position: relative;
+}
+
+.DA-progress-bar-0 {
+  background-color: #6f42c1;
+}
+
+.DA-progress-bar-25 {
+  background-color: #007bff;
+}
+
+.DA-progress-bar-50 {
+  background-color: #17a2b8;
+}
+
+.DA-progress-bar-75 {
+  background-color: #20c997;
+}
+
+.DA-progress-bar-100 {
+  background-color: #28a745;
+}
+
+.DA-progress-percentage {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
+}
+
+.DA-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #6c757d;
+  margin-top: 6px;
+}
+
+/* Botón de cancelar */
+.DA-cancel-button {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  z-index: 10;
+  padding: 0;
+}
+
+.DA-cancel-button:hover {
+  background-color: #c82333;
+}
+
+/* Animaciones */
+@keyframes DA-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes DA-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}

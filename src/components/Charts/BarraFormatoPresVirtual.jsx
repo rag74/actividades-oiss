@@ -9,29 +9,107 @@ function BarraFormatoPresVirtual({stats, title}) {
 
 console.log ("barras formato pres/virtual stats")
 console.log(stats)
+
+var totalAsistentes = sumarValoresObjeto(stats)
+
+if (stats["Digital"] == 3){
+  console.log("no existe")
+}
 //console.log(newGroups)
 
 const objetoOrdenado = ordenarObjeto(stats);
 
-const data2 = crearArraysData(objetoOrdenado)
-
-const data = [
-  ["Tipo", "Presencial", "Híbrida (retransmisión en directo)","Mixto (presencial + virtual)","Virtual sincrónica","Virtual asincrónica"],
-  ["Presencial", stats["Presencial"], null,null,null,null],
-  ["Virtual (completa o de apoyo)", null, stats["Híbrida (retransmisión en directo)"],stats["Mixto (presencial + virtual)"],stats["Virtual sincrónica"],stats["Virtual asincrónica"]],
-];
+const data = crearArraysData(objetoOrdenado)
 
 
-function crearArraysData(objeto) {
-    const arrays = [["Formato","Cantidad"]];
+//Modificar "undefined" por null o 0
 
-    for (const propiedad in objeto) {
-        arrays.push(
-          [`${propiedad}`, objeto[propiedad]]
-          );
+function cambiarUndefined(myArray) {
+    for (let i = 0; i < myArray.length; i++) {
+      if (myArray[i] === undefined) {
+        myArray[i] = 0;
       }
-      return arrays;
     }
+}
+
+function sumarValoresObjeto(objeto) {
+  let suma = 0;
+  for (const propiedad in objeto) {
+    if (objeto.hasOwnProperty(propiedad)) { // Verifica que la propiedad sea propia del objeto
+      suma += objeto[propiedad];
+    }
+  }
+  return suma;
+}
+
+console.log("DATA ORIGINAL:")
+console.log(data)
+
+
+// Con function puedes usarla antes de declararla
+function buscarPorCoincidencia(patron) {
+  const clave = Object.keys(stats).find(key => 
+    key.toLowerCase().includes(patron.toLowerCase())
+  );
+  return clave ? stats[clave] : 0;
+}
+
+
+function crearArraysData(stats) {
+    const arrays = [["Tipo", 
+                      "Presencial"+nroAsistAct(stats["Presencial"]), 
+                      "Digital"+nroAsistAct(buscarPorCoincidencia("digita")),
+                      "Híbrida (retransmisión en directo)"+nroAsistAct(buscarPorCoincidencia("híbrid")),
+                      "Mixto (presencial + virtual)"+nroAsistAct(buscarPorCoincidencia("mixt")),
+                      "Virtual sincrónica"+nroAsistAct(buscarPorCoincidencia("virtual sinc")),
+                      "Virtual asincrónica"+nroAsistAct(buscarPorCoincidencia("virtual asinc")),
+                      { role: 'annotation' }]];
+
+                      
+
+    const arrayPres = ["Presencial", stats["Presencial"], ,,,,,stats["Presencial"]]
+    const arrayVir =  ["Virtual (completa o de apoyo)",,
+                      buscarPorCoincidencia("digita"),
+                      buscarPorCoincidencia("híbrid"),
+                      buscarPorCoincidencia("mixt"),
+                      buscarPorCoincidencia("virtual sinc"),
+                      buscarPorCoincidencia("virtual asinc"),
+                      (totalAsistentes - buscarPorCoincidencia("presencial"))
+                      ];
+
+
+    /*    const arrays = [["Tipo", 
+                      "Presencial"+nroAsistAct(stats["Presencial"]), 
+                      "Digital"+nroAsistAct(stats["Digital"]),
+                      "Híbrida (retransmisión en directo)"+nroAsistAct(stats["Híbrida (retransmisión en directo)"]),
+                      "Mixto (presencial + virtual)"+nroAsistAct(stats["Mixto (presencial + virtual)"]),
+                      "Virtual sincrónica"+nroAsistAct(stats["Virtual sincrónica"]),
+                      "Virtual asincrónica"+nroAsistAct(stats["Virtual asincrónica"]), 
+                      { role: 'annotation' }]];
+    
+          const arrayVir = ["Virtual (completa o de apoyo)", , stats["Digital"], stats["Híbrida (retransmisión en    directo)"],stats["Mixto (presencial + virtual)"],stats["Virtual sincrónica"],stats["Virtual asincrónica"],
+                                                        (totalAsistentes-stats["Presencial"])]*/
+
+    cambiarUndefined(arrayPres) 
+    cambiarUndefined(arrayVir) 
+
+      arrays.push(arrayPres)
+      arrays.push(arrayVir)
+
+      console.log("ARMADO ARRAY FINAL")
+      console.log(arrays) 
+  
+      return arrays;
+
+    }
+
+
+function nroAsistAct(tipo){
+  if (tipo != undefined) {
+    return ` (${tipo})`
+  } else {return ""}
+}
+    
 
 function ordenarObjeto(objeto) {
         const keys = Object.keys(objeto);
@@ -41,7 +119,6 @@ function ordenarObjeto(objeto) {
         for (const key of sortedKeys) {
           sortedObject[key] = objeto[key];
         }
-      
         return sortedObject;
       }
 
@@ -69,6 +146,9 @@ function ordenarObjeto(objeto) {
     },
     colors: colors,
     selectionMode: "multiple",
+    annotations: {
+      alwaysOutside: true,
+    }
 
   };
 

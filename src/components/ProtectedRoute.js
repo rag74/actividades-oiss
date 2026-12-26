@@ -20,19 +20,3 @@ export const ProtectedRoute = ({ /*user, children*/ }) => {
   );
 }
 
-/*
-export const ProtectedRoute = ({ children }) => {
-
-  const localuser = JSON.parse(localStorage.getItem('localuser'));
-  console.log(localuser);
-
-
-  const history = useHistory();
-
-  if (!localuser) {
-    history.push('/login');
-  }
-
-  return children;
-}
-*/
